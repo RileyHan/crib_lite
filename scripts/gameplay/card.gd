@@ -9,6 +9,8 @@ const SUIT_LABELS := ["CLUBS", "DIAMONDS", "HEARTS", "SPADES"]
 var rank: int
 var suit: Suit
 var owner_id: String
+# Wild Deck joker: takes the best rank and suit when scored or played (see WildCards).
+var is_joker := false
 # Persistent enhancements (shop tokens), keyed by token kind; see TokenCatalog. A card keeps them for the whole run.
 var enhancements: Dictionary = {}
 # Second suit counting toward flushes (Chromatic); -1 when none.

@@ -71,6 +71,8 @@ func play(id: String, card: PlayingCard) -> Dictionary:
 	var events: Array[Dictionary] = []
 	if finished or id != turn_id or card == null or not hands[id].has(card):
 		return {"ok": false, "events": events}
+	if card.is_joker and not WildCards.resolve_play(pile, count, card):
+		return {"ok": false, "events": events}
 	if count + card.cribbage_value() > MAX_COUNT:
 		return {"ok": false, "events": events}
 	hands[id].erase(card)

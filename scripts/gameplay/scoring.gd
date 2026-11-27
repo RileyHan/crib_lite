@@ -15,6 +15,13 @@ static func scorers() -> Array[Callable]:
 
 
 static func score_hand(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool = false) -> Dictionary:
+	if not WildCards.jokers_in(_with_cut(hand, cut)).is_empty():
+		return WildCards.score_hand(hand, cut, is_crib)
+	return score_plain(hand, cut, is_crib)
+
+
+# Scores the cards exactly as they currently read, without resolving jokers.
+static func score_plain(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool = false) -> Dictionary:
 	var events: Array[Dictionary] = []
 	for scorer in scorers():
 		events.append_array(scorer.call(hand, cut, is_crib))

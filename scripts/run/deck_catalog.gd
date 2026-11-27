@@ -12,7 +12,7 @@ const STRIPPED := "DECK-015"
 const DEALERS_FAVOR := "DECK-016"
 
 # Decks whose effect is not implemented yet (only composition and starting funds are).
-const PENDING_EFFECTS: Array[String] = ["DECK-002"]
+const PENDING_EFFECTS: Array[String] = []
 # Starting funds relative to the Standard Deck.
 const STARTING_FUNDS_DELTA := {"DECK-009": 20, "DECK-010": -5, "DECK-011": 30}
 
@@ -45,6 +45,12 @@ static func build(deck_id: String, owner_id: String, rng: RandomNumberGenerator)
 	var deck := CardDeck.new(owner_id)
 	var cards: Array[PlayingCard] = []
 	match deck_id:
+		"DECK-002":
+			cards = _filtered(deck, func(_card: PlayingCard) -> bool: return true)
+			for i in 2:
+				var joker := PlayingCard.new(1, PlayingCard.Suit.CLUBS, owner_id)
+				joker.is_joker = true
+				cards.append(joker)
 		"DECK-003":
 			cards = _filtered(deck, func(card: PlayingCard) -> bool: return not [1, 2, 12, 13].has(card.rank))
 		"DECK-004":
