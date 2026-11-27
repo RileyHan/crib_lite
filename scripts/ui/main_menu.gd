@@ -24,6 +24,10 @@ func _on_career_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/career_screen.tscn")
 
 
+func _on_compendium_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/compendium_screen.tscn")
+
+
 func _on_card_demo_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/gameplay/card_table_demo.tscn")
 

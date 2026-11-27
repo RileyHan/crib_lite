@@ -50,6 +50,11 @@ func _run() -> void:
 	await process_frame
 	_check(career_screen.get_child_count() > 0, true, "career screen builds")
 	career_screen.queue_free()
+	var compendium: Control = load("res://scenes/ui/compendium_screen.tscn").instantiate()
+	root.add_child(compendium)
+	await process_frame
+	_check(compendium.find_children("*", "TabContainer", true, false).size(), 1, "compendium builds its tabs")
+	compendium.queue_free()
 	_check(career.rank() != "", true, "career profile available")
 
 	print("test_ui_smoke: ", "all passed" if failures == 0 else "%d FAILED" % failures)

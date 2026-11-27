@@ -129,3 +129,42 @@ static func capacity_rows(track: CapacityTrack) -> Array[Dictionary]:
 
 static func capacity_summary(track: CapacityTrack, standard_equipped: int) -> String:
 	return "Standard pegs %d / %d (max possible %d), active capacity bonuses +%d" % [standard_equipped, track.standard_capacity(), track.max_possible_capacity(), track.active_bonus()]
+
+
+# Career Points at which an item permanently unlocks, or -1 if the timeline never lists it.
+static func unlock_points(career: CareerProgression, item_id: String) -> int:
+	var category := item_id.substr(0, 3)
+	var key := {"REL": "relics", "PEG": "pegs", "TOK": "tokens"}.get(category, "") as String
+	if key == "":
+		return -1
+	for milestone in career.milestones:
+		if (milestone[key] as Array).has(item_id):
+			return int(milestone["points"])
+	return -1
+
+
+# Every item of a category (locked ones included) for the Compendium, in ID order.
+static func compendium_rows(career: CareerProgression, category: String) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	for id in ItemDefinitions.ids(category):
+		var def := ItemDefinitions.get_def(id)
+		var unlocked := career.is_unlocked(id)
+		var points := unlock_points(career, id)
+		var price: Variant = def.get("price", null)
+		var details: Array[String] = []
+		for field in ["trigger", "points", "conditions", "timing", "synergies", "balance"]:
+			var value := str(def.get(field, "")).strip_edges()
+			if value != "" and value != "null":
+				details.append("%s: %s" % [field.capitalize(), value])
+		rows.append({
+			"id": id,
+			"name": str(def.get("name", id)),
+			"rarity": rarity_name(id),
+			"effect": str(def.get("effect", "")),
+			"unlocked": unlocked,
+			"unlock_points": points,
+			"unlock_text": "Unlocked" if unlocked else ("Unlocks at %s Career Points" % format_points(points) if points >= 0 else "Locked"),
+			"price_text": "" if price == null else "$%s" % str(price),
+			"details": details,
+		})
+	return rows
