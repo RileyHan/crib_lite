@@ -119,22 +119,34 @@ func _sidebar_stat(title: String, color: Color, parent: Control) -> Label:
 
 
 func _new_run() -> void:
+	run = null
+	if RunLaunch.take_resume():
+		run = RunSave.restore(RunSave.read(), CONFIG, Career.progression)
 	var setup := RunLaunch.take()
-	if setup != null:
+	if run == null and setup != null:
 		run = RunFactory.create(setup, CONFIG, Career.progression)
-	if run == null or setup == null:
+	if run == null:
 		run = RunState.new(CONFIG, DeckScript.new(CribbageRound.PLAYER_ID), DeckScript.new(CribbageRound.OPPONENT_ID))
 		run.career = Career.progression
+	run.deck_unlocked.connect(_on_deck_unlocked)
 	if not Career.progression.milestone_reached.is_connected(_on_milestone):
 		Career.progression.milestone_reached.connect(_on_milestone)
 	log_text = "[b]New run started.[/b] Play each encounter at the table; clear a boss to visit the shop.\n"
 	_refresh()
 
 
+func _on_deck_unlocked(deck_id: String) -> void:
+	_notice("Deck Unlocked", "New deck unlocked: %s. Choose it on the New Run screen." % str(DeckCatalog.get_deck(deck_id).get("name", deck_id)))
+
+
 func _on_milestone(milestone: Dictionary) -> void:
+	_notice("Career Milestone", ProgressionView.notification_text(milestone))
+
+
+func _notice(title: String, text: String) -> void:
 	var dialog := AcceptDialog.new()
-	dialog.title = "Career Milestone"
-	dialog.dialog_text = ProgressionView.notification_text(milestone)
+	dialog.title = title
+	dialog.dialog_text = text
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 	add_child(dialog)
@@ -149,11 +161,6 @@ func _refresh() -> void:
 	sidebar_prompt.text = _prompt_text()
 	for child in options_box.get_children():
 		child.queue_free()
-	if not run.perks.active().is_empty():
-		var names: Array[String] = []
-		for perk in run.perks.active():
-			names.append("%s (%s)" % [perk.display_name, perk.description])
-		_add_label("Perks: " + "; ".join(names))
 	if run.loadout != null and run.loadout.has_modifiers():
 		var owned: Array[String] = []
 		for peg in run.loadout.pegs:
@@ -169,10 +176,6 @@ func _refresh() -> void:
 		RunState.Phase.STARTER_PEG:
 			for peg in run.starter_peg_offer:
 				_shop_button("%s [%s]\n%s" % [peg.display_name, _rarity_name(peg), peg.description], Color("2e9e4f"), _choose_starter_peg.bind(peg))
-		RunState.Phase.STARTER_PERK:
-			_add_label("Choose your free starter perk:")
-			for perk in run.starter_offer:
-				_add_button("%s  -  %s" % [perk.display_name, perk.description], _choose_starter.bind(perk))
 		RunState.Phase.SELECTING:
 			_add_label("Beat The Skunk to clear the round. Skipping a blind pays a small bonus instead of the full reward.")
 			_build_blinds()
@@ -189,7 +192,17 @@ func _refresh() -> void:
 			_add_label("Run over at stage %d." % run.stage_number())
 			_add_button("New run (choose deck and relic)", _to_new_run_screen)
 	log_label.text = log_text
+	_autosave()
 
+
+# Saves at the points RunSave supports (blind select and shop); a finished run clears the save.
+func _autosave() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if RunSave.can_save(run):
+		RunSave.write(run)
+	elif run.phase == RunState.Phase.WON or run.phase == RunState.Phase.LOST:
+		RunSave.clear()
 
 func _prompt_text() -> String:
 	match run.phase:
@@ -371,12 +384,6 @@ func _choose_starter_relic(relic: RelicData) -> void:
 func _choose_starter_peg(peg: PegData) -> void:
 	if run.choose_starter_peg(peg):
 		log_text += "Starting peg chosen: [b]%s[/b]\n" % peg.display_name
-	_refresh()
-
-
-func _choose_starter(perk: PerkData) -> void:
-	if run.choose_starter_perk(perk):
-		log_text += "Starter perk chosen: [b]%s[/b]\n" % perk.display_name
 	_refresh()
 
 
