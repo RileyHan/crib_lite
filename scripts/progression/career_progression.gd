@@ -1,0 +1,131 @@
+class_name CareerProgression
+extends RefCounted
+
+# Account-wide Career Points, rank and permanent item unlocks. Data-driven from
+# resources/progression/unlock_timeline.json (exported from the Master Unlock Timeline workbook).
+# Career Points are cumulative, never spent and never reduced; unlocks only extend selection/shop pools and
+# are never granted as owned items. Item ids are canonical (REL-/PEG-/TOK-).
+
+signal milestone_reached(milestone: Dictionary)
+
+const TIMELINE_PATH := "res://resources/progression/unlock_timeline.json"
+const SAVE_VERSION := 1
+
+var milestones: Array = []
+var items: Dictionary = {}
+var total_points := 0
+var reached: Array[int] = []
+var unlocked: Dictionary = {}
+
+
+func _init(timeline_path: String = TIMELINE_PATH) -> void:
+	var file := FileAccess.open(timeline_path, FileAccess.READ)
+	if file == null:
+		push_error("CareerProgression: cannot read %s" % timeline_path)
+		return
+	var data: Variant = JSON.parse_string(file.get_as_text())
+	if data is Dictionary:
+		milestones = data["milestones"]
+		items = data["items"]
+	_process_milestones()
+
+
+# Awards positive points only; returns the milestones newly reached by this award (possibly several).
+func add_points(amount: int) -> Array[Dictionary]:
+	if amount <= 0:
+		return []
+	total_points += amount
+	return _process_milestones()
+
+
+func rank() -> String:
+	var current := ""
+	for milestone in milestones:
+		if total_points >= int(milestone["points"]):
+			current = milestone["rank"]
+	return current
+
+
+func next_milestone() -> Dictionary:
+	for milestone in milestones:
+		if total_points < int(milestone["points"]):
+			return milestone
+	return {}
+
+
+# Fraction (0..1) of the way from the last reached milestone to the next; 1 once everything is unlocked.
+func progress_to_next() -> float:
+	var next := next_milestone()
+	if next.is_empty():
+		return 1.0
+	var floor_points := 0
+	for milestone in milestones:
+		if int(milestone["points"]) <= total_points:
+			floor_points = int(milestone["points"])
+	return float(total_points - floor_points) / float(int(next["points"]) - floor_points)
+
+
+func is_unlocked(item_id: String) -> bool:
+	return unlocked.has(item_id)
+
+
+# Unlocked ids for "relic", "peg" or "token", in timeline order.
+func unlocked_ids(category: String) -> Array[String]:
+	var out: Array[String] = []
+	for milestone in milestones:
+		if not reached.has(int(milestone["points"])):
+			continue
+		for id in milestone[category + "s"]:
+			out.append(id)
+	return out
+
+
+func to_dict() -> Dictionary:
+	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys()}
+
+
+func from_dict(data: Dictionary) -> void:
+	total_points = maxi(0, int(data.get("total_points", 0)))
+	reached.clear()
+	unlocked.clear()
+	for id in data.get("unlocked", []):
+		unlocked[str(id)] = true
+	for points in data.get("reached", []):
+		reached.append(int(points))
+	# Re-derive from the table so a profile saved before a table update still gains new unlocks.
+	_process_milestones()
+
+
+func save(path: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(JSON.stringify(to_dict()))
+	return true
+
+
+# Missing or corrupt file leaves a fresh profile.
+func load_from(path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary:
+		return false
+	from_dict(data)
+	return true
+
+
+func _process_milestones() -> Array[Dictionary]:
+	var newly: Array[Dictionary] = []
+	for milestone in milestones:
+		var points := int(milestone["points"])
+		if total_points < points or reached.has(points):
+			continue
+		reached.append(points)
+		for category in ["relics", "pegs", "tokens"]:
+			for id in milestone[category]:
+				unlocked[id] = true
+		newly.append(milestone)
+	for milestone in newly:
+		milestone_reached.emit(milestone)
+	return newly

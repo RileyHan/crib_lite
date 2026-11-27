@@ -1,0 +1,1772 @@
+{
+ "milestones": [
+  {
+   "points": 0,
+   "rank": "Rookie",
+   "relics": [
+    "REL-011"
+   ],
+   "pegs": [
+    "PEG-001",
+    "PEG-002",
+    "PEG-003",
+    "PEG-004",
+    "PEG-005",
+    "PEG-006",
+    "PEG-007",
+    "PEG-008",
+    "PEG-009",
+    "PEG-010"
+   ],
+   "tokens": []
+  },
+  {
+   "points": 1000,
+   "rank": "Rookie",
+   "relics": [
+    "REL-001"
+   ],
+   "pegs": [
+    "PEG-011",
+    "PEG-012",
+    "PEG-013",
+    "PEG-014",
+    "PEG-015",
+    "PEG-016",
+    "PEG-017"
+   ],
+   "tokens": [
+    "TOK-001",
+    "TOK-002",
+    "TOK-003"
+   ]
+  },
+  {
+   "points": 2500,
+   "rank": "Amateur",
+   "relics": [
+    "REL-002"
+   ],
+   "pegs": [
+    "PEG-018",
+    "PEG-019",
+    "PEG-020",
+    "PEG-021",
+    "PEG-022",
+    "PEG-023"
+   ],
+   "tokens": [
+    "TOK-004",
+    "TOK-005"
+   ]
+  },
+  {
+   "points": 5000,
+   "rank": "Amateur",
+   "relics": [
+    "REL-003"
+   ],
+   "pegs": [
+    "PEG-024",
+    "PEG-025",
+    "PEG-026",
+    "PEG-027",
+    "PEG-028",
+    "PEG-029",
+    "PEG-030"
+   ],
+   "tokens": [
+    "TOK-006",
+    "TOK-007"
+   ]
+  },
+  {
+   "points": 7500,
+   "rank": "Amateur",
+   "relics": [
+    "REL-004"
+   ],
+   "pegs": [
+    "PEG-031",
+    "PEG-032",
+    "PEG-033",
+    "PEG-034",
+    "PEG-035",
+    "PEG-036"
+   ],
+   "tokens": [
+    "TOK-008",
+    "TOK-009",
+    "TOK-010"
+   ]
+  },
+  {
+   "points": 10000,
+   "rank": "Competitor",
+   "relics": [
+    "REL-005"
+   ],
+   "pegs": [
+    "PEG-037",
+    "PEG-038",
+    "PEG-039",
+    "PEG-040",
+    "PEG-041",
+    "PEG-042"
+   ],
+   "tokens": [
+    "TOK-011",
+    "TOK-012"
+   ]
+  },
+  {
+   "points": 15000,
+   "rank": "Competitor",
+   "relics": [
+    "REL-006"
+   ],
+   "pegs": [
+    "PEG-043",
+    "PEG-044",
+    "PEG-045",
+    "PEG-046",
+    "PEG-047",
+    "PEG-048",
+    "PEG-049"
+   ],
+   "tokens": [
+    "TOK-013",
+    "TOK-014"
+   ]
+  },
+  {
+   "points": 20000,
+   "rank": "Competitor",
+   "relics": [
+    "REL-007"
+   ],
+   "pegs": [
+    "PEG-050",
+    "PEG-051",
+    "PEG-052",
+    "PEG-053",
+    "PEG-054",
+    "PEG-055"
+   ],
+   "tokens": [
+    "TOK-015",
+    "TOK-016"
+   ]
+  },
+  {
+   "points": 25000,
+   "rank": "Competitor",
+   "relics": [
+    "REL-008"
+   ],
+   "pegs": [
+    "PEG-056",
+    "PEG-057",
+    "PEG-058",
+    "PEG-059",
+    "PEG-060",
+    "PEG-061"
+   ],
+   "tokens": [
+    "TOK-017",
+    "TOK-018",
+    "TOK-019"
+   ]
+  },
+  {
+   "points": 30000,
+   "rank": "Regular",
+   "relics": [
+    "REL-009"
+   ],
+   "pegs": [
+    "PEG-062",
+    "PEG-063",
+    "PEG-064",
+    "PEG-065",
+    "PEG-066",
+    "PEG-067",
+    "PEG-068"
+   ],
+   "tokens": [
+    "TOK-020",
+    "TOK-021"
+   ]
+  },
+  {
+   "points": 40000,
+   "rank": "Regular",
+   "relics": [
+    "REL-010"
+   ],
+   "pegs": [
+    "PEG-069",
+    "PEG-070",
+    "PEG-071",
+    "PEG-072",
+    "PEG-073",
+    "PEG-074"
+   ],
+   "tokens": [
+    "TOK-022",
+    "TOK-023"
+   ]
+  },
+  {
+   "points": 50000,
+   "rank": "Regular",
+   "relics": [
+    "REL-012"
+   ],
+   "pegs": [
+    "PEG-075",
+    "PEG-076",
+    "PEG-077",
+    "PEG-078",
+    "PEG-079",
+    "PEG-080"
+   ],
+   "tokens": [
+    "TOK-024",
+    "TOK-025"
+   ]
+  },
+  {
+   "points": 60000,
+   "rank": "Skilled",
+   "relics": [
+    "REL-013"
+   ],
+   "pegs": [
+    "PEG-081",
+    "PEG-082",
+    "PEG-083",
+    "PEG-084",
+    "PEG-085",
+    "PEG-086",
+    "PEG-087"
+   ],
+   "tokens": [
+    "TOK-026",
+    "TOK-027",
+    "TOK-028"
+   ]
+  },
+  {
+   "points": 75000,
+   "rank": "Skilled",
+   "relics": [
+    "REL-014"
+   ],
+   "pegs": [
+    "PEG-088",
+    "PEG-089",
+    "PEG-090",
+    "PEG-091",
+    "PEG-092",
+    "PEG-093"
+   ],
+   "tokens": [
+    "TOK-029",
+    "TOK-030"
+   ]
+  },
+  {
+   "points": 90000,
+   "rank": "Veteran",
+   "relics": [
+    "REL-015"
+   ],
+   "pegs": [
+    "PEG-094",
+    "PEG-095",
+    "PEG-096",
+    "PEG-097",
+    "PEG-098",
+    "PEG-099",
+    "PEG-100"
+   ],
+   "tokens": [
+    "TOK-031",
+    "TOK-032"
+   ]
+  },
+  {
+   "points": 100000,
+   "rank": "Veteran",
+   "relics": [
+    "REL-016"
+   ],
+   "pegs": [
+    "PEG-101",
+    "PEG-102",
+    "PEG-103",
+    "PEG-104",
+    "PEG-105",
+    "PEG-106"
+   ],
+   "tokens": [
+    "TOK-033",
+    "TOK-034",
+    "TOK-035"
+   ]
+  },
+  {
+   "points": 115000,
+   "rank": "Veteran",
+   "relics": [
+    "REL-017"
+   ],
+   "pegs": [
+    "PEG-107",
+    "PEG-108",
+    "PEG-109",
+    "PEG-110",
+    "PEG-111",
+    "PEG-112"
+   ],
+   "tokens": [
+    "TOK-036",
+    "TOK-037"
+   ]
+  },
+  {
+   "points": 130000,
+   "rank": "Expert",
+   "relics": [
+    "REL-018"
+   ],
+   "pegs": [
+    "PEG-113",
+    "PEG-114",
+    "PEG-115",
+    "PEG-116",
+    "PEG-117",
+    "PEG-118",
+    "PEG-119"
+   ],
+   "tokens": [
+    "TOK-038",
+    "TOK-039"
+   ]
+  },
+  {
+   "points": 150000,
+   "rank": "Expert",
+   "relics": [
+    "REL-019"
+   ],
+   "pegs": [
+    "PEG-120",
+    "PEG-121",
+    "PEG-122",
+    "PEG-123",
+    "PEG-124",
+    "PEG-125"
+   ],
+   "tokens": [
+    "TOK-040",
+    "TOK-041"
+   ]
+  },
+  {
+   "points": 175000,
+   "rank": "Expert",
+   "relics": [
+    "REL-020"
+   ],
+   "pegs": [
+    "PEG-126",
+    "PEG-127",
+    "PEG-128",
+    "PEG-129",
+    "PEG-130",
+    "PEG-131"
+   ],
+   "tokens": [
+    "TOK-042",
+    "TOK-043",
+    "TOK-044"
+   ]
+  },
+  {
+   "points": 200000,
+   "rank": "Master",
+   "relics": [],
+   "pegs": [
+    "PEG-132",
+    "PEG-133",
+    "PEG-134",
+    "PEG-135",
+    "PEG-136",
+    "PEG-137",
+    "PEG-138"
+   ],
+   "tokens": [
+    "TOK-045",
+    "TOK-046"
+   ]
+  },
+  {
+   "points": 225000,
+   "rank": "Master",
+   "relics": [],
+   "pegs": [
+    "PEG-139",
+    "PEG-140",
+    "PEG-141",
+    "PEG-142",
+    "PEG-143",
+    "PEG-144"
+   ],
+   "tokens": [
+    "TOK-047",
+    "TOK-048"
+   ]
+  },
+  {
+   "points": 250000,
+   "rank": "Legend",
+   "relics": [],
+   "pegs": [
+    "PEG-145",
+    "PEG-146",
+    "PEG-147",
+    "PEG-148",
+    "PEG-149",
+    "PEG-150"
+   ],
+   "tokens": [
+    "TOK-049",
+    "TOK-050"
+   ]
+  }
+ ],
+ "items": {
+  "REL-001": {
+   "category": "relic",
+   "name": "Dealer Relic",
+   "rarity": "Uncommon",
+   "unlock_points": 1000
+  },
+  "REL-002": {
+   "category": "relic",
+   "name": "Accountant Relic",
+   "rarity": "Uncommon",
+   "unlock_points": 2500
+  },
+  "REL-003": {
+   "category": "relic",
+   "name": "Cutthroat Relic",
+   "rarity": "Rare",
+   "unlock_points": 5000
+  },
+  "REL-004": {
+   "category": "relic",
+   "name": "Runner Relic",
+   "rarity": "Rare",
+   "unlock_points": 7500
+  },
+  "REL-005": {
+   "category": "relic",
+   "name": "Pairadox Relic",
+   "rarity": "Rare",
+   "unlock_points": 10000
+  },
+  "REL-006": {
+   "category": "relic",
+   "name": "Open Table",
+   "rarity": "Uncommon",
+   "unlock_points": 15000
+  },
+  "REL-007": {
+   "category": "relic",
+   "name": "Second Deal",
+   "rarity": "Rare",
+   "unlock_points": 20000
+  },
+  "REL-008": {
+   "category": "relic",
+   "name": "Nest Egg",
+   "rarity": "Common",
+   "unlock_points": 25000
+  },
+  "REL-009": {
+   "category": "relic",
+   "name": "House Account",
+   "rarity": "Rare",
+   "unlock_points": 30000
+  },
+  "REL-010": {
+   "category": "relic",
+   "name": "First-Class Ticket",
+   "rarity": "Uncommon",
+   "unlock_points": 40000
+  },
+  "REL-011": {
+   "category": "relic",
+   "name": "Please Try Again",
+   "rarity": "Uncommon",
+   "unlock_points": 0
+  },
+  "REL-012": {
+   "category": "relic",
+   "name": "Marked Deck",
+   "rarity": "Rare",
+   "unlock_points": 50000
+  },
+  "REL-013": {
+   "category": "relic",
+   "name": "Lucky Dealer",
+   "rarity": "Rare",
+   "unlock_points": 60000
+  },
+  "REL-014": {
+   "category": "relic",
+   "name": "Safety Net",
+   "rarity": "Legendary",
+   "unlock_points": 75000
+  },
+  "REL-015": {
+   "category": "relic",
+   "name": "Scholar's Eye",
+   "rarity": "Common",
+   "unlock_points": 90000
+  },
+  "REL-016": {
+   "category": "relic",
+   "name": "Peeping Tom",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "REL-017": {
+   "category": "relic",
+   "name": "Pickpocket",
+   "rarity": "Rare",
+   "unlock_points": 115000
+  },
+  "REL-018": {
+   "category": "relic",
+   "name": "Compound Interest",
+   "rarity": "Uncommon",
+   "unlock_points": 130000
+  },
+  "REL-019": {
+   "category": "relic",
+   "name": "Stolen Spotlight",
+   "rarity": "Rare",
+   "unlock_points": 150000
+  },
+  "REL-020": {
+   "category": "relic",
+   "name": "Thirty-One Club",
+   "rarity": "Rare",
+   "unlock_points": 175000
+  },
+  "PEG-001": {
+   "category": "peg",
+   "name": "Fifteen Peg",
+   "rarity": "Common",
+   "unlock_points": 0
+  },
+  "PEG-002": {
+   "category": "peg",
+   "name": "Gold Fifteen",
+   "rarity": "Common",
+   "unlock_points": 0
+  },
+  "PEG-003": {
+   "category": "peg",
+   "name": "Five Alive",
+   "rarity": "Common",
+   "unlock_points": 0
+  },
+  "PEG-004": {
+   "category": "peg",
+   "name": "Perfect Fifteen",
+   "rarity": "Common",
+   "unlock_points": 0
+  },
+  "PEG-005": {
+   "category": "peg",
+   "name": "Sweet Sixteen",
+   "rarity": "Uncommon",
+   "unlock_points": 0
+  },
+  "PEG-006": {
+   "category": "peg",
+   "name": "Every Second Fifteen",
+   "rarity": "Uncommon",
+   "unlock_points": 0
+  },
+  "PEG-007": {
+   "category": "peg",
+   "name": "Double Fifteen",
+   "rarity": "Uncommon",
+   "unlock_points": 0
+  },
+  "PEG-008": {
+   "category": "peg",
+   "name": "Jackpot Fifteen",
+   "rarity": "Rare",
+   "unlock_points": 0
+  },
+  "PEG-009": {
+   "category": "peg",
+   "name": "Fifteen Frenzy",
+   "rarity": "Rare",
+   "unlock_points": 0
+  },
+  "PEG-010": {
+   "category": "peg",
+   "name": "Royal Fifteen",
+   "rarity": "Legendary",
+   "unlock_points": 0
+  },
+  "PEG-011": {
+   "category": "peg",
+   "name": "Pair Peg",
+   "rarity": "Common",
+   "unlock_points": 1000
+  },
+  "PEG-012": {
+   "category": "peg",
+   "name": "Matching Set",
+   "rarity": "Common",
+   "unlock_points": 1000
+  },
+  "PEG-013": {
+   "category": "peg",
+   "name": "Twin Fives",
+   "rarity": "Common",
+   "unlock_points": 1000
+  },
+  "PEG-014": {
+   "category": "peg",
+   "name": "Pair Parade",
+   "rarity": "Common",
+   "unlock_points": 1000
+  },
+  "PEG-015": {
+   "category": "peg",
+   "name": "Three's Company",
+   "rarity": "Uncommon",
+   "unlock_points": 1000
+  },
+  "PEG-016": {
+   "category": "peg",
+   "name": "Four's a Crowd",
+   "rarity": "Uncommon",
+   "unlock_points": 1000
+  },
+  "PEG-017": {
+   "category": "peg",
+   "name": "Pair Chain",
+   "rarity": "Uncommon",
+   "unlock_points": 1000
+  },
+  "PEG-018": {
+   "category": "peg",
+   "name": "Lucky Match",
+   "rarity": "Rare",
+   "unlock_points": 2500
+  },
+  "PEG-019": {
+   "category": "peg",
+   "name": "Perfect Match",
+   "rarity": "Rare",
+   "unlock_points": 2500
+  },
+  "PEG-020": {
+   "category": "peg",
+   "name": "Pairadox",
+   "rarity": "Legendary",
+   "unlock_points": 2500
+  },
+  "PEG-021": {
+   "category": "peg",
+   "name": "Run Peg",
+   "rarity": "Common",
+   "unlock_points": 2500
+  },
+  "PEG-022": {
+   "category": "peg",
+   "name": "Long Stride",
+   "rarity": "Common",
+   "unlock_points": 2500
+  },
+  "PEG-023": {
+   "category": "peg",
+   "name": "Consecutive",
+   "rarity": "Common",
+   "unlock_points": 2500
+  },
+  "PEG-024": {
+   "category": "peg",
+   "name": "Marathon",
+   "rarity": "Common",
+   "unlock_points": 5000
+  },
+  "PEG-025": {
+   "category": "peg",
+   "name": "Double Run",
+   "rarity": "Uncommon",
+   "unlock_points": 5000
+  },
+  "PEG-026": {
+   "category": "peg",
+   "name": "Run the Table",
+   "rarity": "Uncommon",
+   "unlock_points": 5000
+  },
+  "PEG-027": {
+   "category": "peg",
+   "name": "Stepping Stones",
+   "rarity": "Uncommon",
+   "unlock_points": 5000
+  },
+  "PEG-028": {
+   "category": "peg",
+   "name": "Lucky Sequence",
+   "rarity": "Rare",
+   "unlock_points": 5000
+  },
+  "PEG-029": {
+   "category": "peg",
+   "name": "Momentum Run",
+   "rarity": "Rare",
+   "unlock_points": 5000
+  },
+  "PEG-030": {
+   "category": "peg",
+   "name": "The Runner",
+   "rarity": "Legendary",
+   "unlock_points": 5000
+  },
+  "PEG-031": {
+   "category": "peg",
+   "name": "Flush Peg",
+   "rarity": "Common",
+   "unlock_points": 7500
+  },
+  "PEG-032": {
+   "category": "peg",
+   "name": "Suit Collector",
+   "rarity": "Common",
+   "unlock_points": 7500
+  },
+  "PEG-033": {
+   "category": "peg",
+   "name": "Monochrome",
+   "rarity": "Common",
+   "unlock_points": 7500
+  },
+  "PEG-034": {
+   "category": "peg",
+   "name": "Royal Colours",
+   "rarity": "Common",
+   "unlock_points": 7500
+  },
+  "PEG-035": {
+   "category": "peg",
+   "name": "Full Spectrum",
+   "rarity": "Uncommon",
+   "unlock_points": 7500
+  },
+  "PEG-036": {
+   "category": "peg",
+   "name": "Suit Streak",
+   "rarity": "Uncommon",
+   "unlock_points": 7500
+  },
+  "PEG-037": {
+   "category": "peg",
+   "name": "Colour Theory",
+   "rarity": "Uncommon",
+   "unlock_points": 10000
+  },
+  "PEG-038": {
+   "category": "peg",
+   "name": "Lucky Suit",
+   "rarity": "Rare",
+   "unlock_points": 10000
+  },
+  "PEG-039": {
+   "category": "peg",
+   "name": "Perfect Harmony",
+   "rarity": "Rare",
+   "unlock_points": 10000
+  },
+  "PEG-040": {
+   "category": "peg",
+   "name": "Royal Flush",
+   "rarity": "Legendary",
+   "unlock_points": 10000
+  },
+  "PEG-041": {
+   "category": "peg",
+   "name": "Variety Pack",
+   "rarity": "Common",
+   "unlock_points": 10000
+  },
+  "PEG-042": {
+   "category": "peg",
+   "name": "Face Value",
+   "rarity": "Common",
+   "unlock_points": 10000
+  },
+  "PEG-043": {
+   "category": "peg",
+   "name": "Triple Threat",
+   "rarity": "Common",
+   "unlock_points": 15000
+  },
+  "PEG-044": {
+   "category": "peg",
+   "name": "Overachiever",
+   "rarity": "Common",
+   "unlock_points": 15000
+  },
+  "PEG-045": {
+   "category": "peg",
+   "name": "Big Score Mult",
+   "rarity": "Uncommon",
+   "unlock_points": 15000
+  },
+  "PEG-046": {
+   "category": "peg",
+   "name": "Shared-Card Bonus",
+   "rarity": "Uncommon",
+   "unlock_points": 15000
+  },
+  "PEG-047": {
+   "category": "peg",
+   "name": "Jack of All Trades",
+   "rarity": "Uncommon",
+   "unlock_points": 15000
+  },
+  "PEG-048": {
+   "category": "peg",
+   "name": "Jackpot",
+   "rarity": "Rare",
+   "unlock_points": 15000
+  },
+  "PEG-049": {
+   "category": "peg",
+   "name": "Perfectionist",
+   "rarity": "Rare",
+   "unlock_points": 15000
+  },
+  "PEG-050": {
+   "category": "peg",
+   "name": "The Gambler",
+   "rarity": "Legendary",
+   "unlock_points": 20000
+  },
+  "PEG-051": {
+   "category": "peg",
+   "name": "Run Reward",
+   "rarity": "Common",
+   "unlock_points": 20000
+  },
+  "PEG-052": {
+   "category": "peg",
+   "name": "Fifteen Toll",
+   "rarity": "Common",
+   "unlock_points": 20000
+  },
+  "PEG-053": {
+   "category": "peg",
+   "name": "Pair Milestone",
+   "rarity": "Common",
+   "unlock_points": 20000
+  },
+  "PEG-054": {
+   "category": "peg",
+   "name": "Run Milestone",
+   "rarity": "Common",
+   "unlock_points": 20000
+  },
+  "PEG-055": {
+   "category": "peg",
+   "name": "Crib Bonus",
+   "rarity": "Common",
+   "unlock_points": 20000
+  },
+  "PEG-056": {
+   "category": "peg",
+   "name": "Crib Pair Gamble",
+   "rarity": "Uncommon",
+   "unlock_points": 25000
+  },
+  "PEG-057": {
+   "category": "peg",
+   "name": "Hand Purge",
+   "rarity": "Common",
+   "unlock_points": 25000
+  },
+  "PEG-058": {
+   "category": "peg",
+   "name": "Reclaimer",
+   "rarity": "Uncommon",
+   "unlock_points": 25000
+  },
+  "PEG-059": {
+   "category": "peg",
+   "name": "Spyglass Peg",
+   "rarity": "Uncommon",
+   "unlock_points": 25000
+  },
+  "PEG-060": {
+   "category": "peg",
+   "name": "Stolen Pair",
+   "rarity": "Uncommon",
+   "unlock_points": 25000
+  },
+  "PEG-061": {
+   "category": "peg",
+   "name": "Runaway",
+   "rarity": "Rare",
+   "unlock_points": 25000
+  },
+  "PEG-062": {
+   "category": "peg",
+   "name": "Five Alarm",
+   "rarity": "Uncommon",
+   "unlock_points": 30000
+  },
+  "PEG-063": {
+   "category": "peg",
+   "name": "Card Collector",
+   "rarity": "Common",
+   "unlock_points": 30000
+  },
+  "PEG-064": {
+   "category": "peg",
+   "name": "Dealer's Choice",
+   "rarity": "Uncommon",
+   "unlock_points": 30000
+  },
+  "PEG-065": {
+   "category": "peg",
+   "name": "Perfect Coverage",
+   "rarity": "Rare",
+   "unlock_points": 30000
+  },
+  "PEG-066": {
+   "category": "peg",
+   "name": "Flush Tax",
+   "rarity": "Uncommon",
+   "unlock_points": 30000
+  },
+  "PEG-067": {
+   "category": "peg",
+   "name": "Variety Bonus",
+   "rarity": "Common",
+   "unlock_points": 30000
+  },
+  "PEG-068": {
+   "category": "peg",
+   "name": "Last Card",
+   "rarity": "Uncommon",
+   "unlock_points": 30000
+  },
+  "PEG-069": {
+   "category": "peg",
+   "name": "Counterpunch",
+   "rarity": "Common",
+   "unlock_points": 40000
+  },
+  "PEG-070": {
+   "category": "peg",
+   "name": "High Stakes",
+   "rarity": "Rare",
+   "unlock_points": 40000
+  },
+  "PEG-071": {
+   "category": "peg",
+   "name": "Overdraw",
+   "rarity": "Uncommon",
+   "unlock_points": 40000
+  },
+  "PEG-072": {
+   "category": "peg",
+   "name": "Lucky Peg",
+   "rarity": "Rare",
+   "unlock_points": 40000
+  },
+  "PEG-073": {
+   "category": "peg",
+   "name": "Scorekeeper",
+   "rarity": "Common",
+   "unlock_points": 40000
+  },
+  "PEG-074": {
+   "category": "peg",
+   "name": "Crib Curator",
+   "rarity": "Common",
+   "unlock_points": 40000
+  },
+  "PEG-075": {
+   "category": "peg",
+   "name": "Misdeal",
+   "rarity": "Rare",
+   "unlock_points": 50000
+  },
+  "PEG-076": {
+   "category": "peg",
+   "name": "Peg Expansion I",
+   "rarity": "Legendary",
+   "unlock_points": 50000
+  },
+  "PEG-077": {
+   "category": "peg",
+   "name": "Peg Expansion II",
+   "rarity": "Legendary",
+   "unlock_points": 50000
+  },
+  "PEG-078": {
+   "category": "peg",
+   "name": "Peg Expansion III",
+   "rarity": "Legendary",
+   "unlock_points": 50000
+  },
+  "PEG-079": {
+   "category": "peg",
+   "name": "Peg Expansion IV",
+   "rarity": "Legendary",
+   "unlock_points": 50000
+  },
+  "PEG-080": {
+   "category": "peg",
+   "name": "Peg Expansion V",
+   "rarity": "Legendary",
+   "unlock_points": 50000
+  },
+  "PEG-081": {
+   "category": "peg",
+   "name": "Open Slot",
+   "rarity": "Legendary",
+   "unlock_points": 60000
+  },
+  "PEG-082": {
+   "category": "peg",
+   "name": "Second Wind",
+   "rarity": "Uncommon",
+   "unlock_points": 60000
+  },
+  "PEG-083": {
+   "category": "peg",
+   "name": "Rank Collector",
+   "rarity": "Common",
+   "unlock_points": 60000
+  },
+  "PEG-084": {
+   "category": "peg",
+   "name": "Flush Finder",
+   "rarity": "Common",
+   "unlock_points": 60000
+  },
+  "PEG-085": {
+   "category": "peg",
+   "name": "Pair Dividend",
+   "rarity": "Uncommon",
+   "unlock_points": 60000
+  },
+  "PEG-086": {
+   "category": "peg",
+   "name": "Run Dividend",
+   "rarity": "Uncommon",
+   "unlock_points": 60000
+  },
+  "PEG-087": {
+   "category": "peg",
+   "name": "Fifteen Payout",
+   "rarity": "Common",
+   "unlock_points": 60000
+  },
+  "PEG-088": {
+   "category": "peg",
+   "name": "No Repeat",
+   "rarity": "Uncommon",
+   "unlock_points": 75000
+  },
+  "PEG-089": {
+   "category": "peg",
+   "name": "Crib Echo",
+   "rarity": "Common",
+   "unlock_points": 75000
+  },
+  "PEG-090": {
+   "category": "peg",
+   "name": "Opponent Crib Tax",
+   "rarity": "Uncommon",
+   "unlock_points": 75000
+  },
+  "PEG-091": {
+   "category": "peg",
+   "name": "Hand Removal Reward",
+   "rarity": "Common",
+   "unlock_points": 75000
+  },
+  "PEG-092": {
+   "category": "peg",
+   "name": "Discard Reward",
+   "rarity": "Common",
+   "unlock_points": 75000
+  },
+  "PEG-093": {
+   "category": "peg",
+   "name": "Dealer Advantage",
+   "rarity": "Common",
+   "unlock_points": 75000
+  },
+  "PEG-094": {
+   "category": "peg",
+   "name": "Nondealer Edge",
+   "rarity": "Common",
+   "unlock_points": 90000
+  },
+  "PEG-095": {
+   "category": "peg",
+   "name": "Pegging Streak",
+   "rarity": "Uncommon",
+   "unlock_points": 90000
+  },
+  "PEG-096": {
+   "category": "peg",
+   "name": "Go Bonus",
+   "rarity": "Common",
+   "unlock_points": 90000
+  },
+  "PEG-097": {
+   "category": "peg",
+   "name": "Last Card Bonus",
+   "rarity": "Common",
+   "unlock_points": 90000
+  },
+  "PEG-098": {
+   "category": "peg",
+   "name": "Safe Count",
+   "rarity": "Common",
+   "unlock_points": 90000
+  },
+  "PEG-099": {
+   "category": "peg",
+   "name": "Over 31",
+   "rarity": "Rare",
+   "unlock_points": 90000
+  },
+  "PEG-100": {
+   "category": "peg",
+   "name": "Hand Builder",
+   "rarity": "Common",
+   "unlock_points": 90000
+  },
+  "PEG-101": {
+   "category": "peg",
+   "name": "Small Hand",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "PEG-102": {
+   "category": "peg",
+   "name": "Big Hand",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "PEG-103": {
+   "category": "peg",
+   "name": "Card Draw",
+   "rarity": "Common",
+   "unlock_points": 100000
+  },
+  "PEG-104": {
+   "category": "peg",
+   "name": "Deck Thin",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "PEG-105": {
+   "category": "peg",
+   "name": "Risky Fifteen",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "PEG-106": {
+   "category": "peg",
+   "name": "Risky Runs",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "PEG-107": {
+   "category": "peg",
+   "name": "Risky Pairs",
+   "rarity": "Uncommon",
+   "unlock_points": 115000
+  },
+  "PEG-108": {
+   "category": "peg",
+   "name": "Balanced Hand",
+   "rarity": "Rare",
+   "unlock_points": 115000
+  },
+  "PEG-109": {
+   "category": "peg",
+   "name": "Combo Collector",
+   "rarity": "Uncommon",
+   "unlock_points": 115000
+  },
+  "PEG-110": {
+   "category": "peg",
+   "name": "No Fifteen",
+   "rarity": "Uncommon",
+   "unlock_points": 115000
+  },
+  "PEG-111": {
+   "category": "peg",
+   "name": "Crib Threshold",
+   "rarity": "Rare",
+   "unlock_points": 115000
+  },
+  "PEG-112": {
+   "category": "peg",
+   "name": "Opponent Hand Watch",
+   "rarity": "Uncommon",
+   "unlock_points": 115000
+  },
+  "PEG-113": {
+   "category": "peg",
+   "name": "Point Snatcher",
+   "rarity": "Rare",
+   "unlock_points": 130000
+  },
+  "PEG-114": {
+   "category": "peg",
+   "name": "Dealer Crib",
+   "rarity": "Uncommon",
+   "unlock_points": 130000
+  },
+  "PEG-115": {
+   "category": "peg",
+   "name": "Cut Card Bonus",
+   "rarity": "Common",
+   "unlock_points": 130000
+  },
+  "PEG-116": {
+   "category": "peg",
+   "name": "Cut Card Pair",
+   "rarity": "Uncommon",
+   "unlock_points": 130000
+  },
+  "PEG-117": {
+   "category": "peg",
+   "name": "Suit Match",
+   "rarity": "Common",
+   "unlock_points": 130000
+  },
+  "PEG-118": {
+   "category": "peg",
+   "name": "Hand Lock",
+   "rarity": "Rare",
+   "unlock_points": 130000
+  },
+  "PEG-119": {
+   "category": "peg",
+   "name": "Low Score Bonus",
+   "rarity": "Uncommon",
+   "unlock_points": 130000
+  },
+  "PEG-120": {
+   "category": "peg",
+   "name": "Doubled Down",
+   "rarity": "Uncommon",
+   "unlock_points": 150000
+  },
+  "PEG-121": {
+   "category": "peg",
+   "name": "Repeat Offender",
+   "rarity": "Rare",
+   "unlock_points": 150000
+  },
+  "PEG-122": {
+   "category": "peg",
+   "name": "First Blood",
+   "rarity": "Common",
+   "unlock_points": 150000
+  },
+  "PEG-123": {
+   "category": "peg",
+   "name": "Clean Sweep",
+   "rarity": "Rare",
+   "unlock_points": 150000
+  },
+  "PEG-124": {
+   "category": "peg",
+   "name": "Dead Weight",
+   "rarity": "Uncommon",
+   "unlock_points": 150000
+  },
+  "PEG-125": {
+   "category": "peg",
+   "name": "Crib Peek",
+   "rarity": "Uncommon",
+   "unlock_points": 150000
+  },
+  "PEG-126": {
+   "category": "peg",
+   "name": "Crib Sabotage",
+   "rarity": "Legendary",
+   "unlock_points": 175000
+  },
+  "PEG-127": {
+   "category": "peg",
+   "name": "Crib Boost",
+   "rarity": "Uncommon",
+   "unlock_points": 175000
+  },
+  "PEG-128": {
+   "category": "peg",
+   "name": "Dealer Switch",
+   "rarity": "Uncommon",
+   "unlock_points": 175000
+  },
+  "PEG-129": {
+   "category": "peg",
+   "name": "Hand Momentum",
+   "rarity": "Common",
+   "unlock_points": 175000
+  },
+  "PEG-130": {
+   "category": "peg",
+   "name": "Combo Momentum",
+   "rarity": "Rare",
+   "unlock_points": 175000
+  },
+  "PEG-131": {
+   "category": "peg",
+   "name": "Point Reserve",
+   "rarity": "Uncommon",
+   "unlock_points": 175000
+  },
+  "PEG-132": {
+   "category": "peg",
+   "name": "Comeback Mult",
+   "rarity": "Rare",
+   "unlock_points": 200000
+  },
+  "PEG-133": {
+   "category": "peg",
+   "name": "Lead Tax",
+   "rarity": "Common",
+   "unlock_points": 200000
+  },
+  "PEG-134": {
+   "category": "peg",
+   "name": "Tied Game",
+   "rarity": "Uncommon",
+   "unlock_points": 200000
+  },
+  "PEG-135": {
+   "category": "peg",
+   "name": "Combination Overlap",
+   "rarity": "Uncommon",
+   "unlock_points": 200000
+  },
+  "PEG-136": {
+   "category": "peg",
+   "name": "Separate Sets",
+   "rarity": "Rare",
+   "unlock_points": 200000
+  },
+  "PEG-137": {
+   "category": "peg",
+   "name": "Wild Peg",
+   "rarity": "Rare",
+   "unlock_points": 200000
+  },
+  "PEG-138": {
+   "category": "peg",
+   "name": "Double or Nothing",
+   "rarity": "Rare",
+   "unlock_points": 200000
+  },
+  "PEG-139": {
+   "category": "peg",
+   "name": "Cut Card Jackpot",
+   "rarity": "Uncommon",
+   "unlock_points": 225000
+  },
+  "PEG-140": {
+   "category": "peg",
+   "name": "Hand Recovery",
+   "rarity": "Rare",
+   "unlock_points": 225000
+  },
+  "PEG-141": {
+   "category": "peg",
+   "name": "Crib Discard Mult",
+   "rarity": "Rare",
+   "unlock_points": 225000
+  },
+  "PEG-142": {
+   "category": "peg",
+   "name": "Discard Swap",
+   "rarity": "Uncommon",
+   "unlock_points": 225000
+  },
+  "PEG-143": {
+   "category": "peg",
+   "name": "Draw Penalty",
+   "rarity": "Uncommon",
+   "unlock_points": 225000
+  },
+  "PEG-144": {
+   "category": "peg",
+   "name": "Draw Reward",
+   "rarity": "Rare",
+   "unlock_points": 225000
+  },
+  "PEG-145": {
+   "category": "peg",
+   "name": "First Fifteen",
+   "rarity": "Common",
+   "unlock_points": 250000
+  },
+  "PEG-146": {
+   "category": "peg",
+   "name": "First Pair",
+   "rarity": "Common",
+   "unlock_points": 250000
+  },
+  "PEG-147": {
+   "category": "peg",
+   "name": "First Run",
+   "rarity": "Common",
+   "unlock_points": 250000
+  },
+  "PEG-148": {
+   "category": "peg",
+   "name": "Score Variety",
+   "rarity": "Rare",
+   "unlock_points": 250000
+  },
+  "PEG-149": {
+   "category": "peg",
+   "name": "Last Chance",
+   "rarity": "Rare",
+   "unlock_points": 250000
+  },
+  "PEG-150": {
+   "category": "peg",
+   "name": "Peg Capacity Catalyst",
+   "rarity": "Legendary",
+   "unlock_points": 250000
+  },
+  "TOK-001": {
+   "category": "token",
+   "name": "Reinforcement",
+   "rarity": "Common",
+   "unlock_points": 1000
+  },
+  "TOK-002": {
+   "category": "token",
+   "name": "Amplifier",
+   "rarity": "Uncommon",
+   "unlock_points": 1000
+  },
+  "TOK-003": {
+   "category": "token",
+   "name": "Mulligan",
+   "rarity": "Rare",
+   "unlock_points": 1000
+  },
+  "TOK-004": {
+   "category": "token",
+   "name": "Second Chance",
+   "rarity": "Common",
+   "unlock_points": 2500
+  },
+  "TOK-005": {
+   "category": "token",
+   "name": "Rank Swap",
+   "rarity": "Rare",
+   "unlock_points": 2500
+  },
+  "TOK-006": {
+   "category": "token",
+   "name": "Suit Swap",
+   "rarity": "Uncommon",
+   "unlock_points": 5000
+  },
+  "TOK-007": {
+   "category": "token",
+   "name": "The Cut",
+   "rarity": "Uncommon",
+   "unlock_points": 5000
+  },
+  "TOK-008": {
+   "category": "token",
+   "name": "Wild Card",
+   "rarity": "Legendary",
+   "unlock_points": 7500
+  },
+  "TOK-009": {
+   "category": "token",
+   "name": "Golden Edge",
+   "rarity": "Uncommon",
+   "unlock_points": 7500
+  },
+  "TOK-010": {
+   "category": "token",
+   "name": "Lucky Charm",
+   "rarity": "Rare",
+   "unlock_points": 7500
+  },
+  "TOK-011": {
+   "category": "token",
+   "name": "Inked",
+   "rarity": "Rare",
+   "unlock_points": 10000
+  },
+  "TOK-012": {
+   "category": "token",
+   "name": "Chromatic",
+   "rarity": "Legendary",
+   "unlock_points": 10000
+  },
+  "TOK-013": {
+   "category": "token",
+   "name": "Marked",
+   "rarity": "Common",
+   "unlock_points": 15000
+  },
+  "TOK-014": {
+   "category": "token",
+   "name": "Heavyweight",
+   "rarity": "Common",
+   "unlock_points": 15000
+  },
+  "TOK-015": {
+   "category": "token",
+   "name": "Emergency Fund",
+   "rarity": "Common",
+   "unlock_points": 20000
+  },
+  "TOK-016": {
+   "category": "token",
+   "name": "Insurance",
+   "rarity": "Legendary",
+   "unlock_points": 20000
+  },
+  "TOK-017": {
+   "category": "token",
+   "name": "Shop Voucher",
+   "rarity": "Uncommon",
+   "unlock_points": 25000
+  },
+  "TOK-018": {
+   "category": "token",
+   "name": "Scavenger",
+   "rarity": "Rare",
+   "unlock_points": 25000
+  },
+  "TOK-019": {
+   "category": "token",
+   "name": "Lucky Break",
+   "rarity": "Uncommon",
+   "unlock_points": 25000
+  },
+  "TOK-020": {
+   "category": "token",
+   "name": "Clean Slate",
+   "rarity": "Common",
+   "unlock_points": 30000
+  },
+  "TOK-021": {
+   "category": "token",
+   "name": "Hand Spy",
+   "rarity": "Rare",
+   "unlock_points": 30000
+  },
+  "TOK-022": {
+   "category": "token",
+   "name": "Crib Picker",
+   "rarity": "Legendary",
+   "unlock_points": 40000
+  },
+  "TOK-023": {
+   "category": "token",
+   "name": "Pocket Change",
+   "rarity": "Uncommon",
+   "unlock_points": 40000
+  },
+  "TOK-024": {
+   "category": "token",
+   "name": "Double Agent",
+   "rarity": "Rare",
+   "unlock_points": 50000
+  },
+  "TOK-025": {
+   "category": "token",
+   "name": "Extra Pocket",
+   "rarity": "Rare",
+   "unlock_points": 50000
+  },
+  "TOK-026": {
+   "category": "token",
+   "name": "Deep Pocket",
+   "rarity": "Legendary",
+   "unlock_points": 60000
+  },
+  "TOK-027": {
+   "category": "token",
+   "name": "Hand Trimmer",
+   "rarity": "Common",
+   "unlock_points": 60000
+  },
+  "TOK-028": {
+   "category": "token",
+   "name": "Crib Saboteur",
+   "rarity": "Uncommon",
+   "unlock_points": 60000
+  },
+  "TOK-029": {
+   "category": "token",
+   "name": "Late Fee",
+   "rarity": "Rare",
+   "unlock_points": 75000
+  },
+  "TOK-030": {
+   "category": "token",
+   "name": "Three's a Crowd",
+   "rarity": "Uncommon",
+   "unlock_points": 75000
+  },
+  "TOK-031": {
+   "category": "token",
+   "name": "Crib Forecast",
+   "rarity": "Uncommon",
+   "unlock_points": 90000
+  },
+  "TOK-032": {
+   "category": "token",
+   "name": "Dealer’s Choice",
+   "rarity": "Rare",
+   "unlock_points": 90000
+  },
+  "TOK-033": {
+   "category": "token",
+   "name": "Crib Tax",
+   "rarity": "Uncommon",
+   "unlock_points": 100000
+  },
+  "TOK-034": {
+   "category": "token",
+   "name": "Discard Insurance",
+   "rarity": "Rare",
+   "unlock_points": 100000
+  },
+  "TOK-035": {
+   "category": "token",
+   "name": "Card Counting",
+   "rarity": "Common",
+   "unlock_points": 100000
+  },
+  "TOK-036": {
+   "category": "token",
+   "name": "Loaded Draw",
+   "rarity": "Rare",
+   "unlock_points": 115000
+  },
+  "TOK-037": {
+   "category": "token",
+   "name": "Bounty",
+   "rarity": "Rare",
+   "unlock_points": 115000
+  },
+  "TOK-038": {
+   "category": "token",
+   "name": "Point Guard",
+   "rarity": "Uncommon",
+   "unlock_points": 130000
+  },
+  "TOK-039": {
+   "category": "token",
+   "name": "Panic Button",
+   "rarity": "Rare",
+   "unlock_points": 130000
+  },
+  "TOK-040": {
+   "category": "token",
+   "name": "Crib Swap",
+   "rarity": "Legendary",
+   "unlock_points": 150000
+  },
+  "TOK-041": {
+   "category": "token",
+   "name": "Pegging Preview",
+   "rarity": "Uncommon",
+   "unlock_points": 150000
+  },
+  "TOK-042": {
+   "category": "token",
+   "name": "Point Bank",
+   "rarity": "Uncommon",
+   "unlock_points": 175000
+  },
+  "TOK-043": {
+   "category": "token",
+   "name": "Cold Read",
+   "rarity": "Uncommon",
+   "unlock_points": 175000
+  },
+  "TOK-044": {
+   "category": "token",
+   "name": "Crib Guard",
+   "rarity": "Rare",
+   "unlock_points": 175000
+  },
+  "TOK-045": {
+   "category": "token",
+   "name": "Wild Discard",
+   "rarity": "Legendary",
+   "unlock_points": 200000
+  },
+  "TOK-046": {
+   "category": "token",
+   "name": "Score Audit",
+   "rarity": "Rare",
+   "unlock_points": 200000
+  },
+  "TOK-047": {
+   "category": "token",
+   "name": "Backhand",
+   "rarity": "Uncommon",
+   "unlock_points": 225000
+  },
+  "TOK-048": {
+   "category": "token",
+   "name": "Trade Secret",
+   "rarity": "Rare",
+   "unlock_points": 225000
+  },
+  "TOK-049": {
+   "category": "token",
+   "name": "Bonus Doubler",
+   "rarity": "Rare",
+   "unlock_points": 250000
+  },
+  "TOK-050": {
+   "category": "token",
+   "name": "Last Laugh",
+   "rarity": "Uncommon",
+   "unlock_points": 250000
+  }
+ }
+}
