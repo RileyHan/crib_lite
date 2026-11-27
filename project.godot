@@ -18,6 +18,10 @@ config/name="Skunked"
 run/main_scene="res://scenes/main/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Career="*res://scripts/progression/career.gd"
+
 [display]
 
 window/size/viewport_width=1280

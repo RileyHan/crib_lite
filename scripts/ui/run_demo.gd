@@ -119,6 +119,7 @@ func _sidebar_stat(title: String, color: Color, parent: Control) -> Label:
 
 func _new_run() -> void:
 	run = RunState.new(CONFIG, DeckScript.new(CribbageRound.PLAYER_ID), DeckScript.new(CribbageRound.OPPONENT_ID))
+	run.career = Career.progression
 	log_text = "[b]New run started.[/b] Play each encounter at the table; clear a boss to visit the shop.\n"
 	_refresh()
 

@@ -19,6 +19,8 @@ var config: RunConfig
 var phase: Phase = Phase.SELECTING
 var perks := PerkManager.new()
 var loadout: ScoreLoadout
+# Account profile that receives Career Points from every encounter of this run (null = not tracked).
+var career: CareerProgression
 var shop: Shop
 var upgrade_shop: UpgradeShop
 var starter_offer: Array[PerkData] = []
@@ -166,6 +168,7 @@ func select_encounter(data: EncounterData) -> Encounter:
 	current_data = data
 	current_encounter = Encounter.new(data, player_deck, opponent_deck, CribbageRound.PLAYER_ID, _rng, perks)
 	current_encounter.loadout = loadout
+	current_encounter.career = career
 	if loadout != null:
 		loadout.begin_encounter()
 	phase = Phase.IN_ENCOUNTER

@@ -10,6 +10,9 @@ const OPPONENT_ID := "opponent"
 
 enum Phase { DISCARD, PEGGING, SHOW, DONE }
 
+# Emitted once per positive score change, from the single _bank choke point (feeds Career Points).
+signal points_earned(owner_id: String, points: int)
+
 var dealer_id: String
 var decks: Dictionary = {}
 var hands: Dictionary = {}
@@ -326,6 +329,7 @@ func _bank(id: String, points: int) -> void:
 	scores[id] += points
 	if points > 0:
 		score_log.append({"id": id, "points": points})
+		points_earned.emit(id, points)
 		var can_win := loadout == null or id == loadout.owner_id
 		if can_win and target > 0 and winner_id == "" and int(carried[id]) + scores[id] >= target:
 			winner_id = id

@@ -24,6 +24,8 @@ var current_round: CribbageRound
 var perks: PerkManager
 # Chips x Mult mode: when set, only the player can win by reaching the target and the hand limit is final.
 var loadout: ScoreLoadout
+# Optional account profile; every positive player score in this encounter's rounds is awarded as Career Points.
+var career: CareerProgression
 var _first_dealer_id: String
 var _rng: RandomNumberGenerator
 
@@ -74,6 +76,7 @@ func start_hand() -> CribbageRound:
 	current_round = CribbageRound.new(player_deck, opponent_deck, dealer)
 	current_round.perks = perks
 	current_round.loadout = loadout
+	current_round.points_earned.connect(_on_points_earned)
 	current_round.target = target_score()
 	current_round.carried = totals.duplicate()
 	if perks != null:
@@ -81,6 +84,11 @@ func start_hand() -> CribbageRound:
 	current_round.deal(_rng)
 	hand_started.emit(hands_played + 1, dealer)
 	return current_round
+
+
+func _on_points_earned(owner_id: String, points: int) -> void:
+	if career != null and owner_id == CribbageRound.PLAYER_ID:
+		career.add_points(points)
 
 
 # Banks the finished hand's points, returns its cards, and judges the encounter.

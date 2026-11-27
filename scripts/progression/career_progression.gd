@@ -7,6 +7,7 @@ extends RefCounted
 # are never granted as owned items. Item ids are canonical (REL-/PEG-/TOK-).
 
 signal milestone_reached(milestone: Dictionary)
+signal points_added(amount: int)
 
 const TIMELINE_PATH := "res://resources/progression/unlock_timeline.json"
 const SAVE_VERSION := 1
@@ -35,6 +36,7 @@ func add_points(amount: int) -> Array[Dictionary]:
 	if amount <= 0:
 		return []
 	total_points += amount
+	points_added.emit(amount)
 	return _process_milestones()
 
 
