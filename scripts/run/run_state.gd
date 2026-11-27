@@ -47,6 +47,9 @@ var skips_this_stage := 0
 var player_deck: CardDeck
 var opponent_deck: CardDeck
 var _rng: RandomNumberGenerator
+var _stage_rng_state := 0
+# The deck/relic configuration this run was started with; saved so Gambler's relic never rerolls.
+var setup: RunSetup
 
 
 func _init(run_config: RunConfig, player: CardDeck, opponent: CardDeck, rng: RandomNumberGenerator = null) -> void:
@@ -273,6 +276,7 @@ func abandon_run() -> void:
 
 
 func _begin_stage() -> void:
+	_stage_rng_state = _rng.state
 	var stage := config.build_stage(stage_index, _rng)
 	regular_encounters.assign(stage["regular"])
 	boss_encounter = stage["boss"]
