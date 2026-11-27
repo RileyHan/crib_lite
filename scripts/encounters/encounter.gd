@@ -26,6 +26,8 @@ var perks: PerkManager
 var loadout: ScoreLoadout
 # Optional account profile; every positive player score in this encounter's rounds is awarded as Career Points.
 var career: CareerProgression
+# Capacity Track: Open Slot and Peg Capacity Catalyst each trigger once per hand played while equipped there.
+var capacity: CapacityTrack
 var _first_dealer_id: String
 var _rng: RandomNumberGenerator
 
@@ -115,6 +117,9 @@ func finish_hand() -> Outcome:
 	current_round = null
 	if loadout != null:
 		loadout.end_hand()
+	if capacity != null:
+		for peg_id in ["PEG-081", "PEG-150"]:
+			capacity.record_trigger(peg_id)
 	if perks != null:
 		perks.end_hand()
 	hand_finished.emit(hands_played, hand_scores)

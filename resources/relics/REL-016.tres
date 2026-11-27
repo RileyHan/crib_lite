@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_3f5kt"]
+[ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_b0jl3"]
+
+[resource]
+script = ExtResource("2_b0jl3")
+id = "REL-016"
+display_name = "Peeping Tom"
+description = "Before crib selection, reveal the opponent's full hand for the current hand."
+rarity = 2
+base_price = 12
+hook = "peeping_tom"
+amount = 1

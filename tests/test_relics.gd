@@ -17,11 +17,11 @@ func _relic(number: int) -> RelicData:
 
 func _initialize() -> void:
 	var catalog := RelicCatalog.all()
-	_check(catalog.size(), 15, "fifteen relics")
+	_check(catalog.size(), 20, "twenty relics")
 	for relic in catalog:
 		_check(load("res://resources/relics/%s.tres" % relic.id) != null, true, "%s resource" % relic.id)
 	var config: RunConfig = load("res://resources/run/run_default.tres")
-	_check(config.relic_pool.size(), 15, "relic pool")
+	_check(config.relic_pool.size(), 20, "relic pool")
 
 	var loadout := ScoreLoadout.new("player", RandomNumberGenerator.new())
 	_check(loadout.encounter_payout(), 0, "no relics, no payout")

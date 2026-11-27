@@ -74,6 +74,7 @@ func deal(rng: RandomNumberGenerator = null) -> void:
 		decks[id].shuffle(rng)
 		decks[id].deal_to(hands[id], deal_size(id))
 	revealed_card = null
+	opponent_revealed = loadout != null and loadout.has_hook("peeping_tom")
 	if loadout != null and loadout.has_hook("scholars_eye"):
 		var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
 		if not pile.is_empty():
@@ -162,6 +163,7 @@ var token_extra_cards := 0
 var opponent_revealed := false
 var cut_forecast: PlayingCard = null
 var crib_swap_used := false
+var pickpocket_used := false
 
 
 # Hand Spy: the opponent's whole hand is shown from now on.
@@ -269,6 +271,21 @@ func wild_discard(card: PlayingCard, rank: int) -> bool:
 	if not temp_cards.has(card):
 		temp_cards.append(card)
 	return true
+
+
+# Pickpocket relic: one of the opponent's crib discards returns to their draw pile for a random card from it.
+func pickpocket(card: PlayingCard, rng: RandomNumberGenerator) -> PlayingCard:
+	if loadout == null or not loadout.has_hook("pickpocket") or pickpocket_used:
+		return null
+	var pile: Array[PlayingCard] = decks[OPPONENT_ID].cards
+	if not _crib_card(OPPONENT_ID, card) or pile.is_empty():
+		return null
+	var drawn: PlayingCard = pile.pop_at(rng.randi_range(0, pile.size() - 1))
+	crib.cards[crib.cards.find(card)] = drawn
+	pile.push_front(card)
+	pickpocket_used = true
+	crib_manipulated = true
+	return drawn
 
 
 # Score Audit: after scoring, +2 per card of one chosen scoring combination (index into audit_events), max 10.
@@ -585,6 +602,11 @@ func _apply_peg_rules() -> void:
 	if loadout == null or winner_id != "":
 		return
 	var rules: Array[Dictionary] = []
+	if loadout.has_hook("stolen_spotlight"):
+		var run_scored := PegRules.count_type(_rule_context()["events"], "run") > 0
+		rules.append({"id": "REL-019", "points": 0 if run_scored else -2, "steal": 3 if run_scored else 0})
+	if loadout.has_hook("thirty_one_club") and PegRules.count_type(_rule_context()["events"], "thirty_one") > 0:
+		rules.append({"id": "REL-020", "points": loadout.hook_amount("thirty_one_club"), "steal": 0})
 	if not loadout.pegs.is_empty():
 		rules.append_array(PegRules.resolve(loadout, _rule_context()))
 	if not loadout.armed.is_empty():
@@ -622,6 +644,8 @@ func _apply_peg_rules() -> void:
 func _bank(id: String, points: int) -> void:
 	scores[id] += points
 	if points > 0:
+		if loadout != null and id == loadout.owner_id:
+			loadout.encounter_points += points
 		score_log.append({"id": id, "points": points})
 		points_earned.emit(id, points)
 		var can_win := loadout == null or id == loadout.owner_id

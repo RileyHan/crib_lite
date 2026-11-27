@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_xw12a"]
+[ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_l6we7"]
+
+[resource]
+script = ExtResource("2_l6we7")
+id = "REL-020"
+display_name = "Thirty-One Club"
+description = "The first time you score exactly 31 during pegging in each hand, gain +4 bonus Points."
+rarity = 2
+base_price = 12
+hook = "thirty_one_club"
+amount = 4

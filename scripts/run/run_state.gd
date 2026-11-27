@@ -180,6 +180,7 @@ func select_encounter(data: EncounterData) -> Encounter:
 	current_encounter = Encounter.new(data, player_deck, opponent_deck, CribbageRound.PLAYER_ID, _rng, perks)
 	current_encounter.loadout = loadout
 	current_encounter.career = career
+	current_encounter.capacity = capacity_track()
 	if loadout != null:
 		loadout.begin_encounter()
 	phase = Phase.IN_ENCOUNTER

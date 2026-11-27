@@ -30,7 +30,8 @@ var last_hand: Dictionary = {}
 var cards_removed := 0
 # PEG-131's reserve, paid out when the encounter is won.
 var reserve_bank := 0
-# Tokens armed for the current hand (kind -> payload), resolved by TokenRules; cleared when the hand ends.
+# Positive points the owner scored this encounter (Compound Interest).
+var encounter_points := 0# Tokens armed for the current hand (kind -> payload), resolved by TokenRules; cleared when the hand ends.
 var armed: Dictionary = {}
 # Extra cards (Extra Pocket / Deep Pocket) and the dealer (Dealer's Choice) queued for the next hand.
 var next_extra := 0
@@ -68,6 +69,7 @@ func end_round() -> void:
 func begin_encounter() -> void:
 	last_hand = {}
 	reserve_bank = 0
+	encounter_points = 0
 	armed.clear()
 	bank_amount = 0
 	bank_age = 0
@@ -315,6 +317,8 @@ func choice_for(item_id: String) -> String:
 # Currency earned for winning the encounter that just ended: House Account plus the Accountant's variety bonus.
 func encounter_payout() -> int:
 	var total := hook_amount("win_bonus") + reserve_bank
+	if has_hook("compound_interest"):
+		total += mini(encounter_points / 25, hook_amount("compound_interest"))
 	if has_hook("accountant"):
 		total += mini(state.types_seen.size(), hook_amount("accountant"))
 	return total

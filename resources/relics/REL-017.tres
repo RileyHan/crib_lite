@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_ih5jw"]
+[ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_c3odw"]
+
+[resource]
+script = ExtResource("2_c3odw")
+id = "REL-017"
+display_name = "Pickpocket"
+description = "After the opponent completes crib selection, choose one of their two crib discards; it is returned to the draw pile and replaced by a random card from the draw pile."
+rarity = 2
+base_price = 12
+hook = "pickpocket"
+amount = 1

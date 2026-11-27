@@ -26,6 +26,11 @@ static func all() -> Array[RelicData]:
 	relics.append(_relic(13, "Lucky Dealer", 2, "Each encounter, the starter card is drawn twice: keep one, the other goes to the bottom of the pile.", [], "lucky_dealer", 1))
 	relics.append(_relic(14, "Safety Net", 3, "The first encounter loss of a run is retried for free, once.", [], "protection", 1))
 	relics.append(_relic(15, "Scholar's Eye", 0, "Each hand, reveal 1 random card from the draw pile.", [], "scholars_eye", 1))
+	relics.append(_relic(16, "Peeping Tom", 2, "Before crib selection, reveal the opponent's full hand for the current hand.", [], "peeping_tom", 1))
+	relics.append(_relic(17, "Pickpocket", 2, "After the opponent completes crib selection, choose one of their two crib discards; it is returned to the draw pile and replaced by a random card from the draw pile.", [], "pickpocket", 1))
+	relics.append(_relic(18, "Compound Interest", 1, "At the end of each encounter, gain 1 currency for every 25 points you scored in that encounter, up to 5 currency.", [], "compound_interest", 5))
+	relics.append(_relic(19, "Stolen Spotlight", 2, "The first time each hand you score a run, steal 3 points from the opponent. If you score no run that hand, lose 2 points.", [], "stolen_spotlight", 1))
+	relics.append(_relic(20, "Thirty-One Club", 2, "The first time you score exactly 31 during pegging in each hand, gain +4 bonus Points.", [], "thirty_one_club", 4))
 	return relics
 
 
