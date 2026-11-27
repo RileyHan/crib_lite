@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_68i0d"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_xyqqr"]
+
+[resource]
+script = ExtResource("2_xyqqr")
+id = "PEG-083"
+display_name = "Rank Collector"
+description = "Gain +1 Point per distinct rank in your hand, up to 5."
+base_price = 4

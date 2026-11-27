@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_t0jnq"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_ndvq6"]
+
+[resource]
+script = ExtResource("2_ndvq6")
+id = "PEG-096"
+display_name = "Go Bonus"
+description = "When you earn the Go, gain +2 Points."
+base_price = 4

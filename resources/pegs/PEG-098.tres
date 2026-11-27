@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_p7i5f"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_evv26"]
+
+[resource]
+script = ExtResource("2_evv26")
+id = "PEG-098"
+display_name = "Safe Count"
+description = "If you finish pegging without exceeding 31, gain +2 Points."
+base_price = 4

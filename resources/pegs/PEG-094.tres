@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_i1uq0"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_pcugx"]
+
+[resource]
+script = ExtResource("2_pcugx")
+id = "PEG-094"
+display_name = "Nondealer Edge"
+description = "When you are not dealer, gain +4 Points."
+base_price = 4

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_quxjl"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_1h1gr"]
+
+[resource]
+script = ExtResource("2_1h1gr")
+id = "PEG-100"
+display_name = "Hand Builder"
+description = "At hand end, gain +1 Point per card in your retained hand."
+base_price = 4

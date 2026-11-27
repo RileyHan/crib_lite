@@ -36,7 +36,7 @@ func _delta(number: int, data: Array) -> int:
 
 func _initialize() -> void:
 	var catalog := PegCatalog.all()
-	_check(catalog.size(), 75, "seventy-five implemented pegs")
+	_check(catalog.size(), 143, "143 implemented pegs")
 	var rarities := {}
 	for peg in catalog:
 		if int(peg.id.substr(4)) <= 50:
@@ -45,7 +45,7 @@ func _initialize() -> void:
 		_check(load("res://resources/pegs/%s.tres" % peg.id) != null, true, "%s resource" % peg.id)
 	_check(rarities, {0: 20, 1: 15, 2: 10, 3: 5}, "rarity spread")
 	var config: RunConfig = load("res://resources/run/run_default.tres")
-	_check(config.peg_pool.size(), 75, "pool holds the 75 implemented pegs")
+	_check(config.peg_pool.size(), 143, "pool holds the 143 implemented pegs")
 
 	var data := _hand()
 	var base := _total([], data)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_keicv"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_oh8kb"]
+
+[resource]
+script = ExtResource("2_oh8kb")
+id = "PEG-105"
+display_name = "Risky Fifteen"
+description = "Each fifteen scores +3 Points, but if no fifteen scores this hand, lose 5 Points."
+rarity = 2
+base_price = 11

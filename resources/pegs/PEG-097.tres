@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_wn68b"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_q42m1"]
+
+[resource]
+script = ExtResource("2_q42m1")
+id = "PEG-097"
+display_name = "Last Card Bonus"
+description = "Gain +3 Points for your final card played in pegging if it scores."
+base_price = 4

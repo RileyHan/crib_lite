@@ -70,6 +70,8 @@ static func all() -> Array[PegData]:
 	# Hand-level rule pegs (see PegRules): their effects live in code, so they carry no effect data.
 	for number in range(51, 76):
 		pegs.append(_peg(number, "Peg %d" % number, 0, "", [] as Array[ScoreEffectData]))
+	for number in range(82, 150):
+		pegs.append(_peg(number, "Peg %d" % number, 0, "", [] as Array[ScoreEffectData]))
 	return pegs
 
 

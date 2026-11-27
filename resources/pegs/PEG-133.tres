@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_uiqny"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_nufvn"]
+
+[resource]
+script = ExtResource("2_nufvn")
+id = "PEG-133"
+display_name = "Lead Tax"
+description = "If ahead opponent at hand start, gain +5 Points."
+base_price = 4

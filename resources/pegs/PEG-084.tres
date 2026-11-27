@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_yii4x"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_d7v0m"]
+
+[resource]
+script = ExtResource("2_d7v0m")
+id = "PEG-084"
+display_name = "Flush Finder"
+description = "Gain +3 Points if your hand contains at least 3 cards of the same suit."
+base_price = 4

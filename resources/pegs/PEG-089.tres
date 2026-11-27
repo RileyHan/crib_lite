@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_0vsuk"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_ul06s"]
+
+[resource]
+script = ExtResource("2_ul06s")
+id = "PEG-089"
+display_name = "Crib Echo"
+description = "If your crib scores, gain +3 Points."
+base_price = 4

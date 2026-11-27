@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_c77dj"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_n083e"]
+
+[resource]
+script = ExtResource("2_n083e")
+id = "PEG-126"
+display_name = "Crib Sabotage"
+description = "If opponent crib scores, reduce its score by 3, minimum 0, and gain the removed points."
+rarity = 3
+base_price = 16

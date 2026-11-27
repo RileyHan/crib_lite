@@ -23,6 +23,10 @@ var finished := false
 var event_log: Array[Dictionary] = []
 # Points scored by each seat's most recent play (absent until the seat has played a card).
 var last_play_points: Dictionary = {}
+# Every card play in order: {id, points}.
+var play_log: Array[Dictionary] = []
+# How many times each seat left the other seat unable to play (so the other had to say Go).
+var forced_go: Dictionary = {}
 # Perks of one seat (perks.owner_id); null for plain pegging.
 var perks: PerkManager
 # Chips x Mult upgrades of one seat (loadout.owner_id); null for plain pegging.
@@ -80,6 +84,7 @@ func play(id: String, card: PlayingCard) -> Dictionary:
 		events.append(event)
 		play_points += int(event["points"])
 	last_play_points[id] = play_points
+	play_log.append({"id": id, "points": play_points})
 	if perks != null and id == perks.owner_id:
 		var play_events: Array[Dictionary] = events.duplicate()
 		var context := {"owner_id": id, "scope": "pegging", "card": card, "events": play_events, "count": count}
@@ -173,6 +178,7 @@ func _advance(mover: String) -> Array[Dictionary]:
 		var go_said := _event("go_said", 0, [], "%s says Go" % other)
 		go_said["owner_id"] = other
 		events.append(go_said)
+		forced_go[mover] = int(forced_go.get(mover, 0)) + 1
 	if can_play(mover):
 		turn_id = mover
 		return events

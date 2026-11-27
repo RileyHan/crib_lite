@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_4waf4"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_o7wog"]
+
+[resource]
+script = ExtResource("2_o7wog")
+id = "PEG-092"
+display_name = "Discard Reward"
+description = "Gain +1 Point for each card you send to the crib during selection."
+base_price = 4

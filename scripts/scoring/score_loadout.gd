@@ -24,6 +24,12 @@ var hand_cards: Array = []
 # Multi carries through the current hand (pegging, the hand, then the crib) while it is hand-scoped.
 var state := ScoreState.new()
 var hand_banked := 0
+# Memory for pegs that look back: the previous hand's result ({lost, base, kinds, dealer}) and cards removed
+# from the deck for good this run.
+var last_hand: Dictionary = {}
+var cards_removed := 0
+# PEG-131's reserve, paid out when the encounter is won.
+var reserve_bank := 0
 
 
 func _init(id: String = "player", random: RandomNumberGenerator = null) -> void:
@@ -50,6 +56,8 @@ func end_round() -> void:
 
 
 func begin_encounter() -> void:
+	last_hand = {}
+	reserve_bank = 0
 	state.begin_encounter()
 
 
@@ -291,7 +299,7 @@ func choice_for(item_id: String) -> String:
 
 # Currency earned for winning the encounter that just ended: House Account plus the Accountant's variety bonus.
 func encounter_payout() -> int:
-	var total := hook_amount("win_bonus")
+	var total := hook_amount("win_bonus") + reserve_bank
 	if has_hook("accountant"):
 		total += mini(state.types_seen.size(), hook_amount("accountant"))
 	return total

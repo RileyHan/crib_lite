@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_y2phv"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_80ll2"]
+
+[resource]
+script = ExtResource("2_80ll2")
+id = "PEG-103"
+display_name = "Card Draw"
+description = "Whenever you draw a replacement card, gain +1 Point, up to 4 per hand."
+base_price = 4

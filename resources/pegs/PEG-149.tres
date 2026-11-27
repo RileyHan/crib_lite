@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_bm8gv"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_0pnde"]
+
+[resource]
+script = ExtResource("2_0pnde")
+id = "PEG-149"
+display_name = "Last Chance"
+description = "If your final hand of an encounter scores below 15 base Points, gain +10 Points."
+rarity = 2
+base_price = 11

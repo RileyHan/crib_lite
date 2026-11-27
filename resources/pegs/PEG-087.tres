@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_jo2pb"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_bkk0e"]
+
+[resource]
+script = ExtResource("2_bkk0e")
+id = "PEG-087"
+display_name = "Fifteen Payout"
+description = "Each fifteen scored grants +1 Point, up to +6 per hand."
+base_price = 4

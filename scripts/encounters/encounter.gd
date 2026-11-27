@@ -79,6 +79,7 @@ func start_hand() -> CribbageRound:
 	current_round.points_earned.connect(_on_points_earned)
 	current_round.events_scored.connect(_on_events_scored)
 	current_round.target = target_score()
+	current_round.final_hand = hands_played + 1 >= hand_limit()
 	current_round.carried = totals.duplicate()
 	if perks != null:
 		perks.begin_hand()

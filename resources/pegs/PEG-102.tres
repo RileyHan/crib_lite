@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_pxfca"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_7ci22"]
+
+[resource]
+script = ExtResource("2_7ci22")
+id = "PEG-102"
+display_name = "Big Hand"
+description = "If your retained hand has 6 or more cards, gain +8 Points."
+rarity = 2
+base_price = 11

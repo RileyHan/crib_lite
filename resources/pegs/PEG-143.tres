@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_1kat8"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_ch57m"]
+
+[resource]
+script = ExtResource("2_ch57m")
+id = "PEG-143"
+display_name = "Draw Penalty"
+description = "If you draw 3 or more replacement cards in one hand, lose 3 Points."
+rarity = 1
+base_price = 7
