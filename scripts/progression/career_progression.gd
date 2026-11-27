@@ -116,7 +116,7 @@ func _bump(key: String, amount := 1) -> void:
 func record_events(events: Array) -> void:
 	var counted := 0
 	for event in events:
-		if int(event.get("points", 0)) <= 0 or event.get("type", "") == "chips_mult":
+		if int(event.get("points", 0)) <= 0 or ["chips_mult", "peg_rule"].has(event.get("type", "")):
 			continue
 		counted += 1
 		if event.get("type", "") == "fifteen":

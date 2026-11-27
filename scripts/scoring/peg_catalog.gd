@@ -67,6 +67,9 @@ static func all() -> Array[PegData]:
 	pegs.append(_peg(48, "Jackpot", 2, "+15 Points once per hand, with a 10% chance to double it.", [_fx(K.CHIPS, 15, "any", {"timing": 1, "double_chance": 0.1})]))
 	pegs.append(_peg(49, "Perfectionist", 2, "+10 Mult if every card contributes and at least one contributes twice.", [_fx(K.ADD_MULT, 10, "any", {"timing": 1, "hand_cond": "perfect"})]))
 	pegs.append(_peg(50, "The Gambler", 3, "+2 Mult per combination, growing by +2 for every earlier one in the hand.", [_fx(K.ADD_MULT, 2, "any", {"growth": 2.0, "hand_counter": true})]))
+	# Hand-level rule pegs (see PegRules): their effects live in code, so they carry no effect data.
+	for number in range(51, 76):
+		pegs.append(_peg(number, "Peg %d" % number, 0, "", [] as Array[ScoreEffectData]))
 	return pegs
 
 

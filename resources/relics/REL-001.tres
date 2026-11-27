@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_shf7k"]
 [ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_trlqc"]
 
-[sub_resource type="Resource" id="Resource_a1jg4"]
+[sub_resource type="Resource" id="Resource_shf7k"]
 script = ExtResource("1_shf7k")
 kind = 0
 value = 10.0
@@ -18,4 +18,4 @@ script = ExtResource("2_trlqc")
 id = "REL-001"
 display_name = "Dealer Relic"
 description = "The first card you play during pegging each hand is marked as your Dealer Card. The first scoring event that card contributes to receives +10 bonus Points."
-effects = Array[ExtResource("1_shf7k")]([SubResource("Resource_a1jg4")])
+effects = Array[ExtResource("1_shf7k")]([SubResource("Resource_shf7k")])

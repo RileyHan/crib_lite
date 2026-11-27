@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_k6slt"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_s7dae"]
+
+[resource]
+script = ExtResource("2_s7dae")
+id = "PEG-063"
+display_name = "Card Collector"
+description = "+4 Points for each different rank represented among cards that contribute to scoring this hand."
+base_price = 4

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_es2p7"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_crpc1"]
+
+[resource]
+script = ExtResource("2_crpc1")
+id = "PEG-074"
+display_name = "Crib Curator"
+description = "For each card you discard to your own crib, gain +1 Point if that card's rank is represented in your retained hand."
+base_price = 4

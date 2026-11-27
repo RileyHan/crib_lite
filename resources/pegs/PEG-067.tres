@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_75vol"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_idbm8"]
+
+[resource]
+script = ExtResource("2_idbm8")
+id = "PEG-067"
+display_name = "Variety Bonus"
+description = "+3 Points for every distinct combination type scored this hand, plus +5 if you score at least four types."
+base_price = 4

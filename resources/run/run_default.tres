@@ -78,8 +78,33 @@
 [ext_resource type="Resource" path="res://resources/pegs/PEG-048.tres" id="52_edmdu"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-049.tres" id="53_dhqw8"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-050.tres" id="54_8pcm6"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-051.tres" id="55_wq7se"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-052.tres" id="56_1fsri"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-053.tres" id="57_lcj2j"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-054.tres" id="58_7675h"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-055.tres" id="59_hfj1a"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-056.tres" id="60_cv5mn"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-057.tres" id="61_dkyl4"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-058.tres" id="62_5d5o1"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-059.tres" id="63_t02b8"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-060.tres" id="64_o1o71"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-061.tres" id="65_mlb5h"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-062.tres" id="66_g3pw8"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-063.tres" id="67_c10l5"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-064.tres" id="68_gmyul"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-065.tres" id="69_1ouyt"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-066.tres" id="70_68uou"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-067.tres" id="71_ofoya"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-068.tres" id="72_d0m86"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-069.tres" id="73_jmfba"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-070.tres" id="74_3s3qa"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-071.tres" id="75_6udj2"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-072.tres" id="76_58xg5"]
 [ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="77_c3ohg"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-073.tres" id="77_mqcay"]
 [ext_resource type="Resource" path="res://resources/relics/REL-001.tres" id="78_515gu"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-074.tres" id="78_edmdu"]
+[ext_resource type="Resource" path="res://resources/pegs/PEG-075.tres" id="79_dhqw8"]
 [ext_resource type="Resource" path="res://resources/relics/REL-002.tres" id="79_x7qlo"]
 [ext_resource type="Resource" path="res://resources/relics/REL-003.tres" id="80_xjhh1"]
 [ext_resource type="Resource" path="res://resources/relics/REL-004.tres" id="81_l5xlf"]
@@ -89,7 +114,6 @@
 [ext_resource type="Resource" path="res://resources/relics/REL-008.tres" id="85_w8i6j"]
 [ext_resource type="Resource" path="res://resources/relics/REL-009.tres" id="86_2cya7"]
 [ext_resource type="Resource" path="res://resources/relics/REL-010.tres" id="87_qd78r"]
-[ext_resource type="Resource" path="res://resources/relics/REL-011.tres" id="88_4f72k"]
 [ext_resource type="Resource" path="res://resources/relics/REL-011.tres" id="88_dsiqr"]
 [ext_resource type="Resource" path="res://resources/relics/REL-012.tres" id="89_j4f8m"]
 [ext_resource type="Resource" path="res://resources/relics/REL-013.tres" id="90_fnmp2"]
@@ -128,8 +152,8 @@ chips_mult = true
 score_scale = 12
 target_growth_pct = 0.27
 first_stage_target_mult = 0.85
-starting_relics = Array[ExtResource("77_c3ohg")]([ExtResource("88_4f72k")])
+starting_relics = Array[ExtResource("77_c3ohg")]([ExtResource("88_dsiqr")])
 starter_peg_choices = 0
-peg_pool = Array[ExtResource("4_bbbty")]([ExtResource("5_a6fh4"), ExtResource("6_xduwp"), ExtResource("7_molqj"), ExtResource("8_duh7g"), ExtResource("9_brko1"), ExtResource("10_qfxeg"), ExtResource("11_jjc0w"), ExtResource("12_wyhet"), ExtResource("13_0t1n1"), ExtResource("14_kumo5"), ExtResource("15_cd7ay"), ExtResource("16_2e0a8"), ExtResource("17_0t6mn"), ExtResource("18_pmjlt"), ExtResource("19_5k2cl"), ExtResource("20_vfhwj"), ExtResource("21_jl3n7"), ExtResource("22_vkyre"), ExtResource("23_ecvlq"), ExtResource("24_5deu8"), ExtResource("25_c3ohg"), ExtResource("26_w2cmu"), ExtResource("27_qbv8b"), ExtResource("28_8apxq"), ExtResource("29_wq7se"), ExtResource("30_1fsri"), ExtResource("31_lcj2j"), ExtResource("32_7675h"), ExtResource("33_hfj1a"), ExtResource("34_cv5mn"), ExtResource("35_dkyl4"), ExtResource("36_5d5o1"), ExtResource("37_t02b8"), ExtResource("38_o1o71"), ExtResource("39_mlb5h"), ExtResource("40_g3pw8"), ExtResource("41_c10l5"), ExtResource("42_gmyul"), ExtResource("43_1ouyt"), ExtResource("44_68uou"), ExtResource("45_ofoya"), ExtResource("46_d0m86"), ExtResource("47_jmfba"), ExtResource("48_3s3qa"), ExtResource("49_6udj2"), ExtResource("50_58xg5"), ExtResource("51_mqcay"), ExtResource("52_edmdu"), ExtResource("53_dhqw8"), ExtResource("54_8pcm6")])
+peg_pool = Array[ExtResource("4_bbbty")]([ExtResource("5_a6fh4"), ExtResource("6_xduwp"), ExtResource("7_molqj"), ExtResource("8_duh7g"), ExtResource("9_brko1"), ExtResource("10_qfxeg"), ExtResource("11_jjc0w"), ExtResource("12_wyhet"), ExtResource("13_0t1n1"), ExtResource("14_kumo5"), ExtResource("15_cd7ay"), ExtResource("16_2e0a8"), ExtResource("17_0t6mn"), ExtResource("18_pmjlt"), ExtResource("19_5k2cl"), ExtResource("20_vfhwj"), ExtResource("21_jl3n7"), ExtResource("22_vkyre"), ExtResource("23_ecvlq"), ExtResource("24_5deu8"), ExtResource("25_c3ohg"), ExtResource("26_w2cmu"), ExtResource("27_qbv8b"), ExtResource("28_8apxq"), ExtResource("29_wq7se"), ExtResource("30_1fsri"), ExtResource("31_lcj2j"), ExtResource("32_7675h"), ExtResource("33_hfj1a"), ExtResource("34_cv5mn"), ExtResource("35_dkyl4"), ExtResource("36_5d5o1"), ExtResource("37_t02b8"), ExtResource("38_o1o71"), ExtResource("39_mlb5h"), ExtResource("40_g3pw8"), ExtResource("41_c10l5"), ExtResource("42_gmyul"), ExtResource("43_1ouyt"), ExtResource("44_68uou"), ExtResource("45_ofoya"), ExtResource("46_d0m86"), ExtResource("47_jmfba"), ExtResource("48_3s3qa"), ExtResource("49_6udj2"), ExtResource("50_58xg5"), ExtResource("51_mqcay"), ExtResource("52_edmdu"), ExtResource("53_dhqw8"), ExtResource("54_8pcm6"), ExtResource("55_wq7se"), ExtResource("56_1fsri"), ExtResource("57_lcj2j"), ExtResource("58_7675h"), ExtResource("59_hfj1a"), ExtResource("60_cv5mn"), ExtResource("61_dkyl4"), ExtResource("62_5d5o1"), ExtResource("63_t02b8"), ExtResource("64_o1o71"), ExtResource("65_mlb5h"), ExtResource("66_g3pw8"), ExtResource("67_c10l5"), ExtResource("68_gmyul"), ExtResource("69_1ouyt"), ExtResource("70_68uou"), ExtResource("71_ofoya"), ExtResource("72_d0m86"), ExtResource("73_jmfba"), ExtResource("74_3s3qa"), ExtResource("75_6udj2"), ExtResource("76_58xg5"), ExtResource("77_mqcay"), ExtResource("78_edmdu"), ExtResource("79_dhqw8")])
 relic_pool = Array[ExtResource("77_c3ohg")]([ExtResource("78_515gu"), ExtResource("79_x7qlo"), ExtResource("80_xjhh1"), ExtResource("81_l5xlf"), ExtResource("82_7n8mi"), ExtResource("83_oqlnx"), ExtResource("84_yqsio"), ExtResource("85_w8i6j"), ExtResource("86_2cya7"), ExtResource("87_qd78r"), ExtResource("88_dsiqr"), ExtResource("89_j4f8m"), ExtResource("90_fnmp2"), ExtResource("91_54pg5"), ExtResource("92_yvcgl")])
 token_pool = Array[ExtResource("95_6cblt")]([ExtResource("97_o1nu7"), ExtResource("98_qu6lc"), ExtResource("99_48qwi"), ExtResource("100_fgugy"), ExtResource("101_1b3yw"), ExtResource("102_ol3j5"), ExtResource("103_43l7g"), ExtResource("104_p3a8t"), ExtResource("105_btprd"), ExtResource("106_jxuge"), ExtResource("107_ksy0a"), ExtResource("108_jyyid"), ExtResource("109_r4anc"), ExtResource("110_1na7w"), ExtResource("111_pl0r6"), ExtResource("112_fm18n"), ExtResource("113_2uxtc"), ExtResource("114_c1i0e"), ExtResource("115_4dknw"), ExtResource("116_e1x2j")])

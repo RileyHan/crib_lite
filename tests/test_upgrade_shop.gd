@@ -62,6 +62,10 @@ func _initialize() -> void:
 	_check(seen.size(), 3, "offers are distinct")
 
 	var item: Resource = shop.offers[0]
+	for offer in shop.offers:
+		if not offer is TokenData:
+			item = offer
+			break
 	var price := shop.price_of(item)
 	_check(price >= 1, true, "positive price")
 	var before := run.currency

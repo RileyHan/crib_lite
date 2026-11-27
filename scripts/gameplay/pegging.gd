@@ -21,6 +21,8 @@ var turn_id: String
 var last_player_id := ""
 var finished := false
 var event_log: Array[Dictionary] = []
+# Points scored by each seat's most recent play (absent until the seat has played a card).
+var last_play_points: Dictionary = {}
 # Perks of one seat (perks.owner_id); null for plain pegging.
 var perks: PerkManager
 # Chips x Mult upgrades of one seat (loadout.owner_id); null for plain pegging.
@@ -72,9 +74,12 @@ func play(id: String, card: PlayingCard) -> Dictionary:
 	last_player_id = id
 	if loadout != null and id == CribbageRound.PLAYER_ID:
 		loadout.note_play(card)
+	var play_points := 0
 	for event in score_play(pile, count):
 		_award(id, event)
 		events.append(event)
+		play_points += int(event["points"])
+	last_play_points[id] = play_points
 	if perks != null and id == perks.owner_id:
 		var play_events: Array[Dictionary] = events.duplicate()
 		var context := {"owner_id": id, "scope": "pegging", "card": card, "events": play_events, "count": count}

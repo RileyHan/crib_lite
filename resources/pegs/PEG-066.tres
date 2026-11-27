@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_wjggx"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_apu3n"]
+
+[resource]
+script = ExtResource("2_apu3n")
+id = "PEG-066"
+display_name = "Flush Tax"
+description = "If you score a flush, steal 3 points from the opponent; if you do not score a flush, lose 2 Points."
+rarity = 1
+base_price = 7
