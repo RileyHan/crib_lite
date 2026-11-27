@@ -9,11 +9,12 @@ const STANDARD := "DECK-001"
 const GAMBLER := "DECK-010"
 const CHAOS := "DECK-014"
 const STRIPPED := "DECK-015"
+const DEALERS_FAVOR := "DECK-016"
 
-# Decks whose scoring/economy/ability effect is not implemented yet. Only their composition and starting funds are.
-const PENDING_EFFECTS: Array[String] = ["DECK-002", "DECK-005", "DECK-006", "DECK-007", "DECK-008", "DECK-009", "DECK-011", "DECK-012", "DECK-016"]
-# Starting funds relative to the Standard Deck (only decks whose full effect is implemented).
-const STARTING_FUNDS_DELTA := {"DECK-010": -5}
+# Decks whose effect is not implemented yet (only composition and starting funds are).
+const PENDING_EFFECTS: Array[String] = ["DECK-002"]
+# Starting funds relative to the Standard Deck.
+const STARTING_FUNDS_DELTA := {"DECK-009": 20, "DECK-010": -5, "DECK-011": 30}
 
 static var _decks: Array = []
 

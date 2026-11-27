@@ -49,6 +49,14 @@ var final_hand := false
 var crib_manipulated := false
 var show_events: Dictionary = {PLAYER_ID: {"hand": [], "crib": []}, OPPONENT_ID: {"hand": [], "crib": []}}
 var _mult_granted := false
+# Deck effects (DeckRules) apply to the player's scoring; set by the encounter.
+var deck_id := ""
+# Which scoring pass the points/events being emitted belong to: "pegging", "hand", "crib" or "".
+var event_scope := ""
+# True once any card was replaced, swapped or altered this hand (counts for deck unlock challenges).
+var manipulated := false
+var favor_used := false
+var removed_from_pool: Array[PlayingCard] = []
 
 func _init(player_deck: CardDeck, opponent_deck: CardDeck, round_dealer_id: String = OPPONENT_ID) -> void:
 	decks[PLAYER_ID] = player_deck
@@ -130,7 +138,23 @@ func mulligan() -> bool:
 	var fresh: Array[PlayingCard] = decks[PLAYER_ID].draw(count)
 	burned.append_array(hand.release_all())
 	hand.add_cards(fresh)
+	manipulated = true
 	return true
+
+
+# The Dealer's Favor deck: once per encounter, replace one hand card with a random draw. The replaced card
+# leaves the encounter's card pool (the encounter restores it when the encounter ends).
+func dealers_favor(card: PlayingCard) -> PlayingCard:
+	var hand: CardHand = hands[PLAYER_ID]
+	if deck_id != DeckCatalog.DEALERS_FAVOR or favor_used or phase != Phase.DISCARD or not hand.cards.has(card) or decks[PLAYER_ID].size() == 0:
+		return null
+	var replacement: PlayingCard = _draw_replacement()
+	hand.remove_card(card)
+	hand.add_cards([replacement] as Array[PlayingCard])
+	removed_from_pool.append(card)
+	favor_used = true
+	manipulated = true
+	return replacement
 
 
 # Second Chance: replaces one hand card with the next card of the draw pile.
@@ -142,6 +166,7 @@ func swap_card(card: PlayingCard) -> PlayingCard:
 	hand.remove_card(card)
 	hand.add_cards([replacement] as Array[PlayingCard])
 	burned.append(card)
+	manipulated = true
 	return replacement
 
 
@@ -270,6 +295,7 @@ func wild_discard(card: PlayingCard, rank: int) -> bool:
 	card.override_rank(rank)
 	if not temp_cards.has(card):
 		temp_cards.append(card)
+	manipulated = true
 	return true
 
 
@@ -330,6 +356,7 @@ func load_rank(card: PlayingCard, rank: int) -> PlayingCard:
 			hand.remove_card(card)
 			hand.add_cards([replacement] as Array[PlayingCard])
 			burned.append(card)
+			manipulated = true
 			return replacement
 	return null
 
@@ -345,6 +372,7 @@ func replace_cut() -> PlayingCard:
 	cut_card = dealer_deck.draw(1)[0]
 	dealer_deck.cards.push_front(old)
 	cut_replaced = true
+	manipulated = true
 	return cut_card
 
 
@@ -358,6 +386,7 @@ func temporary_change(card: PlayingCard, rank: int, suit: int) -> bool:
 		card.override_suit(suit as PlayingCard.Suit)
 	if not temp_cards.has(card):
 		temp_cards.append(card)
+	manipulated = true
 	return true
 
 
@@ -372,6 +401,7 @@ func second_deal(card: PlayingCard) -> PlayingCard:
 	hand.remove_card(card)
 	hand.add_cards([replacement] as Array[PlayingCard])
 	burned.append(card)
+	manipulated = true
 	second_deal_used = true
 	return replacement
 
@@ -396,6 +426,7 @@ func reorder_top(order: Array[PlayingCard]) -> bool:
 	var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
 	for index in range(order.size()):
 		pile[pile.size() - 1 - index] = order[index]
+	manipulated = true
 	return true
 
 
@@ -441,11 +472,14 @@ func cut(_rng: RandomNumberGenerator = null, cut_index: int = -1) -> PlayingCard
 	pegging = Pegging.new({PLAYER_ID: hands[PLAYER_ID].cards, OPPONENT_ID: hands[OPPONENT_ID].cards}, nondealer_id())
 	pegging.perks = perks
 	pegging.loadout = loadout
+	pegging.deck_id = deck_id
 	if loadout != null:
 		loadout.begin_hand()
 	pegging.points_scored.connect(func(id: String, event: Dictionary) -> void:
+		event_scope = "pegging"
 		events_scored.emit(id, [event])
-		_bank(id, event["points"]))
+		_bank(id, event["points"])
+		event_scope = "")
 	if winner_id != "":
 		pegging.finished = true
 	for event in Scoring.his_heels(cut_card):
@@ -501,6 +535,8 @@ func cleanup() -> void:
 
 
 func _add_result(label: String, id: String, result: Dictionary, scope := "", hand_cards: Array = []) -> void:
+	if id == PLAYER_ID and scope != "" and deck_id != "":
+		result["total"] += DeckRules.adjust_show(deck_id, result["events"])
 	if perks != null and scope != "":
 		var context := {"owner_id": id, "scope": scope, "events": result["events"].duplicate()}
 		for event in perks.dispatch(PerkData.Trigger.SHOW_SCORED, context):
@@ -524,8 +560,10 @@ func _add_result(label: String, id: String, result: Dictionary, scope := "", han
 		if not bonus.is_empty():
 			result["events"].append(bonus)
 			result["total"] += bonus["points"]
+	event_scope = scope
 	events_scored.emit(id, result["events"])
 	_bank(id, result["total"])
+	event_scope = ""
 	show_results.append({"label": label, "owner_id": id, "result": result})
 	if scope != "" and (loadout == null or id != loadout.owner_id):
 		show_events[id][scope].append_array(result["events"])

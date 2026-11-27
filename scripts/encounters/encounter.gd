@@ -28,6 +28,23 @@ var loadout: ScoreLoadout
 var career: CareerProgression
 # Capacity Track: Open Slot and Peg Capacity Catalyst each trigger once per hand played while equipped there.
 var capacity: CapacityTrack
+# Deck effect/challenge id of the player's deck (DeckCatalog); set by the run.
+var deck_id := ""
+var is_boss := false
+# Cards the Dealer's Favor removed from this encounter's pool; returned to the deck when the encounter ends.
+var removed_pool: Array[PlayingCard] = []
+var favor_spent := false
+# Challenge statistics (see DeckChallenges).
+var manipulated := false
+var encounter_fifteens := 0
+var encounter_runs := 0
+var peg_points := 0
+var show_points := 0
+var _hand_points := 0
+var _hand_runs := 0
+var _hand_four_kind := false
+var _hand_flush := false
+signal deck_unlocked(deck_id: String)
 var _first_dealer_id: String
 var _rng: RandomNumberGenerator
 
@@ -81,6 +98,12 @@ func start_hand() -> CribbageRound:
 	current_round = CribbageRound.new(player_deck, opponent_deck, dealer)
 	current_round.perks = perks
 	current_round.loadout = loadout
+	current_round.deck_id = deck_id
+	current_round.favor_used = favor_spent
+	_hand_points = 0
+	_hand_runs = 0
+	_hand_four_kind = false
+	_hand_flush = false
 	current_round.points_earned.connect(_on_points_earned)
 	current_round.events_scored.connect(_on_events_scored)
 	current_round.target = target_score()
@@ -94,13 +117,48 @@ func start_hand() -> CribbageRound:
 
 
 func _on_points_earned(owner_id: String, points: int) -> void:
+	if owner_id == CribbageRound.PLAYER_ID:
+		_hand_points += points
+		if current_round != null and current_round.event_scope == "pegging":
+			peg_points += points
+		else:
+			show_points += points
 	if career != null and owner_id == CribbageRound.PLAYER_ID:
 		career.add_points(points)
 
 
 func _on_events_scored(owner_id: String, events: Array) -> void:
+	if owner_id == CribbageRound.PLAYER_ID:
+		for event in events:
+			if int(event.get("points", 0)) <= 0:
+				continue
+			match str(event.get("type", "")):
+				"fifteen":
+					encounter_fifteens += 1
+				"run":
+					_hand_runs += 1
+					encounter_runs += 1
+				"flush":
+					_hand_flush = true
+			if str(event.get("key", "")) == "four_of_a_kind":
+				_hand_four_kind = true
 	if career != null and owner_id == CribbageRound.PLAYER_ID:
 		career.record_events(events)
+
+
+# Dealer's Favor: once per encounter, replaces a card of the player's current hand (see CribbageRound.dealers_favor).
+func use_dealers_favor(card: PlayingCard) -> PlayingCard:
+	if current_round == null:
+		return null
+	var replacement := current_round.dealers_favor(card)
+	if replacement != null:
+		favor_spent = true
+	return replacement
+
+
+func _report_unlocks(ids: Array[String]) -> void:
+	for id in ids:
+		deck_unlocked.emit(id)
 
 
 # Banks the finished hand's points, returns its cards, and judges the encounter.
@@ -113,8 +171,13 @@ func finish_hand() -> Outcome:
 	hands_played += 1
 	var hand_scores := current_round.scores.duplicate()
 	var first_to_target := current_round.first_to_reach(target_score(), carried)
+	favor_spent = favor_spent or current_round.favor_used
+	removed_pool.append_array(current_round.removed_from_pool)
+	manipulated = manipulated or current_round.manipulated or current_round.crib_manipulated
 	current_round.cleanup()
 	current_round = null
+	if career != null:
+		_report_unlocks(DeckChallenges.on_hand(career, {"hand_points": _hand_points, "hand_runs": _hand_runs, "hand_four_kind": _hand_four_kind, "hand_flush": _hand_flush, "encounter_fifteens": encounter_fifteens}))
 	if loadout != null:
 		loadout.end_hand()
 	if capacity != null:
@@ -161,6 +224,10 @@ func _judge(first_to_target: String = "") -> void:
 
 func _finish(result: Outcome) -> void:
 	outcome = result
+	player_deck.return_cards(removed_pool)
+	removed_pool = [] as Array[PlayingCard]
+	if career != null:
+		_report_unlocks(DeckChallenges.on_encounter(career, {"won": result == Outcome.WON, "attempts": attempts, "is_boss": is_boss, "deck_size": player_deck.size(), "manipulated": manipulated, "encounter_runs": encounter_runs, "peg_points": peg_points, "show_points": show_points}))
 	if loadout != null:
 		loadout.end_encounter()
 	if perks != null:
@@ -186,6 +253,12 @@ func retry() -> bool:
 	totals = _starting_totals()
 	hands_played = 0
 	in_sudden_death = false
+	favor_spent = false
+	manipulated = false
+	encounter_fifteens = 0
+	encounter_runs = 0
+	peg_points = 0
+	show_points = 0
 	outcome = Outcome.IN_PROGRESS
 	attempts += 1
 	return true

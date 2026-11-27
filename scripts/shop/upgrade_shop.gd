@@ -15,6 +15,7 @@ var offers: Array[Resource] = []
 var reroll_count := 0
 # False in a real run: the single starting relic can never be sold.
 var relics_sellable := true
+var price_multiplier := 1.0
 var _pool: Array[Resource] = []
 var _loadout: ScoreLoadout
 var _funds: Callable
@@ -54,7 +55,7 @@ func owns(item: Resource) -> bool:
 
 
 func price_of(item: Resource) -> int:
-	return _loadout.discounted_price(_raw_price(item))
+	return maxi(roundi(float(_loadout.discounted_price(_raw_price(item))) * price_multiplier), 1)
 
 
 func _raw_price(item: Resource) -> int:

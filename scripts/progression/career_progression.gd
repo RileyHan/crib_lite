@@ -19,6 +19,8 @@ var reached: Array[int] = []
 var unlocked: Dictionary = {}
 # Decks unlock through their own challenges (never Career Points); the Standard Deck is always available.
 var unlocked_decks: Dictionary = {"DECK-001": true}
+# Set when unlock_deck also unlocked the Chaos Deck; consumed by DeckChallenges to report it.
+var just_unlocked_chaos := false
 # Account-wide lifetime counters (combinations, fifteens, run_wins, scoring_events, triggers_<peg id>) for the Capacity Track.
 var lifetime: Dictionary = {}
 
@@ -100,6 +102,7 @@ func unlock_deck(deck_id: String) -> bool:
 			others += 1
 	if others >= 8 and not unlocked_decks.has(DeckCatalog.CHAOS):
 		unlocked_decks[DeckCatalog.CHAOS] = true
+		just_unlocked_chaos = true
 	return true
 
 
