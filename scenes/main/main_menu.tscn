@@ -36,8 +36,11 @@ horizontal_alignment = 1
 
 [node name="NewRunButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
-disabled = true
-text = "New Run (Coming Soon)"
+text = "New Run"
+
+[node name="CareerButton" type="Button" parent="CenterContainer/Menu"]
+layout_mode = 2
+text = "Career Progression"
 
 [node name="CardDemoButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
@@ -55,6 +58,8 @@ text = "Run Map (Milestone 7)"
 layout_mode = 2
 text = "Quit"
 
+[connection signal="pressed" from="CenterContainer/Menu/NewRunButton" to="." method="_on_new_run_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Menu/CareerButton" to="." method="_on_career_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/CardDemoButton" to="." method="_on_card_demo_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/RoundDemoButton" to="." method="_on_round_demo_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/RunDemoButton" to="." method="_on_run_demo_button_pressed"]

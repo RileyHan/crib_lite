@@ -75,6 +75,7 @@ func _build_sidebar() -> Control:
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 6)
 	buttons.add_child(_sidebar_button("Run Info", Color("e04a3f"), func() -> void: RunInfo.show(self, run)))
+	buttons.add_child(_sidebar_button("Pegs", Color("2e9e4f"), func() -> void: PegInventory.open(self, run)))
 	buttons.add_child(_sidebar_button("Options", Color("f29a1f"), func() -> void: get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")))
 	box.add_child(buttons)
 	sidebar_coins = _sidebar_stat("Winnings", Color("ffd54a"), box)
@@ -118,10 +119,26 @@ func _sidebar_stat(title: String, color: Color, parent: Control) -> Label:
 
 
 func _new_run() -> void:
-	run = RunState.new(CONFIG, DeckScript.new(CribbageRound.PLAYER_ID), DeckScript.new(CribbageRound.OPPONENT_ID))
-	run.career = Career.progression
+	var setup := RunLaunch.take()
+	if setup != null:
+		run = RunFactory.create(setup, CONFIG, Career.progression)
+	if run == null or setup == null:
+		run = RunState.new(CONFIG, DeckScript.new(CribbageRound.PLAYER_ID), DeckScript.new(CribbageRound.OPPONENT_ID))
+		run.career = Career.progression
+	if not Career.progression.milestone_reached.is_connected(_on_milestone):
+		Career.progression.milestone_reached.connect(_on_milestone)
 	log_text = "[b]New run started.[/b] Play each encounter at the table; clear a boss to visit the shop.\n"
 	_refresh()
+
+
+func _on_milestone(milestone: Dictionary) -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "Career Milestone"
+	dialog.dialog_text = ProgressionView.notification_text(milestone)
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered(Vector2i(520, 320))
 
 
 func _refresh() -> void:
@@ -167,10 +184,10 @@ func _refresh() -> void:
 			_build_shop()
 		RunState.Phase.WON:
 			_add_label("You cleared all %d stages. Run won!" % CONFIG.stage_count)
-			_add_button("New run", _new_run)
+			_add_button("New run (choose deck and relic)", _to_new_run_screen)
 		RunState.Phase.LOST:
 			_add_label("Run over at stage %d." % run.stage_number())
-			_add_button("New run", _new_run)
+			_add_button("New run (choose deck and relic)", _to_new_run_screen)
 	log_label.text = log_text
 
 
@@ -401,6 +418,10 @@ func _retry() -> void:
 func _abandon() -> void:
 	run.abandon_run()
 	_refresh()
+
+
+func _to_new_run_screen() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/new_run_screen.tscn")
 
 
 func _leave_shop() -> void:
