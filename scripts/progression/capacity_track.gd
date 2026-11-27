@@ -25,6 +25,8 @@ var career: CareerProgression
 # Returns how many standard pegs are currently equipped.
 var standard_equipped: Callable
 var equipped: Dictionary = {}
+# Returns whether the player owns a peg; invalid means ownership isn't checked.
+var owns_peg: Callable
 
 
 func _init(profile: CareerProgression, standard_count: Callable = Callable()) -> void:
@@ -39,6 +41,8 @@ func slot_ids() -> Array:
 # Equips a capacity peg into its own space; it must be permanently unlocked.
 func equip(slot: String, peg_id: String) -> bool:
 	if not SLOTS.has(slot) or SLOTS[slot]["peg"] != peg_id or not career.is_unlocked(peg_id) or equipped.has(slot):
+		return false
+	if owns_peg.is_valid() and not owns_peg.call(peg_id):
 		return false
 	equipped[slot] = peg_id
 	changed.emit()

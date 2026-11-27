@@ -10,6 +10,10 @@ signal changed
 
 var owner_id := "player"
 var pegs: Array[PegData] = []
+# Owned pegs that are not equipped; only equipped pegs apply their effects.
+var stash: Array[PegData] = []
+# Returns the current number of standard peg slots; leave invalid for no cap.
+var slot_limit: Callable
 var relics: Array[RelicData] = []
 # Returns the owner's current coins; used by coin-scaling effects.
 var coins_provider: Callable
@@ -67,8 +71,68 @@ func hand_total() -> int:
 
 
 func add_peg(peg: PegData) -> void:
-	pegs.append(peg)
+	# New pegs equip while a standard slot is free; capacity pegs wait for the Capacity Track.
+	if is_capacity_peg(peg.id) or free_slots() == 0:
+		stash.append(peg)
+	else:
+		pegs.append(peg)
 	changed.emit()
+
+
+static func is_capacity_peg(id: String) -> bool:
+	for slot in CapacityTrack.SLOTS.values():
+		if slot["peg"] == id:
+			return true
+	return false
+
+
+# Returns the standard slot count; an invalid callable means no cap (legacy runs and tests).
+func slot_capacity() -> int:
+	return int(slot_limit.call()) if slot_limit.is_valid() else 1 << 30
+
+
+func free_slots() -> int:
+	return maxi(slot_capacity() - pegs.size(), 0)
+
+
+func excess_pegs() -> int:
+	return maxi(pegs.size() - slot_capacity(), 0)
+
+
+func owned_pegs() -> Array[PegData]:
+	var all: Array[PegData] = pegs.duplicate()
+	all.append_array(stash)
+	return all
+
+
+func owns_peg(id: String) -> bool:
+	for peg in owned_pegs():
+		if peg.id == id:
+			return true
+	return false
+
+
+func equip_peg(id: String) -> bool:
+	if free_slots() == 0 or is_capacity_peg(id):
+		return false
+	for i in range(stash.size()):
+		if stash[i].id == id:
+			pegs.append(stash[i])
+			stash.remove_at(i)
+			changed.emit()
+			return true
+	return false
+
+
+# Moves an equipped peg back to inventory; it is never deleted.
+func unequip_peg(id: String) -> bool:
+	for i in range(pegs.size()):
+		if pegs[i].id == id:
+			stash.append(pegs[i])
+			pegs.remove_at(i)
+			changed.emit()
+			return true
+	return false
 
 
 func add_relic(relic: RelicData) -> void:
@@ -94,6 +158,11 @@ func has_relic(id: String) -> bool:
 
 
 func remove_peg(id: String) -> void:
+	for i in range(stash.size()):
+		if stash[i].id == id:
+			stash.remove_at(i)
+			changed.emit()
+			return
 	for i in range(pegs.size()):
 		if pegs[i].id == id:
 			pegs.remove_at(i)

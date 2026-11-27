@@ -20,7 +20,12 @@ var phase: Phase = Phase.SELECTING
 var perks := PerkManager.new()
 var loadout: ScoreLoadout
 # Account profile that receives Career Points from every encounter of this run (null = not tracked).
-var career: CareerProgression
+var career: CareerProgression:
+	set(value):
+		career = value
+		_capacity = null
+		if career != null and loadout != null:
+			loadout.slot_limit = func() -> int: return capacity_track().standard_capacity()
 # True once this run's Stage 1 boss is beaten; pegs cannot be bought before that. Resets with every new run.
 var boss_defeated := false
 var _capacity: CapacityTrack
@@ -206,7 +211,7 @@ func finish_encounter() -> Phase:
 			_clear_stage()
 		else:
 			phase = Phase.SELECTING
-	elif loadout != null and loadout.consume_protection() and current_encounter.can_retry():
+	elif loadout != null and current_encounter.can_retry() and loadout.consume_protection():
 		current_encounter.retry()
 	elif not can_afford_retry():
 		_end_run(false)
@@ -289,6 +294,7 @@ func _clear_stage() -> void:
 func capacity_track() -> CapacityTrack:
 	if _capacity == null and career != null:
 		_capacity = CapacityTrack.new(career, func() -> int: return loadout.pegs.size() if loadout != null else 0)
+		_capacity.owns_peg = func(id: String) -> bool: return loadout != null and loadout.owns_peg(id)
 	return _capacity
 
 

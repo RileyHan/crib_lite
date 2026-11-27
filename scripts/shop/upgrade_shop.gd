@@ -47,7 +47,7 @@ static func kind_of(item: Resource) -> String:
 
 func owns(item: Resource) -> bool:
 	if item is PegData:
-		return _loadout.has_peg(item.id)
+		return _loadout.owns_peg(item.id)
 	if item is TokenData:
 		return false
 	return _loadout.has_relic(item.id)

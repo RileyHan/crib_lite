@@ -22,6 +22,8 @@ func _initialize() -> void:
 	_test_track()
 	_test_counters()
 	_test_shop()
+	_test_slots()
+	_test_protection()
 	print("test_capacity: %s" % ("PASS" if failures == 0 else "FAIL (%d)" % failures))
 	quit(1 if failures > 0 else 0)
 
@@ -130,3 +132,61 @@ func _test_shop() -> void:
 			_check(gated.career.is_unlocked(offer.id), true, "offered peg is unlocked")
 		if offer is TokenData:
 			_check(gated.career.is_unlocked(offer.id), true, "offered token is unlocked")
+
+
+func _peg(id: String) -> PegData:
+	for peg in PegCatalog.all():
+		if peg.id == id:
+			return peg
+	var made := PegData.new()
+	made.id = id
+	return made
+
+
+func _test_slots() -> void:
+	var career := CareerProgression.new()
+	var run := RunState.new(config, DeckScript.new("player"), DeckScript.new("opponent"))
+	run.career = career
+	var loadout := run.loadout
+	_check(loadout.slot_capacity(), 5, "five base slots")
+	for i in range(1, 8):
+		loadout.add_peg(_peg("PEG-%03d" % i))
+	_check(loadout.pegs.size(), 5, "only five pegs equip")
+	_check(loadout.stash.size(), 2, "extra pegs are owned, not equipped")
+	_check(loadout.owned_pegs().size(), 7, "all seven owned")
+	_check(loadout.equip_peg("PEG-006"), false, "cannot equip beyond capacity")
+
+	# Capacity pegs are owned in the stash and equip in the track, not in standard slots.
+	career.add_points(50000)
+	loadout.add_peg(_peg("PEG-076"))
+	_check(loadout.pegs.size(), 5, "capacity peg does not use a standard slot")
+	_check(loadout.equip_peg("PEG-076"), false, "capacity peg cannot take a standard slot")
+	var track := run.capacity_track()
+	_check(track.equip("CAP-02", "PEG-077"), false, "unowned capacity peg cannot equip")
+	_check(track.equip("CAP-01", "PEG-076"), true, "owned capacity peg equips")
+	_check(loadout.slot_capacity(), 6, "capacity raises the standard limit")
+	_check(loadout.equip_peg("PEG-006"), true, "new slot usable")
+	_check(loadout.pegs.size(), 6, "six equipped")
+
+	var prompts := []
+	track.over_capacity.connect(func(excess: int) -> void: prompts.append(excess))
+	track.unequip("CAP-01")
+	_check(prompts, [1], "prompt when capacity drops below equipped pegs")
+	_check(loadout.excess_pegs(), 1, "loadout reports the excess")
+	_check(loadout.owned_pegs().size(), 8, "nothing deleted")
+	_check(loadout.unequip_peg("PEG-006"), true, "player unequips a chosen peg")
+	_check(loadout.excess_pegs(), 0, "loadout fits again")
+	_check(loadout.owns_peg("PEG-006"), true, "unequipped peg stays owned")
+
+
+func _test_protection() -> void:
+	var loadout := ScoreLoadout.new()
+	for relic in RelicCatalog.all():
+		if relic.id == "REL-014":
+			loadout.add_relic(relic)
+	loadout.insurance_active = true
+	_check(loadout.consume_protection(), true, "Insurance resolves first")
+	_check(loadout.insurance_active, false, "Insurance consumed")
+	_check(loadout.protection_used, false, "Safety Net untouched by the same loss")
+	_check(loadout.consume_protection(), true, "Safety Net protects a later loss")
+	_check(loadout.consume_protection(), false, "no protection left")
