@@ -12,6 +12,8 @@ enum Phase { DISCARD, PEGGING, SHOW, DONE }
 
 # Emitted once per positive score change, from the single _bank choke point (feeds Career Points).
 signal points_earned(owner_id: String, points: int)
+# The scoring events (hand, crib or pegging) behind one banked score; used for lifetime counters.
+signal events_scored(owner_id: String, events: Array)
 
 var dealer_id: String
 var decks: Dictionary = {}
@@ -251,7 +253,9 @@ func cut(_rng: RandomNumberGenerator = null, cut_index: int = -1) -> PlayingCard
 	pegging.loadout = loadout
 	if loadout != null:
 		loadout.begin_hand()
-	pegging.points_scored.connect(func(id: String, event: Dictionary) -> void: _bank(id, event["points"]))
+	pegging.points_scored.connect(func(id: String, event: Dictionary) -> void:
+		events_scored.emit(id, [event])
+		_bank(id, event["points"]))
 	if winner_id != "":
 		pegging.finished = true
 	for event in Scoring.his_heels(cut_card):
@@ -321,6 +325,7 @@ func _add_result(label: String, id: String, result: Dictionary, scope := "", han
 		if not bonus.is_empty():
 			result["events"].append(bonus)
 			result["total"] += bonus["points"]
+	events_scored.emit(id, result["events"])
 	_bank(id, result["total"])
 	show_results.append({"label": label, "owner_id": id, "result": result})
 

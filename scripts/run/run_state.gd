@@ -21,6 +21,9 @@ var perks := PerkManager.new()
 var loadout: ScoreLoadout
 # Account profile that receives Career Points from every encounter of this run (null = not tracked).
 var career: CareerProgression
+# True once this run's Stage 1 boss is beaten; pegs cannot be bought before that. Resets with every new run.
+var boss_defeated := false
+var _capacity: CapacityTrack
 var shop: Shop
 var upgrade_shop: UpgradeShop
 var starter_offer: Array[PerkData] = []
@@ -195,6 +198,8 @@ func finish_encounter() -> Phase:
 		completed_ids.append(current_data.id)
 		encounters_won += 1
 		var was_boss := is_boss(current_data)
+		if was_boss:
+			boss_defeated = true
 		current_encounter = null
 		current_data = null
 		if was_boss:
@@ -249,7 +254,7 @@ func leave_shop() -> bool:
 func _grant_scavenger_token() -> void:
 	var options: Array[TokenData] = []
 	for token in config.token_pool:
-		if token.kind != "scavenger" and int(token.rarity) <= int(PegData.Rarity.UNCOMMON):
+		if token.kind != "scavenger" and int(token.rarity) <= int(PegData.Rarity.UNCOMMON) and (career == null or career.is_unlocked(token.id)):
 			options.append(token)
 	if not options.is_empty():
 		var reward := options[_rng.randi_range(0, options.size() - 1)]
@@ -281,10 +286,42 @@ func _clear_stage() -> void:
 		_open_shop()
 
 
+func capacity_track() -> CapacityTrack:
+	if _capacity == null and career != null:
+		_capacity = CapacityTrack.new(career, func() -> int: return loadout.pegs.size() if loadout != null else 0)
+	return _capacity
+
+
+# Pegs the shop may stock: permanently unlocked, and only once this run's Stage 1 boss is beaten.
+func shop_pegs() -> Array[PegData]:
+	var pegs: Array[PegData] = []
+	if not boss_defeated:
+		return pegs
+	for peg in config.peg_pool:
+		if career == null or career.is_unlocked(peg.id):
+			pegs.append(peg)
+	return pegs
+
+
+func shop_tokens() -> Array[TokenData]:
+	var tokens: Array[TokenData] = []
+	for token in config.token_pool:
+		if career == null or career.is_unlocked(token.id):
+			tokens.append(token)
+	return tokens
+
+
 func _open_shop() -> void:
 	var shop_config := config.shop_config if config.shop_config != null else ShopConfig.new()
 	if config.chips_mult:
-		upgrade_shop = UpgradeShop.new(shop_config, config.peg_pool, config.unlocked_relics(), loadout, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng, config.token_pool)
+		var pegs: Array[PegData] = config.peg_pool
+		var relics: Array[RelicData] = config.unlocked_relics()
+		var tokens: Array[TokenData] = config.token_pool
+		if career != null:
+			pegs = shop_pegs()
+			tokens = shop_tokens()
+			relics = []
+		upgrade_shop = UpgradeShop.new(shop_config, pegs, relics, loadout, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng, tokens)
 		upgrade_shop.relics_sellable = false
 		upgrade_shop_opened.emit(upgrade_shop)
 		return
@@ -293,6 +330,8 @@ func _open_shop() -> void:
 
 
 func _end_run(won: bool) -> void:
+	if won and career != null:
+		career.record_run_win()
 	phase = Phase.WON if won else Phase.LOST
 	if loadout != null:
 		loadout.end_run()

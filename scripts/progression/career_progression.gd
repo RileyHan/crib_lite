@@ -19,6 +19,8 @@ var reached: Array[int] = []
 var unlocked: Dictionary = {}
 # Decks unlock through their own challenges (never Career Points); the Standard Deck is always available.
 var unlocked_decks: Dictionary = {"DECK-001": true}
+# Account-wide lifetime counters (combinations, fifteens, run_wins, scoring_events, triggers_<peg id>) for the Capacity Track.
+var lifetime: Dictionary = {}
 
 func _init(timeline_path: String = TIMELINE_PATH) -> void:
 	var file := FileAccess.open(timeline_path, FileAccess.READ)
@@ -101,8 +103,40 @@ func unlock_deck(deck_id: String) -> bool:
 	return true
 
 
+func lifetime_count(key: String) -> int:
+	return int(lifetime.get(key, 0))
+
+
+func _bump(key: String, amount := 1) -> void:
+	lifetime[key] = lifetime_count(key) + amount
+
+
+# Counts one scoring moment for the Capacity Track conditions: every positive combination event, fifteens
+# separately, and one "scoring event" per call that scored anything. Bonus (chips_mult) events are not combinations.
+func record_events(events: Array) -> void:
+	var counted := 0
+	for event in events:
+		if int(event.get("points", 0)) <= 0 or event.get("type", "") == "chips_mult":
+			continue
+		counted += 1
+		if event.get("type", "") == "fifteen":
+			_bump("fifteens")
+	if counted > 0:
+		_bump("combinations", counted)
+		_bump("scoring_events")
+
+
+func record_run_win() -> void:
+	_bump("run_wins")
+
+
+# Triggers of a capacity peg that counts its own triggers (PEG-081, PEG-150); the caller only reports them while equipped.
+func record_peg_trigger(peg_id: String) -> void:
+	_bump("triggers_" + peg_id)
+
+
 func to_dict() -> Dictionary:
-	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys(), "unlocked_decks": unlocked_decks.keys()}
+	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys(), "unlocked_decks": unlocked_decks.keys(), "lifetime": lifetime.duplicate()}
 
 
 func from_dict(data: Dictionary) -> void:
@@ -110,6 +144,11 @@ func from_dict(data: Dictionary) -> void:
 	reached.clear()
 	unlocked.clear()
 	unlocked_decks = {"DECK-001": true}
+	lifetime.clear()
+	var saved_lifetime: Variant = data.get("lifetime", {})
+	if saved_lifetime is Dictionary:
+		for key in saved_lifetime:
+			lifetime[str(key)] = maxi(0, int(saved_lifetime[key]))
 	for id in data.get("unlocked_decks", []):
 		unlocked_decks[str(id)] = true
 	for id in data.get("unlocked", []):

@@ -77,6 +77,7 @@ func start_hand() -> CribbageRound:
 	current_round.perks = perks
 	current_round.loadout = loadout
 	current_round.points_earned.connect(_on_points_earned)
+	current_round.events_scored.connect(_on_events_scored)
 	current_round.target = target_score()
 	current_round.carried = totals.duplicate()
 	if perks != null:
@@ -89,6 +90,11 @@ func start_hand() -> CribbageRound:
 func _on_points_earned(owner_id: String, points: int) -> void:
 	if career != null and owner_id == CribbageRound.PLAYER_ID:
 		career.add_points(points)
+
+
+func _on_events_scored(owner_id: String, events: Array) -> void:
+	if career != null and owner_id == CribbageRound.PLAYER_ID:
+		career.record_events(events)
 
 
 # Banks the finished hand's points, returns its cards, and judges the encounter.
