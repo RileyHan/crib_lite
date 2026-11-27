@@ -63,7 +63,13 @@ func nondealer_id() -> String:
 	return PLAYER_ID if dealer_id == OPPONENT_ID else OPPONENT_ID
 
 
+var retained_extra := 0
+
+
 func deal(rng: RandomNumberGenerator = null) -> void:
+	if loadout != null and loadout.next_extra > 0:
+		retained_extra = loadout.next_extra
+		loadout.next_extra = 0
 	for id in decks:
 		decks[id].shuffle(rng)
 		decks[id].deal_to(hands[id], deal_size(id))
@@ -81,13 +87,14 @@ func deal(rng: RandomNumberGenerator = null) -> void:
 # Cards dealt to a seat: 6, plus the Open Table relic's extra cards for the player.
 func deal_size(id: String) -> int:
 	if id == PLAYER_ID and loadout != null:
-		return DEAL_SIZE + loadout.hook_amount("extra_card")
+		return DEAL_SIZE + loadout.hook_amount("extra_card") + retained_extra
 	return DEAL_SIZE
 
 
 # How many cards a seat must discard: two go to the crib, any extra (Open Table) leave play for the hand.
+# Cards from Extra/Deep Pocket stay in the player's hand.
 func discard_count(id: String) -> int:
-	return hands[id].size() - KEEP_SIZE
+	return hands[id].size() - KEEP_SIZE - (retained_extra if id == PLAYER_ID else 0)
 
 
 # The first two discards form the crib contribution; any further discards are burned and return to the deck after the hand.
@@ -130,11 +137,168 @@ func swap_card(card: PlayingCard) -> PlayingCard:
 	var hand: CardHand = hands[PLAYER_ID]
 	if phase != Phase.DISCARD or not hand.cards.has(card) or decks[PLAYER_ID].size() == 0:
 		return null
-	var replacement: PlayingCard = decks[PLAYER_ID].draw(1)[0]
+	var replacement: PlayingCard = _draw_replacement()
 	hand.remove_card(card)
 	hand.add_cards([replacement] as Array[PlayingCard])
 	burned.append(card)
 	return replacement
+
+
+# The next card drawn for the player: a loaded rank (Loaded Draw) when one is still in the pile.
+func _draw_replacement() -> PlayingCard:
+	var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
+	if loaded_rank > 0:
+		var wanted := loaded_rank
+		loaded_rank = 0
+		for index in range(pile.size() - 1, -1, -1):
+			if pile[index].rank == wanted:
+				return pile.pop_at(index)
+	return decks[PLAYER_ID].draw(1)[0]
+
+
+# ---- Tokens 021..050 (see TokenEffects and TokenRules) ------------------------------------------------------------
+var loaded_rank := 0
+var token_extra_cards := 0
+var opponent_revealed := false
+var cut_forecast: PlayingCard = null
+var crib_swap_used := false
+
+
+# Hand Spy: the opponent's whole hand is shown from now on.
+func reveal_opponent_hand() -> Array[PlayingCard]:
+	if phase != Phase.DISCARD and phase != Phase.PEGGING:
+		return []
+	opponent_revealed = true
+	return hands[OPPONENT_ID].cards.duplicate()
+
+
+# Pegging Preview: the opponent's remaining pegging cards.
+func reveal_pegging_cards() -> Array[PlayingCard]:
+	if phase != Phase.PEGGING or pegging == null:
+		return []
+	var cards: Array[PlayingCard] = []
+	cards.assign(pegging.hands[OPPONENT_ID])
+	return cards
+
+
+# Crib Forecast: shows the card the cut will turn.
+func forecast_cut() -> PlayingCard:
+	if phase != Phase.DISCARD or cut_card != null:
+		return null
+	var pile: Array[PlayingCard] = decks[dealer_id].cards
+	if pile.is_empty():
+		return null
+	cut_forecast = pile.back()
+	return cut_forecast
+
+
+# Steals up to `amount` from the opponent's running total (this encounter) and banks it for the player.
+func steal_from_opponent(amount: int) -> int:
+	var available := maxi(0, int(carried.get(OPPONENT_ID, 0)) + int(scores[OPPONENT_ID]))
+	var taken := mini(amount, available)
+	if taken <= 0:
+		return 0
+	scores[OPPONENT_ID] -= taken
+	_bank(PLAYER_ID, taken)
+	return taken
+
+
+func _crib_card(owner_id: String, card: PlayingCard) -> bool:
+	return phase == Phase.DISCARD and crib.cards.has(card) and card.owner_id == owner_id
+
+
+# Crib Picker: one of the opponent's two crib discards goes back to their hand for a random card from it.
+func swap_opponent_crib_card(card: PlayingCard, rng: RandomNumberGenerator) -> PlayingCard:
+	var hand: CardHand = hands[OPPONENT_ID]
+	if not _crib_card(OPPONENT_ID, card) or hand.size() == 0:
+		return null
+	var picked: PlayingCard = hand.cards[rng.randi_range(0, hand.size() - 1)]
+	_exchange(card, picked, hand)
+	return picked
+
+
+# Crib Saboteur: one of the player's crib discards is exchanged with a random card of the draw pile.
+func swap_crib_with_pile(card: PlayingCard, rng: RandomNumberGenerator) -> PlayingCard:
+	var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
+	if not _crib_card(PLAYER_ID, card) or pile.is_empty():
+		return null
+	var drawn: PlayingCard = pile.pop_at(rng.randi_range(0, pile.size() - 1))
+	crib.cards[crib.cards.find(card)] = drawn
+	pile.push_front(card)
+	crib_manipulated = true
+	rule_discards.assign(rule_discards.map(func(c: PlayingCard) -> PlayingCard: return drawn if c == card else c))
+	return drawn
+
+
+# Discard Insurance: a crib discard returns to the hand and a hand card goes to the crib instead.
+func swap_crib_with_hand(crib_card: PlayingCard, hand_card: PlayingCard) -> bool:
+	var hand: CardHand = hands[PLAYER_ID]
+	if not _crib_card(PLAYER_ID, crib_card) or not hand.cards.has(hand_card):
+		return false
+	_exchange(crib_card, hand_card, hand)
+	rule_discards.assign(rule_discards.map(func(c: PlayingCard) -> PlayingCard: return hand_card if c == crib_card else c))
+	return true
+
+
+# Crib Swap: one of the player's crib discards trades places with one of the opponent's.
+func swap_crib_cards(own_card: PlayingCard, other_card: PlayingCard) -> bool:
+	if not _crib_card(PLAYER_ID, own_card) or not _crib_card(OPPONENT_ID, other_card):
+		return false
+	var a := crib.cards.find(own_card)
+	var b := crib.cards.find(other_card)
+	crib.cards[a] = other_card
+	crib.cards[b] = own_card
+	crib_manipulated = true
+	rule_discards.assign(rule_discards.map(func(c: PlayingCard) -> PlayingCard: return other_card if c == own_card else c))
+	return true
+
+
+func _exchange(crib_card: PlayingCard, hand_card: PlayingCard, hand: CardHand) -> void:
+	crib.cards[crib.cards.find(crib_card)] = hand_card
+	hand.remove_card(hand_card)
+	hand.add_cards([crib_card] as Array[PlayingCard])
+	if crib_card.owner_id == PLAYER_ID:
+		crib_manipulated = true
+
+
+# Wild Discard: a crib discard counts as any rank, but only for the crib.
+func wild_discard(card: PlayingCard, rank: int) -> bool:
+	if rank < 1 or rank > 13 or phase != Phase.DISCARD or not crib.cards.has(card) or card.owner_id != PLAYER_ID:
+		return false
+	card.override_rank(rank)
+	if not temp_cards.has(card):
+		temp_cards.append(card)
+	return true
+
+
+# Score Audit: after scoring, +2 per card of one chosen scoring combination (index into audit_events), max 10.
+func audit_events() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for scope in ["hand", "crib"]:
+		for event in PegRules.scoring_events(show_events[PLAYER_ID][scope]):
+			out.append(event)
+	return out
+
+
+func audit(index: int) -> int:
+	var options := audit_events()
+	if phase != Phase.DONE or index < 0 or index >= options.size():
+		return 0
+	var gained := mini(2 * options[index]["cards"].size(), 10)
+	_bank(PLAYER_ID, gained)
+	return gained
+
+
+# Panic Button: rescored once with one random card of the hand replaced from the draw pile.
+func panic_rescore(rng: RandomNumberGenerator) -> int:
+	var hand: CardHand = hands[PLAYER_ID]
+	var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
+	if hand.size() == 0 or pile.is_empty() or cut_card == null:
+		return 0
+	var cards: Array = hand.cards.duplicate()
+	cards[rng.randi_range(0, cards.size() - 1)] = pile[pile.size() - 1]
+	var result := Scoring.score_hand(cards, cut_card)
+	return int(result["total"])
 
 
 # Loaded Deck: replaces a hand card with the next card of `rank` in the draw pile; null when none is left.
@@ -187,7 +351,7 @@ func second_deal(card: PlayingCard) -> PlayingCard:
 	var hand: CardHand = hands[PLAYER_ID]
 	if not hand.cards.has(card) or decks[PLAYER_ID].size() == 0:
 		return null
-	var replacement: PlayingCard = decks[PLAYER_ID].draw(1)[0]
+	var replacement: PlayingCard = _draw_replacement()
 	hand.remove_card(card)
 	hand.add_cards([replacement] as Array[PlayingCard])
 	burned.append(card)
@@ -418,10 +582,31 @@ func _remember_hand() -> void:
 
 # Banks the hand-level peg rules once the whole show has been scored. Points lost never go below zero.
 func _apply_peg_rules() -> void:
-	if loadout == null or winner_id != "" or loadout.pegs.is_empty():
+	if loadout == null or winner_id != "":
 		return
-	for rule in PegRules.resolve(loadout, _rule_context()):
+	var rules: Array[Dictionary] = []
+	if not loadout.pegs.is_empty():
+		rules.append_array(PegRules.resolve(loadout, _rule_context()))
+	if not loadout.armed.is_empty():
+		var context := _rule_context()
+		context["round"] = self
+		context["hand_score"] = int(scores[PLAYER_ID])
+		context["scores"] = {
+			"player": int(carried.get(PLAYER_ID, 0)) + int(scores[PLAYER_ID]),
+			"opponent": int(carried.get(OPPONENT_ID, 0)) + int(scores[OPPONENT_ID]),
+		}
+		rules.append_array(TokenRules.resolve(loadout, context))
+	if loadout.bank_amount > 0 and loadout.bank_age >= 1:
+		var returned := loadout.bank_amount
+		loadout.bank_amount = 0
+		loadout.bank_age = 0
+		scores[PLAYER_ID] += returned
+		show_results.append({"label": "Point Bank", "owner_id": PLAYER_ID, "result": {"total": returned, "events": [{"type": "peg_rule", "points": returned, "cards": [] as Array[PlayingCard], "description": "Point Bank: +%d" % returned, "key": "TOK-042"}]}})
+	for rule in rules:
 		var points: int = rule["points"]
+		if points < 0 and loadout.armed.has("point_guard"):
+			loadout.armed.erase("point_guard")
+			continue
 		var steal: int = mini(int(rule["steal"]), int(scores[OPPONENT_ID]))
 		if steal > 0:
 			scores[OPPONENT_ID] -= steal

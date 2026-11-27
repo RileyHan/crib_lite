@@ -29,6 +29,13 @@ static func all() -> Array[TokenData]:
 	list.append(_token(18, "Scavenger", R.RARE, 12, "scavenger", "After winning your next encounter, receive a random Common or Uncommon token."))
 	list.append(_token(19, "Lucky Break", R.UNCOMMON, 8, "lucky_break", "Reroll the shop's stock once for free. Use while in the shop."))
 	list.append(_token(20, "Clean Slate", R.COMMON, 5, "clean_slate", "Remove one negative status effect. Not consumed if none apply."))
+	# Tokens 21-50: names, prices, rarities and text come from ItemDefinitions; the kind selects the effect.
+	var kinds := ["hand_spy", "crib_picker", "pocket_change", "double_agent", "extra_pocket", "deep_pocket", "hand_trimmer",
+		"crib_saboteur", "late_fee", "threes_a_crowd", "crib_forecast", "dealers_choice", "crib_tax", "discard_insurance",
+		"card_counting", "loaded_draw", "bounty", "point_guard", "panic_button", "crib_swap", "pegging_preview", "point_bank",
+		"cold_read", "crib_guard", "wild_discard", "score_audit", "backhand", "trade_secret", "bonus_doubler", "last_laugh"]
+	for index in kinds.size():
+		list.append(_token(21 + index, "Token %d" % (21 + index), R.COMMON, 5, kinds[index], ""))
 	return list
 
 

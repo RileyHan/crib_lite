@@ -26,11 +26,11 @@ func _give(loadout: ScoreLoadout, kind: String) -> TokenData:
 
 func _initialize() -> void:
 	var catalog := TokenCatalog.all()
-	_check(catalog.size(), 20, "twenty tokens")
+	_check(catalog.size(), 50, "fifty tokens")
 	for token in catalog:
 		_check(load("res://resources/tokens/%s.tres" % token.id) != null, true, "%s resource" % token.id)
 	var config: RunConfig = load("res://resources/run/run_default.tres")
-	_check(config.token_pool.size(), 20, "token pool")
+	_check(config.token_pool.size(), 50, "token pool")
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_u7t6o"]
+
+[resource]
+script = ExtResource("1_u7t6o")
+id = "TOK-043"
+display_name = "Cold Read"
+description = "If your hand contains no repeated ranks, gain 8 points; otherwise lose 2."
+rarity = 1
+base_price = 8
+kind = "cold_read"

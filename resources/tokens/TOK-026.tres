@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_bvtem"]
+
+[resource]
+script = ExtResource("1_bvtem")
+id = "TOK-026"
+display_name = "Deep Pocket"
+description = "Draw two additional cards at the start of the hand, giving you 8 cards for crib selection; discard the normal required number to the crib."
+rarity = 3
+base_price = 20
+kind = "deep_pocket"

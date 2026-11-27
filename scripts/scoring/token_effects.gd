@@ -101,6 +101,86 @@ static func _activate(token: TokenData, loadout: ScoreLoadout, context: Dictiona
 			return _ok("Shop rerolled.")
 		"clean_slate":
 			return _fail("No negative status effect to remove (token kept).")
+	return _activate_late(token, loadout, context)
+
+
+# Tokens 021..050. Hand-end tokens are armed on the loadout and resolved by TokenRules.
+static func _activate_late(token: TokenData, loadout: ScoreLoadout, context: Dictionary) -> Dictionary:
+	var card: PlayingCard = context.get("card", null)
+	var other: PlayingCard = context.get("other", null)
+	var round_state: CribbageRound = context.get("round", null)
+	var rng: RandomNumberGenerator = context.get("rng", null)
+	if rng == null:
+		rng = loadout.rng if loadout.rng != null else RandomNumberGenerator.new()
+	var kind := token.kind
+	if kind in TokenRules.ARMED:
+		if loadout.armed.has(kind):
+			return _fail("%s is already armed." % token.display_name)
+		loadout.armed[kind] = {"armed_by": token.id}
+		return _ok("%s armed for this hand." % token.display_name)
+	match kind:
+		"hand_spy":
+			if round_state == null or round_state.reveal_opponent_hand().is_empty():
+				return _fail("Use during the discard or pegging phase.")
+			return _ok("Opponent's hand revealed.")
+		"crib_picker":
+			if round_state == null or card == null or round_state.swap_opponent_crib_card(card, rng) == null:
+				return _fail("Pick one of the opponent's crib discards.")
+			return _ok("Opponent's crib card swapped.")
+		"pocket_change":
+			if round_state == null or round_state.steal_from_opponent(5) <= 0:
+				return _fail("The opponent has no points to take.")
+			return _ok("Stole points from the opponent.")
+		"extra_pocket", "deep_pocket":
+			if loadout.next_extra > 0:
+				return _fail("An extra-card token is already queued.")
+			loadout.next_extra = 1 if kind == "extra_pocket" else 2
+			return _ok("%d extra card(s) next hand." % loadout.next_extra)
+		"hand_trimmer", "trade_secret":
+			if round_state == null or card == null or round_state.swap_card(card) == null:
+				return _fail("Pick a card in your hand during the discard phase.")
+			return _ok("Card replaced.")
+		"crib_saboteur":
+			if round_state == null or card == null or round_state.swap_crib_with_pile(card, rng) == null:
+				return _fail("Pick one of your crib discards.")
+			return _ok("Crib card swapped with the draw pile.")
+		"crib_forecast":
+			if round_state == null or round_state.forecast_cut() == null:
+				return _fail("Use during the discard phase.")
+			return _ok("Cut card revealed.")
+		"dealers_choice":
+			if loadout.next_dealer != "":
+				return _fail("The next dealer is already chosen.")
+			loadout.next_dealer = loadout.owner_id
+			return _ok("You deal next hand.")
+		"discard_insurance":
+			if round_state == null or card == null or other == null or not round_state.swap_crib_with_hand(card, other):
+				return _fail("Pick a crib discard and a hand card.")
+			return _ok("Cards exchanged.")
+		"loaded_draw":
+			var wanted: int = context.get("rank", 0)
+			if round_state == null or wanted < 1 or wanted > 13:
+				return _fail("Choose a rank.")
+			round_state.loaded_rank = wanted
+			return _ok("Your next draw prefers that rank.")
+		"crib_swap":
+			if round_state == null or card == null or other == null or not round_state.swap_crib_cards(card, other):
+				return _fail("Pick one of your crib discards and one of the opponent's.")
+			return _ok("Crib cards traded.")
+		"pegging_preview":
+			if round_state == null or round_state.reveal_pegging_cards().is_empty():
+				return _fail("Use during pegging.")
+			return _ok("Opponent's remaining pegging cards revealed.")
+		"wild_discard":
+			var rank: int = context.get("rank", 0)
+			if round_state == null or card == null or not round_state.wild_discard(card, rank):
+				return _fail("Pick one of your crib discards and a rank.")
+			return _ok("Crib card is wild for this hand.")
+		"score_audit":
+			var index: int = context.get("index", -1)
+			if round_state == null or round_state.audit(index) <= 0:
+				return _fail("Use after scoring and pick a scoring combination.")
+			return _ok("Audit bonus awarded.")
 	return _fail("Unknown token.")
 
 

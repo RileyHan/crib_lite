@@ -30,7 +30,14 @@ var last_hand: Dictionary = {}
 var cards_removed := 0
 # PEG-131's reserve, paid out when the encounter is won.
 var reserve_bank := 0
-
+# Tokens armed for the current hand (kind -> payload), resolved by TokenRules; cleared when the hand ends.
+var armed: Dictionary = {}
+# Extra cards (Extra Pocket / Deep Pocket) and the dealer (Dealer's Choice) queued for the next hand.
+var next_extra := 0
+var next_dealer := ""
+# Point Bank: points set aside, returned after the following hand.
+var bank_amount := 0
+var bank_age := 0
 
 func _init(id: String = "player", random: RandomNumberGenerator = null) -> void:
 	owner_id = id
@@ -48,6 +55,9 @@ func begin_hand() -> void:
 
 
 func end_hand() -> void:
+	armed.clear()
+	if bank_amount > 0:
+		bank_age += 1
 	state.end_hand()
 
 
@@ -58,6 +68,11 @@ func end_round() -> void:
 func begin_encounter() -> void:
 	last_hand = {}
 	reserve_bank = 0
+	armed.clear()
+	bank_amount = 0
+	bank_age = 0
+	next_extra = 0
+	next_dealer = ""
 	state.begin_encounter()
 
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_qd0xb"]
+
+[resource]
+script = ExtResource("1_qd0xb")
+id = "TOK-021"
+display_name = "Hand Spy"
+description = "Before pegging begins, reveal all cards in the opponent's hand for this hand."
+rarity = 2
+base_price = 12
+kind = "hand_spy"

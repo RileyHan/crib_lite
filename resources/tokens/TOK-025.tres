@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_wcaij"]
+
+[resource]
+script = ExtResource("1_wcaij")
+id = "TOK-025"
+display_name = "Extra Pocket"
+description = "Draw one additional card at the start of the hand, giving you 7 cards for crib selection; discard the normal required number to the crib."
+rarity = 2
+base_price = 13
+kind = "extra_pocket"

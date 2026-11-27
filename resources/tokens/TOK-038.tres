@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_uorsf"]
+
+[resource]
+script = ExtResource("1_uorsf")
+id = "TOK-038"
+display_name = "Point Guard"
+description = "Prevent the next point loss you would suffer this hand, including a negative item effect."
+rarity = 1
+base_price = 8
+kind = "point_guard"

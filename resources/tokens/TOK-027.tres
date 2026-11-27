@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_66xpb"]
+
+[resource]
+script = ExtResource("1_66xpb")
+id = "TOK-027"
+display_name = "Hand Trimmer"
+description = "Remove one card from your hand outside crib selection and draw one replacement from the draw pile."
+kind = "hand_trimmer"

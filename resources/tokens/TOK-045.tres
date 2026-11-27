@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_rs2wi"]
+
+[resource]
+script = ExtResource("1_rs2wi")
+id = "TOK-045"
+display_name = "Wild Discard"
+description = "During crib selection, treat one selected discard as any rank for crib-combination checks only."
+rarity = 3
+base_price = 20
+kind = "wild_discard"

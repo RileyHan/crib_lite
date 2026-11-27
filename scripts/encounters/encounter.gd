@@ -73,6 +73,9 @@ func start_hand() -> CribbageRound:
 	if is_finished() or current_round != null:
 		return null
 	var dealer := dealer_for_hand(hands_played)
+	if loadout != null and loadout.next_dealer != "":
+		dealer = loadout.next_dealer
+		loadout.next_dealer = ""
 	current_round = CribbageRound.new(player_deck, opponent_deck, dealer)
 	current_round.perks = perks
 	current_round.loadout = loadout
