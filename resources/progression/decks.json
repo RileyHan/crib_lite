@@ -1,0 +1,132 @@
+{
+ "decks": [
+  {
+   "id": "DECK-001",
+   "name": "Standard Deck",
+   "effect": "No special modifiers.",
+   "composition": "Standard 52-card deck. Normal ranks and suits.",
+   "unlock": "Unlocked by default.",
+   "rarity": "Starter"
+  },
+  {
+   "id": "DECK-002",
+   "name": "Wild Deck",
+   "effect": "Adds wild cards that can substitute for other cards during scoring.",
+   "composition": "Standard 52 cards + 2 Jokers. Wild cards can substitute for rank and suit where applicable. Cannot independently create runs longer than 3 cards through substitution alone.",
+   "unlock": "Score 30 points in a single hand.",
+   "rarity": "Uncommon"
+  },
+  {
+   "id": "DECK-003",
+   "name": "Gut Punch",
+   "effect": "Removes several high-value and strategically important ranks.",
+   "composition": "Remove all Aces, 2s, Queens, and Kings. 36 cards remain.",
+   "unlock": "Win 3 encounters.",
+   "rarity": "Uncommon"
+  },
+  {
+   "id": "DECK-004",
+   "name": "Short Stack",
+   "effect": "Removes high cards to create a tighter, lower-rank deck.",
+   "composition": "Remove all 10s, Jacks, Queens, and Kings. 36 cards remain.",
+   "unlock": "Win an encounter without scoring a run.",
+   "rarity": "Uncommon"
+  },
+  {
+   "id": "DECK-005",
+   "name": "Double Down",
+   "effect": "Fifteens are worth more than normal.",
+   "composition": "Standard 52 cards. Every fifteen scores 4 points instead of 2. Other scoring categories remain unchanged.",
+   "unlock": "Score 10 fifteens in a single encounter.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-006",
+   "name": "Run It",
+   "effect": "Runs receive additional scoring based on their length.",
+   "composition": "Standard 52 cards. +1 point per card in each scored run. 3-card run = 4 points, 4-card run = 5 points, 5-card run = 6 points.",
+   "unlock": "Score 3 runs in a single hand.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-007",
+   "name": "Pair of Knuckles",
+   "effect": "Pairs and three-of-a-kind are more valuable.",
+   "composition": "Standard 52 cards. Pair = 3 points. Three-of-a-kind = 7 points. Four-of-a-kind remains unchanged.",
+   "unlock": "Score four-of-a-kind.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-008",
+   "name": "Peg Leg",
+   "effect": "Pegging scoring is increased.",
+   "composition": "Standard 52 cards. Pegging points are increased by 50%, rounded down. Examples: 1 → 1, 2 → 3, 3 → 4, 4 → 6. Hand and crib scoring remain unchanged.",
+   "unlock": "Win an encounter primarily through pegging.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-009",
+   "name": "Rich Deck",
+   "effect": "Starts with additional money but shop prices are higher.",
+   "composition": "Standard 52 cards. Start with +$20. Shop prices increased by 10%.",
+   "unlock": "Accumulate $50 during a run.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-010",
+   "name": "Gambler's Deck",
+   "effect": "Randomly assigns the player exactly one eligible relic from their currently unlocked pre-run relic pool; starts with $5 less than the Standard Deck starting amount.",
+   "composition": "Standard 52-card deck. After selecting Gambler's Deck, randomly select exactly 1 relic from the player's currently unlocked pre-run relic pool. This is the player's sole relic for the run. Start with $5 less than the Standard Deck starting amount.",
+   "unlock": "Lose an encounter and successfully complete a retry.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-011",
+   "name": "The House",
+   "effect": "Starts with additional money but begins in debt.",
+   "composition": "Standard 52 cards. Start with +$30 purchasing funds and $20 debt. Debt is tracked separately and must be repaid according to existing debt rules.",
+   "unlock": "Purchase 5 shop items.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-012",
+   "name": "Bounty Deck",
+   "effect": "Increased rewards for victories, but losses are more expensive.",
+   "composition": "Standard 52 cards. Gain an additional $5 on encounter victories. Lose $5 on encounter defeats. Money cannot fall below $0 unless the game supports debt.",
+   "unlock": "Win 5 consecutive encounters.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-013",
+   "name": "Blood Deck",
+   "effect": "Restricts the deck to red suits.",
+   "composition": "52 cards consisting exclusively of Hearts and Diamonds. 26 Hearts and 26 Diamonds. No Clubs or Spades.",
+   "unlock": "Score a flush.",
+   "rarity": "Rare"
+  },
+  {
+   "id": "DECK-014",
+   "name": "Chaos Deck",
+   "effect": "Randomizes the rank distribution of the deck.",
+   "composition": "52 cards across four suits. Ranks may be duplicated or missing. Composition is randomly generated once per run and saved.",
+   "unlock": "Unlock 8 other decks.",
+   "rarity": "Legendary"
+  },
+  {
+   "id": "DECK-015",
+   "name": "The Stripped Deck",
+   "effect": "Reduces the number of cards while maintaining a balanced rank distribution.",
+   "composition": "Remove one card per rank, randomized by suit. 39 cards remain, with exactly 3 cards of each rank.",
+   "unlock": "Win a boss with fewer than 40 cards.",
+   "rarity": "Legendary"
+  },
+  {
+   "id": "DECK-016",
+   "name": "The Dealer's Favor",
+   "effect": "Allows the player to replace a card in their hand once per encounter.",
+   "composition": "Standard 52 cards. Once per encounter, replace one hand card with a random draw. The replaced card is permanently removed from the encounter's available card pool.",
+   "unlock": "Win a boss without using card manipulation.",
+   "rarity": "Legendary"
+  }
+ ]
+}

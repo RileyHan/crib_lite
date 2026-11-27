@@ -17,7 +17,8 @@ var items: Dictionary = {}
 var total_points := 0
 var reached: Array[int] = []
 var unlocked: Dictionary = {}
-
+# Decks unlock through their own challenges (never Career Points); the Standard Deck is always available.
+var unlocked_decks: Dictionary = {"DECK-001": true}
 
 func _init(timeline_path: String = TIMELINE_PATH) -> void:
 	var file := FileAccess.open(timeline_path, FileAccess.READ)
@@ -82,14 +83,35 @@ func unlocked_ids(category: String) -> Array[String]:
 	return out
 
 
+func is_deck_unlocked(deck_id: String) -> bool:
+	return unlocked_decks.has(deck_id)
+
+
+# Records a challenge-based deck unlock; returns true only the first time. Unlocking 8 other decks unlocks the Chaos Deck.
+func unlock_deck(deck_id: String) -> bool:
+	if unlocked_decks.has(deck_id):
+		return false
+	unlocked_decks[deck_id] = true
+	var others := 0
+	for id in unlocked_decks:
+		if id != DeckCatalog.CHAOS and id != DeckCatalog.STANDARD:
+			others += 1
+	if others >= 8 and not unlocked_decks.has(DeckCatalog.CHAOS):
+		unlocked_decks[DeckCatalog.CHAOS] = true
+	return true
+
+
 func to_dict() -> Dictionary:
-	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys()}
+	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys(), "unlocked_decks": unlocked_decks.keys()}
 
 
 func from_dict(data: Dictionary) -> void:
 	total_points = maxi(0, int(data.get("total_points", 0)))
 	reached.clear()
 	unlocked.clear()
+	unlocked_decks = {"DECK-001": true}
+	for id in data.get("unlocked_decks", []):
+		unlocked_decks[str(id)] = true
 	for id in data.get("unlocked", []):
 		unlocked[str(id)] = true
 	for points in data.get("reached", []):
