@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_q5nbs"]
+
+[resource]
+script = ExtResource("1_q5nbs")
+id = "TOK-020"
+display_name = "Clean Slate"
+description = "Remove one negative status effect or penalty currently affecting the player or their next hand."
+kind = "clean_slate"

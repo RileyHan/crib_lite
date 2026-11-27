@@ -34,7 +34,7 @@ func _initialize() -> void:
 	_check(fresh.phase, RunState.Phase.SELECTING, "run starts directly at blind select with no starter picks")
 	_check(fresh.starter_relic_offer.is_empty(), true, "no starter relic offer")
 	_check(fresh.loadout.relics.size(), 1, "exactly one starting relic")
-	_check(fresh.loadout.relics[0].id, "rel_011", "the starting relic is Please Try Again")
+	_check(fresh.loadout.relics[0].id, "REL-011", "the starting relic is Please Try Again")
 	_check(fresh.loadout.pegs.size(), 0, "no starting pegs")
 	_check(fresh.choose_starter_relic(config.relic_pool[0]), false, "starter relic cannot be chosen")
 	_check(fresh.loadout.relics.size(), 1, "still one relic")

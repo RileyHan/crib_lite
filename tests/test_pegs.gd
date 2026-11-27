@@ -27,7 +27,7 @@ func _total(pegs: Array, cards_and_events: Array, seed_value := 3) -> Dictionary
 
 
 func _peg(number: int) -> PegData:
-	return load("res://resources/pegs/peg_%03d.tres" % number)
+	return load("res://resources/pegs/PEG-%03d.tres" % number)
 
 
 func _delta(number: int, data: Array) -> int:

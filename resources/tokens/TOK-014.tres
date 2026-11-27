@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_ng681"]
+
+[resource]
+script = ExtResource("1_ng681")
+id = "TOK-014"
+display_name = "Heavyweight"
+description = "Increase one selected card's base scoring value by +2 for the remainder of the run."
+kind = "heavyweight"

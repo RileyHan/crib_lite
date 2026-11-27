@@ -72,11 +72,12 @@ static func all() -> Array[PegData]:
 
 static func _peg(number: int, display_name: String, rarity: int, description: String, effects: Array[ScoreEffectData]) -> PegData:
 	var peg := PegData.new()
-	peg.id = "peg_%03d" % number
-	peg.display_name = display_name
-	peg.description = description
-	peg.rarity = rarity
-	peg.base_price = PRICES[rarity]
+	peg.id = "PEG-%03d" % number
+	var definition := ItemDefinitions.get_def(peg.id)
+	peg.display_name = definition.get("name", display_name)
+	peg.description = definition.get("effect", description)
+	peg.rarity = definition.get("rarity", rarity)
+	peg.base_price = PRICES[peg.rarity]
 	peg.effects = effects
 	return peg
 

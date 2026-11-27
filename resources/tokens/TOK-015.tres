@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_remr6"]
+
+[resource]
+script = ExtResource("1_remr6")
+id = "TOK-015"
+display_name = "Emergency Fund"
+description = "Immediately gain 10 shop currency."
+base_price = 4
+kind = "emergency_fund"

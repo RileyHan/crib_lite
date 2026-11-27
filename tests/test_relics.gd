@@ -12,7 +12,7 @@ func _check(actual: Variant, expected: Variant, label: String) -> void:
 
 
 func _relic(number: int) -> RelicData:
-	return load("res://resources/relics/rel_%03d.tres" % number)
+	return load("res://resources/relics/REL-%03d.tres" % number)
 
 
 func _initialize() -> void:
@@ -55,7 +55,7 @@ func _initialize() -> void:
 	_check(pick_run.phase, RunState.Phase.SELECTING, "run starts without a relic pick")
 	_check(pick_run.loadout.relics.size(), 1, "run starts with exactly one relic")
 	var offered := pick_run.loadout.relics[0]
-	_check(offered.id, "rel_011", "starting relic is Please Try Again")
+	_check(offered.id, "REL-011", "starting relic is Please Try Again")
 	_check(pick_run.choose_starter_relic(offered), false, "no relic can be picked")
 	_check(pick_run.loadout.relics.size(), 1, "relic is not duplicated")
 	pick_run.upgrade_shop = null

@@ -72,9 +72,8 @@ func apply_to(config: RunConfig) -> bool:
 	if not started:
 		return false
 	config.starting_currency = starting_funds(config.starting_currency)
-	var wanted := relic_id.to_lower().replace("-", "_")
 	for relic in config.relic_pool:
-		if relic.id == wanted:
+		if relic.id == relic_id:
 			config.starting_relics = [relic] as Array[RelicData]
 			return true
 	return false

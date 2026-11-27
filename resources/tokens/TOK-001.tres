@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_165d8"]
+
+[resource]
+script = ExtResource("1_165d8")
+id = "TOK-001"
+display_name = "Reinforcement"
+description = "Add +5 bonus Points to one selected card the first time it contributes to scoring in each hand."
+base_price = 4
+kind = "reinforcement"

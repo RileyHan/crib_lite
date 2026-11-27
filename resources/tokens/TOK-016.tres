@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_052e0"]
+
+[resource]
+script = ExtResource("1_052e0")
+id = "TOK-016"
+display_name = "Insurance"
+description = "If you lose the next encounter, prevent the loss and retry that encounter once without paying the normal retry cost; token is consumed."
+rarity = 3
+base_price = 22
+kind = "insurance"

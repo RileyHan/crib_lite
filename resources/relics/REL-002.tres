@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_x6f3l"]
+[ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_pqq0e"]
+
+[resource]
+script = ExtResource("2_pqq0e")
+id = "REL-002"
+display_name = "Accountant Relic"
+description = "At the end of each encounter, gain +1 shop currency for each different scoring combination type you scored during that encounter, up to +5 currency."
+hook = "accountant"
+amount = 5

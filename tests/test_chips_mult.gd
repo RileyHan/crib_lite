@@ -26,7 +26,7 @@ func _loadout(peg_ids: Array) -> ScoreLoadout:
 	rng.seed = 3
 	var loadout := ScoreLoadout.new("player", rng)
 	for id in peg_ids:
-		loadout.add_peg(load("res://resources/pegs/%s.tres" % id))
+		loadout.add_peg(load("res://tests/fixtures/pegs/%s.tres" % id))
 	return loadout
 
 

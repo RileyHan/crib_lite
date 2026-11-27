@@ -21,11 +21,11 @@ func _events(list: Array) -> Array[Dictionary]:
 
 
 func _peg(id: String) -> PegData:
-	return load("res://resources/pegs/%s.tres" % id)
+	return load("res://tests/fixtures/pegs/%s.tres" % id)
 
 
 func _relic(id: String) -> RelicData:
-	return load("res://resources/relics/%s.tres" % id)
+	return load("res://tests/fixtures/relics/%s.tres" % id)
 
 
 func _pegs(ids: Array) -> Array[PegData]:

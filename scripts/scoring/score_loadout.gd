@@ -171,7 +171,7 @@ func _apply_enhancements(events: Array) -> Dictionary:
 				if hit:
 					points += LUCKY_POINTS
 			if card.enhancements.has("amplifier"):
-				state.add_entry({"key": "amplifier_%d" % id, "source_id": "tok_002", "kind": ScoreEffectData.Kind.ADD_MULT, "value": 1.0, "duration": ScoreState.HAND, "left": 0})
+				state.add_entry({"key": "amplifier_%d" % id, "source_id": "TOK-002", "kind": ScoreEffectData.Kind.ADD_MULT, "value": 1.0, "duration": ScoreState.HAND, "left": 0})
 				enhancement_log.append({"card": card, "text": "Amplifier +1 Mult this hand", "points": 0})
 			if points > 0:
 				copy["points"] = int(copy["points"]) + points

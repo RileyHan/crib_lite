@@ -124,7 +124,7 @@ func _initialize() -> void:
 	applied.start()
 	_check(applied.apply_to(config), true, "applied to RunConfig")
 	_check(config.starting_relics.size(), 1, "exactly one relic")
-	_check(config.starting_relics[0].id, applied.relic_id.to_lower().replace("-", "_"), "the assigned relic")
+	_check(config.starting_relics[0].id, applied.relic_id, "the assigned relic")
 	_check(config.starting_currency, 5, "funds reduced")
 
 	print("test_run_setup: %s" % ("PASS" if failures == 0 else "FAIL (%d)" % failures))

@@ -28,7 +28,7 @@ func _initialize() -> void:
 	var run := QAScenario.new().build()
 	var snap := QAState.snapshot(run)
 	_check(snap["relics"]["owned_count"], 1, "exactly one relic at start")
-	_check(snap["relics"]["owned"][0]["id"], "rel_011", "Please Try Again is owned")
+	_check(snap["relics"]["owned"][0]["id"], "REL-011", "Please Try Again is owned")
 	_check(snap["peg_count"], 0, "zero pegs at start")
 	_check(run.phase, RunState.Phase.SELECTING, "no starter picks")
 	var unlocked := 0

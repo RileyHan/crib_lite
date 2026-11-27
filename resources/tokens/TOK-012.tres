@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_4h85v"]
+
+[resource]
+script = ExtResource("1_4h85v")
+id = "TOK-012"
+display_name = "Chromatic"
+description = "Give one selected card a second suit of your choice for flush calculations."
+rarity = 3
+base_price = 20
+kind = "chromatic"

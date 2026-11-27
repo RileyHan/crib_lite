@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_5gjer"]
+
+[resource]
+script = ExtResource("1_5gjer")
+id = "TOK-005"
+display_name = "Rank Swap"
+description = "Choose a rank; replace one card in your hand with the next available card of that rank from the draw pile."
+rarity = 2
+base_price = 11
+kind = "loaded_deck"

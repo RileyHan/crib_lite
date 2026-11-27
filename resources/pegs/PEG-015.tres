@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_100jb"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_87fsi"]
+
+[sub_resource type="Resource" id="Resource_v7iyg"]
+script = ExtResource("1_100jb")
+kind = 0
+value = 5.0
+category = "pair"
+event_keys = PackedStringArray("three_of_a_kind", "full_house")
+
+[resource]
+script = ExtResource("2_87fsi")
+id = "PEG-015"
+display_name = "Three's Company"
+description = "Three-of-a-kind grants an additional +5 Points."
+rarity = 1
+base_price = 7
+effects = Array[ExtResource("1_100jb")]([SubResource("Resource_v7iyg")])

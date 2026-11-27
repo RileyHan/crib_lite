@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_3duf0"]
+
+[resource]
+script = ExtResource("1_3duf0")
+id = "TOK-006"
+display_name = "Suit Swap"
+description = "Change the suit of one card in your hand to a suit of your choice for scoring purposes."
+rarity = 1
+base_price = 7
+kind = "suit_swap"

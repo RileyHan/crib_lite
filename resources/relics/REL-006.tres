@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_roq2v"]
+[ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_v5c1k"]
+
+[resource]
+script = ExtResource("2_v5c1k")
+id = "REL-006"
+display_name = "Open Table"
+description = "Draw 1 additional card at the start of each hand, then choose the normal number of cards to play/discard under the game's hand rules."
+hook = "extra_card"
+amount = 1

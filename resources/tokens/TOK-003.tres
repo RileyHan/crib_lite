@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TokenData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/token_data.gd" id="1_frwjh"]
+
+[resource]
+script = ExtResource("1_frwjh")
+id = "TOK-003"
+display_name = "Mulligan"
+description = "Discard the current hand and draw a completely new hand from the remaining deck."
+rarity = 2
+base_price = 12
+kind = "mulligan"

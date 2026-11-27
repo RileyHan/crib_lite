@@ -34,10 +34,11 @@ static func all() -> Array[TokenData]:
 
 static func _token(number: int, display_name: String, rarity: int, price: int, kind: String, description: String) -> TokenData:
 	var token := TokenData.new()
-	token.id = "tok_%03d" % number
-	token.display_name = display_name
-	token.description = description
-	token.rarity = rarity as PegData.Rarity
-	token.base_price = price
+	token.id = "TOK-%03d" % number
+	var definition := ItemDefinitions.get_def(token.id)
+	token.display_name = definition.get("name", display_name)
+	token.description = definition.get("effect", description)
+	token.rarity = definition.get("rarity", rarity) as PegData.Rarity
+	token.base_price = definition.get("price", price)
 	token.kind = kind
 	return token

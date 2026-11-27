@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PegData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_f5bes"]
+[ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_w7sn2"]
+
+[sub_resource type="Resource" id="Resource_lxill"]
+script = ExtResource("1_f5bes")
+kind = 0
+value = 5.0
+category = "flush"
+event_keys = PackedStringArray()
+per = 3
+
+[resource]
+script = ExtResource("2_w7sn2")
+id = "PEG-039"
+display_name = "Perfect Harmony"
+description = "+5 Points for every different rank represented in a scored flush."
+rarity = 2
+base_price = 11
+effects = Array[ExtResource("1_f5bes")]([SubResource("Resource_lxill")])

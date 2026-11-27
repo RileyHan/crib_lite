@@ -31,11 +31,12 @@ static func all() -> Array[RelicData]:
 
 static func _relic(number: int, display_name: String, rarity: int, description: String, effects: Array[ScoreEffectData], hook := "", amount := 0) -> RelicData:
 	var relic := RelicData.new()
-	relic.id = "rel_%03d" % number
-	relic.display_name = display_name
-	relic.description = description
-	relic.rarity = rarity
-	relic.base_price = PRICES[rarity]
+	relic.id = "REL-%03d" % number
+	var definition := ItemDefinitions.get_def(relic.id)
+	relic.display_name = definition.get("name", display_name)
+	relic.description = definition.get("effect", description)
+	relic.rarity = definition.get("rarity", rarity)
+	relic.base_price = PRICES[relic.rarity]
 	relic.effects = effects
 	relic.hook = hook
 	relic.amount = amount
