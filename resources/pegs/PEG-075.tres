@@ -7,6 +7,6 @@
 script = ExtResource("2_gdr6x")
 id = "PEG-075"
 display_name = "Misdeal"
-description = "Gain +8 Points if you score no pairs this hand; otherwise lose 4 Points."
+description = "Gain +12 Points if you score no pairs this hand; otherwise lose 2 Points."
 rarity = 2
 base_price = 11

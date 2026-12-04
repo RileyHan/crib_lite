@@ -7,6 +7,6 @@
 script = ExtResource("2_chk4x")
 id = "PEG-106"
 display_name = "Risky Runs"
-description = "Each run scores +3 Points; if no run scores, lose 4 Points."
+description = "Each run scores +5 Points; if no run scores, lose 2 Points."
 rarity = 2
 base_price = 11

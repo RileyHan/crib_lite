@@ -7,6 +7,6 @@
 script = ExtResource("2_8ep32")
 id = "PEG-065"
 display_name = "Perfect Coverage"
-description = "+10 Points if every card in the retained scoring hand contributes to at least one scored combination; otherwise lose 3 Points."
+description = "+20 Points if every card in the retained scoring hand contributes to at least one scored combination; otherwise lose 2 Points."
 rarity = 2
 base_price = 11

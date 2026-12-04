@@ -183,7 +183,7 @@ static func resolve(loadout: ScoreLoadout, context: Dictionary) -> Array[Diction
 		for card in ctx["hand_cards"]:
 			if not covered.has(card):
 				all_covered = false
-		_add(out, "PEG-065", 10 if all_covered else -3)
+		_add(out, "PEG-065", 20 if all_covered else -2)
 	if loadout.has_peg("PEG-066"):
 		if count_type(events, "flush") > 0:
 			_add(out, "PEG-066", 0, 3)
@@ -215,7 +215,7 @@ static func resolve(loadout: ScoreLoadout, context: Dictionary) -> Array[Diction
 				matched += 1
 		_add(out, "PEG-074", matched)
 	if loadout.has_peg("PEG-075"):
-		_add(out, "PEG-075", 8 if count_pairs(events) == 0 else -4)
+		_add(out, "PEG-075", 12 if count_pairs(events) == 0 else -2)
 	_resolve_082_104(loadout, ctx, out)
 	_resolve_105_149(loadout, ctx, out)
 	return out
@@ -266,7 +266,7 @@ static func _resolve_105_149(loadout: ScoreLoadout, ctx: Dictionary, out: Array[
 	if loadout.has_peg("PEG-105"):
 		_add(out, "PEG-105", 3 * fifteens if fifteens > 0 else -5)
 	if loadout.has_peg("PEG-106"):
-		_add(out, "PEG-106", 3 * runs if runs > 0 else -4)
+		_add(out, "PEG-106", 5 * runs if runs > 0 else -2)
 	if loadout.has_peg("PEG-107"):
 		_add(out, "PEG-107", 2 * pairs if pairs > 0 else -3)
 	if loadout.has_peg("PEG-108") and count_pairs(hand_events) > 0 and count_type(hand_events, "run") > 0:
@@ -330,7 +330,7 @@ static func _resolve_105_149(loadout: ScoreLoadout, ctx: Dictionary, out: Array[
 			if not covered.has(card):
 				all_in = false
 		if all_in:
-			_add(out, "PEG-123", 10)
+			_add(out, "PEG-123", 15)
 	if loadout.has_peg("PEG-124") and not hand_cards.is_empty():
 		var covered := _covered(hand_events)
 		var dead := 0
@@ -446,8 +446,8 @@ static func _resolve_082_104(loadout: ScoreLoadout, ctx: Dictionary, out: Array[
 		_add(out, "PEG-100", size)
 	if loadout.has_peg("PEG-101") and size <= 3:
 		_add(out, "PEG-101", 8)
-	if loadout.has_peg("PEG-102") and size >= 6:
-		_add(out, "PEG-102", 8)
+	if loadout.has_peg("PEG-102") and size >= 5:
+		_add(out, "PEG-102", 12)
 	if loadout.has_peg("PEG-103"):
 		_add(out, "PEG-103", mini(int(ctx["draws"]), 4))
 	if loadout.has_peg("PEG-104"):

@@ -7,6 +7,6 @@
 script = ExtResource("2_7ci22")
 id = "PEG-102"
 display_name = "Big Hand"
-description = "If your retained hand has 6 or more cards, gain +8 Points."
+description = "If your retained hand has 5 or more cards, gain +12 Points."
 rarity = 2
 base_price = 11

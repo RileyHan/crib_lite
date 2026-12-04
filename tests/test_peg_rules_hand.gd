@@ -93,7 +93,7 @@ func _init() -> void:
 	check("119 low score", _pts(_run("PEG-119", _ctx([f1])), "PEG-119") == 6)
 	check("120 two types", _pts(_run("PEG-120", _ctx([f1, pair])), "PEG-120") == 3)
 	check("121 repeat offender", _pts(_run("PEG-121", _ctx([f1, f2, pair])), "PEG-121") == 2)
-	check("123 clean sweep", _pts(_run("PEG-123", _ctx([f1, f2], {"hand_cards": hand})), "PEG-123") == 10)
+	check("123 clean sweep", _pts(_run("PEG-123", _ctx([f1, f2], {"hand_cards": hand})), "PEG-123") == 15)
 	check("124 dead weight", _pts(_run("PEG-124", _ctx([f1], {"hand_cards": hand})), "PEG-124") == -4)
 	check("126 crib sabotage steals up to 3", _steal(_run("PEG-126", _ctx([], {"opp_crib_events": [f1]})), "PEG-126") == 2)
 	check("128 dealer switch", _pts(_run("PEG-128", _ctx([], {"is_dealer": true, "prev": {"dealer": "opponent"}})), "PEG-128") == 4)

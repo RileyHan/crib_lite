@@ -7,6 +7,6 @@
 script = ExtResource("2_h7u6i")
 id = "PEG-123"
 display_name = "Clean Sweep"
-description = "Gain +10 Points if every card in your retained hand contributes to at least one scored combination."
+description = "Gain +15 Points if every card in your retained hand contributes to at least one scored combination."
 rarity = 2
 base_price = 11

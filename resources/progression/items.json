@@ -1575,7 +1575,7 @@
   {
    "id": "PEG-065",
    "name": "Perfect Coverage",
-   "effect": "+10 Points if every card in the retained scoring hand contributes to at least one scored combination; otherwise lose 3 Points.",
+   "effect": "+20 Points if every card in the retained scoring hand contributes to at least one scored combination; otherwise lose 2 Points.",
    "trigger": "Entire hand",
    "points": "+10 Points or -3 Points",
    "conditions": "Evaluate the five-card scoring hand; starter-card participation does not substitute for a retained card.",
@@ -1695,7 +1695,7 @@
   {
    "id": "PEG-075",
    "name": "Misdeal",
-   "effect": "Gain +8 Points if you score no pairs this hand; otherwise lose 4 Points.",
+   "effect": "Gain +12 Points if you score no pairs this hand; otherwise lose 2 Points.",
    "trigger": "Hand result",
    "points": "+8 Points or -4 Points",
    "conditions": "Pair counting uses standard cribbage pair enumeration.",
@@ -2019,7 +2019,7 @@
   {
    "id": "PEG-102",
    "name": "Big Hand",
-   "effect": "If your retained hand has 6 or more cards, gain +8 Points.",
+   "effect": "If your retained hand has 5 or more cards, gain +12 Points.",
    "trigger": "Retained hand size",
    "points": "+8 Points",
    "conditions": "Per hand.",
@@ -2067,7 +2067,7 @@
   {
    "id": "PEG-106",
    "name": "Risky Runs",
-   "effect": "Each run scores +3 Points; if no run scores, lose 4 Points.",
+   "effect": "Each run scores +5 Points; if no run scores, lose 2 Points.",
    "trigger": "Run scoring",
    "points": "+3 per run or -4",
    "conditions": "Per hand.",
@@ -2271,7 +2271,7 @@
   {
    "id": "PEG-123",
    "name": "Clean Sweep",
-   "effect": "Gain +10 Points if every card in your retained hand contributes to at least one scored combination.",
+   "effect": "Gain +15 Points if every card in your retained hand contributes to at least one scored combination.",
    "trigger": "Card contribution",
    "points": "+10 Points",
    "conditions": "Per hand.",
