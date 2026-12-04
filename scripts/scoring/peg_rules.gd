@@ -105,6 +105,22 @@ static func _has_rank(cards: Array, rank: int) -> bool:
 	return false
 
 
+static func _largest_suit_group(hand_cards: Array, cut_card) -> Array:
+	var groups := {}
+	for card in hand_cards:
+		if not groups.has(card.suit):
+			groups[card.suit] = []
+		groups[card.suit].append(card)
+	var best: Array = []
+	for suit in groups:
+		var group: Array = groups[suit].duplicate()
+		if cut_card != null and cut_card.suit == suit:
+			group.append(cut_card)
+		if group.size() > best.size():
+			best = group
+	return best
+
+
 static func _with_defaults(ctx: Dictionary) -> Dictionary:
 	var base := {
 		"opp_crib_events": [], "play_points": [], "cards_left": 0, "pegged": false, "forced_go": 0, "draws": 0,
@@ -174,6 +190,16 @@ static func resolve(loadout: ScoreLoadout, context: Dictionary) -> Array[Diction
 		var pick: String = COMBO_TYPES[ctx["rng"].randi_range(0, COMBO_TYPES.size() - 1)]
 		if count_type(events, pick) > 0:
 			_add(out, "PEG-064", 10)
+	if loadout.has_peg("PEG-039") or loadout.has_peg("PEG-040"):
+		var suited := _largest_suit_group(ctx["hand_cards"], ctx["cut_card"])
+		if suited.size() >= 3:
+			if loadout.has_peg("PEG-039"):
+				_add(out, "PEG-039", 5 * _ranks(suited).size())
+			if loadout.has_peg("PEG-040"):
+				var bonus := 0
+				for card in suited:
+					bonus += ScoreTable.rank_bonus(card.rank)
+				_add(out, "PEG-040", bonus)
 	if loadout.has_peg("PEG-065") and not own_hand.is_empty():
 		var covered := {}
 		for event in scoring_events(own_hand):

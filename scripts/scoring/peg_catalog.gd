@@ -54,8 +54,8 @@ static func all() -> Array[PegData]:
 	pegs.append(_peg(36, "Suit Streak", 1, "Flushes give +3 Points, growing by +3 for every consecutive hand that scored a flush.", [_fx(K.CHIPS, 3, "flush", {"streak_step": 3.0})]))
 	pegs.append(_peg(37, "Colour Theory", 1, "+5 Points per combination that contains a flush card.", [_fx(K.CHIPS, 5, "any", {"flush_overlap": true})]))
 	pegs.append(_peg(38, "Lucky Suit", 2, "Flushes give +10 Points, with a 20% chance to double it.", [_fx(K.CHIPS, 10, "flush", {"double_chance": 0.2})]))
-	pegs.append(_peg(39, "Perfect Harmony", 2, "+5 Points per distinct rank in a flush.", [_fx(K.CHIPS, 5, "flush", {"per": 3})]))
-	pegs.append(_peg(40, "Royal Flush", 3, "Per flush card: 2-5 +2, 6-9 +4, 10-K +6, Ace +8 Points.", [_fx(K.CHIPS, 1, "flush", {"per": 5})]))
+	pegs.append(_peg(39, "Perfect Harmony", 2, "+5 Points per distinct rank among 3 or more same-suit cards in your hand.", [] as Array[ScoreEffectData]))
+	pegs.append(_peg(40, "Royal Flush", 3, "With 3 or more same-suit cards in your hand: 2-5 +2, 6-9 +4, 10-K +6, Ace +8 Points each.", [] as Array[ScoreEffectData]))
 	# ---- Special --------------------------------------------------------------------------------------
 	pegs.append(_peg(41, "Variety Pack", 0, "+5 Points per distinct combination type in the hand.", [_fx(K.CHIPS, 5, "any", {"timing": 1, "per": 6})]))
 	pegs.append(_peg(42, "Face Value", 0, "+3 Points per J/Q/K that contributes to the hand.", [_fx(K.CHIPS, 3, "any", {"timing": 1, "per": 9})]))

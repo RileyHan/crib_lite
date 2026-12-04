@@ -93,6 +93,11 @@ func _init() -> void:
 	check("119 low score", _pts(_run("PEG-119", _ctx([f1])), "PEG-119") == 6)
 	check("120 two types", _pts(_run("PEG-120", _ctx([f1, pair])), "PEG-120") == 3)
 	check("121 repeat offender", _pts(_run("PEG-121", _ctx([f1, f2, pair])), "PEG-121") == 2)
+	var suited := [_card(1, PlayingCard.Suit.HEARTS), _card(5, PlayingCard.Suit.HEARTS), _card(9, PlayingCard.Suit.HEARTS), _card(12, PlayingCard.Suit.SPADES)]
+	check("039 three suited cards", _pts(_run("PEG-039", _ctx([], {"hand_cards": suited})), "PEG-039") == 15)
+	check("040 three suited cards", _pts(_run("PEG-040", _ctx([], {"hand_cards": suited})), "PEG-040") == 14)
+	check("040 cut joins the suit", _pts(_run("PEG-040", _ctx([], {"hand_cards": suited, "cut_card": _card(10, PlayingCard.Suit.HEARTS)})), "PEG-040") == 20)
+	check("039 needs three suited", _pts(_run("PEG-039", _ctx([], {"hand_cards": [suited[0], suited[1], suited[3], _card(3, PlayingCard.Suit.CLUBS)]})), "PEG-039") == 0)
 	check("123 clean sweep", _pts(_run("PEG-123", _ctx([f1, f2], {"hand_cards": hand})), "PEG-123") == 15)
 	check("124 dead weight", _pts(_run("PEG-124", _ctx([f1], {"hand_cards": hand})), "PEG-124") == -4)
 	check("126 crib sabotage steals up to 3", _steal(_run("PEG-126", _ctx([], {"opp_crib_events": [f1]})), "PEG-126") == 2)

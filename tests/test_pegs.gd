@@ -41,7 +41,8 @@ func _initialize() -> void:
 	for peg in catalog:
 		if int(peg.id.substr(4)) <= 50:
 			rarities[peg.rarity] = int(rarities.get(peg.rarity, 0)) + 1
-			_check(peg.effects.is_empty(), false, "%s has effects" % peg.id)
+			if peg.id not in ["PEG-039", "PEG-040"]:
+				_check(peg.effects.is_empty(), false, "%s has effects" % peg.id)
 		_check(load("res://resources/pegs/%s.tres" % peg.id) != null, true, "%s resource" % peg.id)
 	_check(rarities, {0: 20, 1: 15, 2: 10, 3: 5}, "rarity spread")
 	var config: RunConfig = load("res://resources/run/run_default.tres")
