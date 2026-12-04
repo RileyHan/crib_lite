@@ -7,6 +7,11 @@ extends RefCounted
 # A substitution may never make a joker part of a run longer than MAX_RUN_WITH_JOKER cards.
 
 const MAX_RUN_WITH_JOKER := 3
+const CACHE_LIMIT := 20000
+
+# Best joker (rank, suit) choice per hand/cut, keyed by the non-joker cards. Jokers' overridden rank/suit are
+# never part of the key.
+static var _choice_cache := {}
 
 
 static func jokers_in(cards: Array) -> Array[PlayingCard]:
@@ -22,15 +27,21 @@ static func score_hand(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool
 	var jokers := jokers_in(hand)
 	if cut != null and cut.is_joker and not jokers.has(cut):
 		jokers.append(cut)
+	var key := _cache_key(hand, cut, is_crib)
+	if _choice_cache.has(key):
+		var cached: Array = _choice_cache[key]
+		for index in jokers.size():
+			_assign(jokers[index], cached[index][0], cached[index][1])
+		return Scoring.score_plain(hand, cut, is_crib)
 	var best := {"total": -1, "events": []}
 	var best_choice: Array = []
+	var options := _joker_options(hand, cut)
 	var choices: Array = [[]]
 	for joker in jokers:
 		var next: Array = []
 		for prefix in choices:
-			for rank in range(1, 14):
-				for suit in 4:
-					next.append(prefix + [[rank, suit]])
+			for option in options:
+				next.append(prefix + [option])
 		choices = next
 	for choice in choices:
 		for index in jokers.size():
@@ -48,7 +59,47 @@ static func score_hand(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool
 		return Scoring.score_plain(hand, cut, is_crib)
 	for index in jokers.size():
 		_assign(jokers[index], best_choice[index][0], best_choice[index][1])
+	if _choice_cache.size() >= CACHE_LIMIT:
+		_choice_cache.clear()
+	_choice_cache[key] = best_choice
 	return best
+
+
+# Suits only matter for flushes and nobs, so a joker only considers suits already on the table plus the lowest
+# absent suit (all absent suits score identically). Iteration is rank-major, suit-minor so ties keep resolving to
+# the lowest rank, then lowest suit.
+static func _joker_options(hand: Array[PlayingCard], cut: PlayingCard) -> Array:
+	var present := {}
+	for card in hand:
+		if not card.is_joker:
+			present[int(card.suit)] = true
+	if cut != null and not cut.is_joker:
+		present[int(cut.suit)] = true
+	var suits: Array = []
+	var absent_added := false
+	for suit in 4:
+		if present.has(suit):
+			suits.append(suit)
+		elif not absent_added:
+			suits.append(suit)
+			absent_added = true
+	var options: Array = []
+	for rank in range(1, 14):
+		for suit in suits:
+			options.append([rank, suit])
+	return options
+
+
+static func _cache_key(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool) -> String:
+	var parts: PackedStringArray = []
+	for card in hand:
+		parts.append("J" if card.is_joker else "%d.%d" % [card.rank, int(card.suit)])
+	if cut == null:
+		parts.append("-")
+	else:
+		parts.append("J" if cut.is_joker else "%d.%d" % [cut.rank, int(cut.suit)])
+	parts.append("c" if is_crib else "h")
+	return "|".join(parts)
 
 
 # Picks the rank a joker takes when it is played on `pile` (the cards already on the table). Returns false when no

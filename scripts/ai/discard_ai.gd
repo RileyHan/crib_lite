@@ -5,6 +5,15 @@ extends RefCounted
 # plus (when dealing) or minus (when not dealing) the expected value of the crib.
 
 
+# Jokers make every scoring call expensive, so sampling is capped when any can be in play.
+const JOKER_CUT_SAMPLES := 6
+const JOKER_CRIB_SAMPLES := 4
+
+
+static func _has_jokers(hand: Array[PlayingCard], unseen: Array[PlayingCard]) -> bool:
+	return not WildCards.jokers_in(hand).is_empty() or not WildCards.jokers_in(unseen).is_empty()
+
+
 static func choose_discards(hand: Array[PlayingCard], is_dealer: bool, profile: AIProfile, rng: RandomNumberGenerator = null) -> Array[PlayingCard]:
 	if rng == null:
 		rng = RandomNumberGenerator.new()
@@ -20,8 +29,13 @@ static func choose_discards(hand: Array[PlayingCard], is_dealer: bool, profile: 
 # Returns options sorted best-first: {discards, kept, hand_value, crib_value, value}.
 static func evaluate_options(hand: Array[PlayingCard], is_dealer: bool, profile: AIProfile, rng: RandomNumberGenerator) -> Array[Dictionary]:
 	var unseen := CardKnowledge.unseen_cards(hand)
-	var cuts := CardKnowledge.sample(unseen, profile.cut_samples, rng)
-	var crib_draws := _crib_draws(unseen, profile.crib_samples, rng)
+	var cut_samples := profile.cut_samples
+	var crib_samples := profile.crib_samples
+	if _has_jokers(hand, unseen):
+		cut_samples = JOKER_CUT_SAMPLES if cut_samples < 0 else mini(cut_samples, JOKER_CUT_SAMPLES)
+		crib_samples = mini(crib_samples, JOKER_CRIB_SAMPLES)
+	var cuts := CardKnowledge.sample(unseen, cut_samples, rng)
+	var crib_draws := _crib_draws(unseen, crib_samples, rng)
 	var crib_sign := 1.0 if is_dealer else -1.0
 	var options: Array[Dictionary] = []
 	for first in range(hand.size()):
