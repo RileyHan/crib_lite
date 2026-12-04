@@ -22,7 +22,7 @@ static func all() -> Array[PegData]:
 	pegs.append(_peg(7, "Double Fifteen", 1, "+10 Points on the first fifteen each hand.", [_fx(K.CHIPS, 10, "fifteen", {"max_activations": 1, "hand_counter": true})]))
 	pegs.append(_peg(8, "Jackpot Fifteen", 2, "+5 Mult per fifteen, with a 20% chance of +5 more.", [_fx(K.ADD_MULT, 5, "fifteen"), _fx(K.ADD_MULT, 5, "fifteen", {"chance": 0.2})]))
 	pegs.append(_peg(9, "Fifteen Frenzy", 2, "+2 Mult per fifteen; every additional fifteen in the hand adds +2 more.", [_fx(K.ADD_MULT, 2, "fifteen", {"growth": 2.0, "hand_counter": true})]))
-	pegs.append(_peg(10, "Royal Fifteen", 3, "+10 Mult on every 3rd fifteen in the hand.", [_fx(K.ADD_MULT, 10, "fifteen", {"every_nth": 3, "hand_counter": true})]))
+	pegs.append(_peg(10, "Royal Fifteen", 3, "+10 Mult on every 2nd fifteen in the hand.", [_fx(K.ADD_MULT, 10, "fifteen", {"every_nth": 2, "hand_counter": true})]))
 	# ---- Pairs ----------------------------------------------------------------------------------------
 	pegs.append(_peg(11, "Pair Peg", 0, "+2 Mult per pair (three of a kind counts as 3 pairs, four as 6).", [_fx(K.ADD_MULT, 2, "pair", {"per": 1})]))
 	pegs.append(_peg(12, "Matching Set", 0, "+5 Points per pair.", [_fx(K.CHIPS, 5, "pair", {"per": 1})]))

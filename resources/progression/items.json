@@ -915,8 +915,8 @@
   {
    "id": "PEG-010",
    "name": "Royal Fifteen",
-   "effect": "Every third fifteen scored in a hand grants an additional +10 Mult for the current hand only.",
-   "trigger": "Third, sixth, ninth, etc. distinct fifteen",
+   "effect": "Every second fifteen scored in a hand grants an additional +10 Mult for the current hand only.",
+   "trigger": "Second, fourth, sixth, etc. distinct fifteen",
    "points": "+10 Mult at each third fifteen",
    "conditions": "Counter resets each hand; triggers once at each multiple of three.",
    "rarity": 3,
@@ -2523,7 +2523,7 @@
   {
    "id": "PEG-144",
    "name": "Draw Reward",
-   "effect": "If you draw 3 or more replacement cards in one hand, gain 7 Points.",
+   "effect": "If you draw 1 or more replacement cards in one hand, gain 6 Points.",
    "trigger": "Replacement draws",
    "points": "+7 Points",
    "conditions": "Once per hand.",

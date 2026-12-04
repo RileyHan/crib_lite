@@ -102,7 +102,7 @@ func _init() -> void:
 	check("134 tied game", _pts(_run("PEG-134", _ctx([], {"start_scores": {"player": 4, "opponent": 4}})), "PEG-134") == 8)
 	check("135 overlap", _pts(_run("PEG-135", _ctx([f1, _event("pair", 2, [five, _card(5)])])), "PEG-135") == 4)
 	check("136 separate sets", _pts(_run("PEG-136", _ctx([f1, f2])), "PEG-136") == 5)
-	check("143 and 144 on three draws", _pts(_run("PEG-143", _ctx([], {"draws": 3})), "PEG-143") == -3 and _pts(_run("PEG-144", _ctx([], {"draws": 3})), "PEG-144") == 7)
+	check("143 and 144 on three draws", _pts(_run("PEG-143", _ctx([], {"draws": 3})), "PEG-143") == -3 and _pts(_run("PEG-144", _ctx([], {"draws": 3})), "PEG-144") == 6)
 	check("145 first fifteen", _pts(_run("PEG-145", _ctx([f1, f2])), "PEG-145") == 3)
 	check("148 score variety", _pts(_run("PEG-148", _ctx([f1, pair, _event("run", 3, [five])])), "PEG-148") == 6)
 	check("149 last chance", _pts(_run("PEG-149", _ctx([f1], {"final_hand": true})), "PEG-149") == 10)

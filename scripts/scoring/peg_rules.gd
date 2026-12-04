@@ -372,8 +372,8 @@ static func _resolve_105_149(loadout: ScoreLoadout, ctx: Dictionary, out: Array[
 	var draws: int = ctx["draws"]
 	if loadout.has_peg("PEG-143") and draws >= 3:
 		_add(out, "PEG-143", -3)
-	if loadout.has_peg("PEG-144") and draws >= 3:
-		_add(out, "PEG-144", 7)
+	if loadout.has_peg("PEG-144") and draws >= 1:
+		_add(out, "PEG-144", 6)
 	if loadout.has_peg("PEG-145") and fifteens > 0:
 		_add(out, "PEG-145", 3)
 	if loadout.has_peg("PEG-146") and pairs > 0:

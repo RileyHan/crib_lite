@@ -7,6 +7,6 @@
 script = ExtResource("2_ediy1")
 id = "PEG-144"
 display_name = "Draw Reward"
-description = "If you draw 3 or more replacement cards in one hand, gain 7 Points."
+description = "If you draw 1 or more replacement cards in one hand, gain 6 Points."
 rarity = 2
 base_price = 11
