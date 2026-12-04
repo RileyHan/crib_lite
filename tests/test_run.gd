@@ -130,6 +130,15 @@ func _initialize() -> void:
 	_check(retry_run.currency, 10 - target.retry_cost + target.reward, "reward is paid after a retry win")
 	_check(retry_run.retry_encounter(), false, "no retry without a lost encounter")
 
+	# Bosses cannot be retried for money.
+	var boss_run := _new_run(3)
+	boss_run.currency = 50
+	boss_run.select_encounter(boss_run.regular_encounters[0])
+	_force_result(boss_run, true)
+	boss_run.select_encounter(boss_run.boss_encounter)
+	_force_result(boss_run, false)
+	_check(boss_run.can_afford_retry(), false, "boss retry cannot be bought")
+	_check(boss_run.phase, RunState.Phase.LOST, "lost boss without protection ends the run")
 	# Loss without currency ends the run.
 	var broke := _new_run(4)
 	broke.select_encounter(broke.regular_encounters[0])

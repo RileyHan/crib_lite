@@ -231,15 +231,17 @@ func finish_encounter() -> Phase:
 			_clear_stage()
 		else:
 			phase = Phase.SELECTING
-	elif loadout != null and current_encounter.can_retry() and loadout.consume_protection():
+	elif loadout != null and current_encounter.can_retry() and loadout.consume_protection(is_boss(current_data)):
 		current_encounter.retry()
 	elif not can_afford_retry():
 		_end_run(false)
 	return phase
 
 
+# Boss encounters can never be retried for money; only Insurance or Safety Net save a lost boss.
 func can_afford_retry() -> bool:
-	return current_encounter != null and current_encounter.can_retry() and currency >= current_encounter.retry_cost()
+	return current_encounter != null and current_encounter.can_retry() and not is_boss(current_data) \
+		and currency >= current_encounter.retry_cost()
 
 
 func retry_encounter() -> bool:

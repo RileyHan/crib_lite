@@ -39,7 +39,7 @@ func _initialize() -> void:
 	_check(DeckRules.peg_bonus("DECK-001", 4), 0, "no bonus without Peg Leg")
 
 	_check(DeckCatalog.starting_funds_delta("DECK-009"), 20, "Rich +20")
-	_check(DeckCatalog.starting_funds_delta("DECK-011"), 30, "House +30")
+	_check(DeckCatalog.starting_funds_delta("DECK-011"), 15, "House +15")
 	_check(DeckRules.starting_debt("DECK-011"), 20, "House debt")
 	_check(DeckRules.price_multiplier("DECK-009"), 1.1, "Rich prices")
 	_check([DeckRules.encounter_money("DECK-012", true), DeckRules.encounter_money("DECK-012", false)], [5, -5], "Bounty")

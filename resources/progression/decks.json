@@ -84,7 +84,7 @@
    "id": "DECK-011",
    "name": "The House",
    "effect": "Starts with additional money but begins in debt.",
-   "composition": "Standard 52 cards. Start with +$30 purchasing funds and $20 debt. Debt is tracked separately and must be repaid according to existing debt rules.",
+   "composition": "Standard 52 cards. Start with +$15 purchasing funds and $20 debt. Debt is tracked separately and must be repaid according to existing debt rules.",
    "unlock": "Purchase 5 shop items.",
    "rarity": "Rare"
   },

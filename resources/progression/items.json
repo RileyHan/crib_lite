@@ -133,7 +133,7 @@
   {
    "id": "REL-014",
    "name": "Safety Net",
-   "effect": "The first time you would lose an encounter in a run, instead keep the run alive and retry that encounter once; the relic then becomes inactive.",
+   "effect": "Boss encounters cannot be retried for money. The first time you lose a boss in a run, instead keep the run alive and retry that boss once for free; the relic then becomes inactive.",
    "category": "Protection",
    "rarity": 3,
    "selection": "Unlocks permanently at 75,000 Career Points and is added to the pre-run relic selection pool. Select exactly one relic after deck selection; the selection is locked for the entire run.",

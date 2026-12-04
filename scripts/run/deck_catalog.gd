@@ -14,7 +14,7 @@ const DEALERS_FAVOR := "DECK-016"
 # Decks whose effect is not implemented yet (only composition and starting funds are).
 const PENDING_EFFECTS: Array[String] = []
 # Starting funds relative to the Standard Deck.
-const STARTING_FUNDS_DELTA := {"DECK-009": 20, "DECK-010": -5, "DECK-011": 30}
+const STARTING_FUNDS_DELTA := {"DECK-009": 20, "DECK-010": -5, "DECK-011": 15}
 
 static var _decks: Array = []
 

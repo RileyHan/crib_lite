@@ -24,7 +24,7 @@ static func all() -> Array[RelicData]:
 	relics.append(_relic(11, "Please Try Again", 1, "Grants 1 additional hand for each match during the run. The extra hand resets each match and does not accumulate.", [], "extra_hand", 1))
 	relics.append(_relic(12, "Marked Deck", 2, "Each encounter, reveal the next 3 cards of the draw pile and reorder them.", [], "peek_top", 3))
 	relics.append(_relic(13, "Lucky Dealer", 2, "Each encounter, the starter card is drawn twice: keep one, the other goes to the bottom of the pile.", [], "lucky_dealer", 1))
-	relics.append(_relic(14, "Safety Net", 3, "The first encounter loss of a run is retried for free, once.", [], "protection", 1))
+	relics.append(_relic(14, "Safety Net", 3, "Boss encounters cannot be retried for money; the first lost boss of a run is retried for free, once.", [], "protection", 1))
 	relics.append(_relic(15, "Scholar's Eye", 0, "Each hand, reveal 1 random card from the draw pile.", [], "scholars_eye", 1))
 	relics.append(_relic(16, "Peeping Tom", 2, "Before crib selection, reveal the opponent's full hand for the current hand.", [], "peeping_tom", 1))
 	relics.append(_relic(17, "Pickpocket", 2, "After the opponent completes crib selection, choose one of their two crib discards; it is returned to the draw pile and replaced by a random card from the draw pile.", [], "pickpocket", 1))
