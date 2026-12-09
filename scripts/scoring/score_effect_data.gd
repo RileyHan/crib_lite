@@ -69,8 +69,10 @@ enum OncePer { NONE, HAND, ROUND, ENCOUNTER, RUN }
 @export var hand_counter := false
 # ---- Amount ---------------------------------------------------------------------------------------------------
 # Scales the value by something about the event or hand.
-enum Per { NONE, UNIT, CARDS, DISTINCT_RANKS, FACE_CARDS, RANK_BONUS, HAND_TYPES, MULTI_CARDS, EXTRA_UNITS, HAND_FACES }
+enum Per { NONE, UNIT, CARDS, DISTINCT_RANKS, FACE_CARDS, RANK_BONUS, HAND_TYPES, MULTI_CARDS, EXTRA_UNITS, HAND_FACES, EXTRA_RUN_CARDS }
 @export var per: Per = Per.NONE
+# Fires only on the last event of the phase being scored.
+@export var last_event_only := false
 # Chance that an activation doubles its own bonus (rolled once per activation).
 @export_range(0.0, 1.0) var double_chance := 0.0
 # Streak: added to the amount per consecutive previous hand that scored this effect's category.

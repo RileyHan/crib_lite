@@ -52,6 +52,7 @@ static func score(events: Array, pegs: Array, relics: Array, context: Dictionary
 		"counts": {},
 		"once_done": {},
 		"base_points": base_points,
+		"last_event": events.back() if not events.is_empty() else null,
 		"facts": _facts(events, context, base_points),
 		"steps": [] as Array[Dictionary],
 		"phase": "Pegging" if context.get("scope", "hand") == "pegging" else "Counting",
@@ -186,6 +187,8 @@ static func _event_ok(source: Dictionary, event: Dictionary, state: ScoreState, 
 	var chosen: String = state.choices.get(source["id"], "fifteen") if effect.use_choice else ""
 	if not effect.matches_category(event["type"], chosen):
 		return false
+	if effect.last_event_only and not is_same(event, run["last_event"]):
+		return false
 	if not effect.event_keys.is_empty() and not effect.event_keys.has(String(event.get("key", event["type"]))):
 		return false
 	var facts: Dictionary = run["facts"]
@@ -253,6 +256,8 @@ static func _factor(effect: ScoreEffectData, event: Dictionary, run: Dictionary)
 			return float(ScoreTable.units(String(event.get("key", event["type"]))) - 1)
 		ScoreEffectData.Per.HAND_FACES:
 			return float(run["facts"]["face_cards"])
+		ScoreEffectData.Per.EXTRA_RUN_CARDS:
+			return float(_distinct_ranks(cards) - 3)
 	return 1.0
 
 

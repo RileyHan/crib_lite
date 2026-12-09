@@ -3,9 +3,18 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_d7nsl"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_v8lys"]
 
+[sub_resource type="Resource" id="Resource_35p81"]
+script = ExtResource("1_d7nsl")
+value = 10.0
+timing = 1
+event_keys = PackedStringArray()
+hand_cond = "types"
+hand_min = 3
+
 [resource]
 script = ExtResource("2_v8lys")
 id = "PEG-013"
 display_name = "Jackpot"
 description = "If three different scoring combinations are scored during a phase +10 mult"
 base_price = 4
+effects = Array[ExtResource("1_d7nsl")]([SubResource("Resource_35p81")])

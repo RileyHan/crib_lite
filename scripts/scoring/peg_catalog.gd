@@ -2,7 +2,7 @@ class_name PegCatalog
 extends RefCounted
 
 # The 30 pegs of docs/Skunked Item Tracker.xlsx (PEG-001..030), written to resources/pegs by tools/generate_items.gd.
-# Names and effect text come from ItemDefinitions. Effects are not built yet, so pegs carry no effect data.
+# Names and effect text come from ItemDefinitions. Effects are data-driven ScoreEffectData built in _effects().
 # Rarity and price are TBD in the tracker, so the defaults below apply.
 
 const PRICES := [4, 7, 11, 16]
@@ -24,5 +24,51 @@ static func _peg(number: int) -> PegData:
 	peg.description = definition.get("effect", "")
 	peg.rarity = int(definition.get("rarity", 0))
 	peg.base_price = int(definition.get("price", PRICES[peg.rarity]))
-	peg.effects = [] as Array[ScoreEffectData]
+	var effects: Array[ScoreEffectData] = []
+	effects.assign(_effects(number))
+	peg.effects = effects
 	return peg
+
+
+const POINTS := ScoreEffectData.Kind.CHIPS
+const MULT := ScoreEffectData.Kind.ADD_MULT
+const TIMES := ScoreEffectData.Kind.TIMES_MULT
+const RUN := ScoreEffectData.Duration.RUN
+
+
+static func _fx(kind: int, value: float, category: String, extra := {}) -> ScoreEffectData:
+	var effect := ScoreEffectData.new()
+	effect.kind = kind
+	effect.value = value
+	effect.category = category
+	for key in extra:
+		effect.set(key, extra[key])
+	return effect
+
+
+# Effects per peg. Points bonuses join the event's points (so the event's Mult applies to them).
+# Pegs not listed here (001, 017, 019..021, 025..028) need rules that do not exist yet.
+static func _effects(number: int) -> Array:
+	match number:
+		2: return [_fx(POINTS, 5, "fifteen")]
+		3: return [_fx(POINTS, 5, "pair")]
+		4: return [_fx(POINTS, 7, "run")]
+		5: return [_fx(MULT, 1, "fifteen")]
+		6: return [_fx(MULT, 1, "pair")]
+		7: return [_fx(MULT, 1, "run")]
+		8: return [_fx(MULT, 1, "fifteen", {"duration": RUN})]
+		9: return [_fx(MULT, 1, "pair", {"duration": RUN})]
+		10: return [_fx(MULT, 1, "run", {"duration": RUN})]
+		11: return [_fx(POINTS, 10, "fifteen", {"exact_cards": 2})]
+		12: return [_fx(POINTS, 1, "pair", {"scale_by_points": true})]
+		13: return [_fx(MULT, 10, "any", {"timing": ScoreEffectData.Timing.ONCE, "hand_cond": "types", "hand_min": 3})]
+		14: return [_fx(POINTS, 5, "run", {"per": ScoreEffectData.Per.EXTRA_RUN_CARDS})]
+		15: return [_fx(MULT, 2, "any", {"timing": ScoreEffectData.Timing.ONCE})]
+		16: return [_fx(MULT, 2, "pair", {"duration": RUN, "event_keys": PackedStringArray(["three_of_a_kind"])})]
+		18: return [_fx(MULT, 3, "any", {"last_event_only": true})]
+		22: return [_fx(POINTS, 5, "pair", {"target": ScoreEffectData.Target.SUBSEQUENT, "duration": ScoreEffectData.Duration.TRIGGER})]
+		23: return [_fx(POINTS, 10, "fifteen", {"require_rank": 5})]
+		24: return [_fx(POINTS, 10, "pair")]
+		29: return [_fx(POINTS, 1, "any", {"scale_by_points": true}), _fx(TIMES, 0.5, "any")]
+		30: return [_fx(MULT, 2, "pair", {"duration": RUN, "event_keys": PackedStringArray(["four_of_a_kind"])})]
+	return []

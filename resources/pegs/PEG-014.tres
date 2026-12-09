@@ -3,9 +3,18 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_iir33"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_mgtvl"]
 
+[sub_resource type="Resource" id="Resource_x5c2d"]
+script = ExtResource("1_iir33")
+kind = 0
+value = 5.0
+category = "run"
+event_keys = PackedStringArray()
+per = 10
+
 [resource]
 script = ExtResource("2_mgtvl")
 id = "PEG-014"
 display_name = "Long Road"
 description = "(+5) points for every card in a run beyond 3"
 base_price = 4
+effects = Array[ExtResource("1_iir33")]([SubResource("Resource_x5c2d")])

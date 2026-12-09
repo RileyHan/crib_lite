@@ -3,9 +3,17 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_0nyfm"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_t54ri"]
 
+[sub_resource type="Resource" id="Resource_2rfbh"]
+script = ExtResource("1_0nyfm")
+value = 2.0
+category = "pair"
+duration = 5
+event_keys = PackedStringArray("four_of_a_kind")
+
 [resource]
 script = ExtResource("2_t54ri")
 id = "PEG-030"
 display_name = "Can You Share?"
 description = "Scoring a 4 of a kind grants a (+2) permanent base mult"
 base_price = 4
+effects = Array[ExtResource("1_0nyfm")]([SubResource("Resource_2rfbh")])

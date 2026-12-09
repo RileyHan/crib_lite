@@ -3,9 +3,15 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_i078v"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_75twr"]
 
+[sub_resource type="Resource" id="Resource_p0on5"]
+script = ExtResource("1_i078v")
+category = "pair"
+event_keys = PackedStringArray()
+
 [resource]
 script = ExtResource("2_75twr")
 id = "PEG-006"
 display_name = "Silver Pair"
 description = "(+1) mult whenever a pair is scored"
 base_price = 4
+effects = Array[ExtResource("1_i078v")]([SubResource("Resource_p0on5")])

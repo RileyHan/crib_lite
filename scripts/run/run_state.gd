@@ -206,6 +206,8 @@ func finish_encounter() -> Phase:
 		_loss_charged_attempt = current_encounter.attempts
 	if current_encounter.outcome == Encounter.Outcome.WON:
 		var winnings := current_encounter.reward()
+		if owns_payday():
+			winnings += PAYDAY_BONUS
 		if loadout != null:
 			winnings += loadout.encounter_payout()
 			if loadout.has_hook("double_rewards"):
@@ -326,6 +328,14 @@ func shop_pegs() -> Array[PegData]:
 		if career == null or career.is_unlocked(peg.id):
 			pegs.append(peg)
 	return pegs
+
+
+const PAYDAY_BONUS := 15
+
+
+# Payday! (PEG-027): +$15 for winning a match in two hands or fewer. Counted before Royal Seal doubles winnings.
+func owns_payday() -> bool:
+	return loadout != null and loadout.owns_peg("PEG-027") and current_encounter.hands_played <= 2
 
 
 func deck_id() -> String:

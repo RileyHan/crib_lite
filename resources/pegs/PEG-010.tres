@@ -3,9 +3,16 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_hatnu"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_jpe4u"]
 
+[sub_resource type="Resource" id="Resource_2fuh3"]
+script = ExtResource("1_hatnu")
+category = "run"
+duration = 5
+event_keys = PackedStringArray()
+
 [resource]
 script = ExtResource("2_jpe4u")
 id = "PEG-010"
 display_name = "Gold Run"
 description = "(+1) permanent mult whenever a run is scored"
 base_price = 4
+effects = Array[ExtResource("1_hatnu")]([SubResource("Resource_2fuh3")])

@@ -3,9 +3,17 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_yujsu"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_u8e4p"]
 
+[sub_resource type="Resource" id="Resource_gnqd1"]
+script = ExtResource("1_yujsu")
+kind = 0
+value = 5.0
+category = "fifteen"
+event_keys = PackedStringArray()
+
 [resource]
 script = ExtResource("2_u8e4p")
 id = "PEG-002"
 display_name = "Bronze 15"
 description = "Whenever the player scores 15 they add +5 points to the phase total"
 base_price = 4
+effects = Array[ExtResource("1_yujsu")]([SubResource("Resource_gnqd1")])

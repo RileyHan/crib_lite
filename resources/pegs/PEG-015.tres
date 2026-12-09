@@ -3,9 +3,16 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_100jb"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_87fsi"]
 
+[sub_resource type="Resource" id="Resource_v7iyg"]
+script = ExtResource("1_100jb")
+value = 2.0
+timing = 1
+event_keys = PackedStringArray()
+
 [resource]
 script = ExtResource("2_87fsi")
 id = "PEG-015"
 display_name = "Strong Start"
 description = "The first scoring combination in a phase receives (+2) mult"
 base_price = 4
+effects = Array[ExtResource("1_100jb")]([SubResource("Resource_v7iyg")])

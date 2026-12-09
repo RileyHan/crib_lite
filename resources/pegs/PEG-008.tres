@@ -3,9 +3,16 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_il7mw"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_jbuaa"]
 
+[sub_resource type="Resource" id="Resource_jdifr"]
+script = ExtResource("1_il7mw")
+category = "fifteen"
+duration = 5
+event_keys = PackedStringArray()
+
 [resource]
 script = ExtResource("2_jbuaa")
 id = "PEG-008"
 display_name = "Gold 15"
 description = "(+1) permanent mult whenever a 15 is scored"
 base_price = 4
+effects = Array[ExtResource("1_il7mw")]([SubResource("Resource_jdifr")])

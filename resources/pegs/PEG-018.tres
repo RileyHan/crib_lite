@@ -3,9 +3,16 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_ms627"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_q0j0s"]
 
+[sub_resource type="Resource" id="Resource_vvvpg"]
+script = ExtResource("1_ms627")
+value = 3.0
+event_keys = PackedStringArray()
+last_event_only = true
+
 [resource]
 script = ExtResource("2_q0j0s")
 id = "PEG-018"
 display_name = "Last Laugh"
 description = "(+3) mult to the last scoring combination in a phase"
 base_price = 4
+effects = Array[ExtResource("1_ms627")]([SubResource("Resource_vvvpg")])
