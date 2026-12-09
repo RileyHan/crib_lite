@@ -31,7 +31,8 @@ var cards_removed := 0
 # PEG-131's reserve, paid out when the encounter is won.
 var reserve_bank := 0
 # Positive points the owner scored this encounter (Compound Interest).
-var encounter_points := 0# Tokens armed for the current hand (kind -> payload), resolved by TokenRules; cleared when the hand ends.
+var encounter_points := 0
+# Tokens armed for the current hand (kind -> payload); cleared when the hand ends.
 var armed: Dictionary = {}
 # Extra cards (Extra Pocket / Deep Pocket) and the dealer (Dealer's Choice) queued for the next hand.
 var next_extra := 0

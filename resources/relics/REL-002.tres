@@ -6,7 +6,9 @@
 [resource]
 script = ExtResource("2_pqq0e")
 id = "REL-002"
-display_name = "Accountant Relic"
-description = "At the end of each encounter, gain +1 shop currency for each different scoring combination type you scored during that encounter, up to +5 currency."
-hook = "accountant"
-amount = 5
+display_name = "Peek-a-boo"
+description = "Before the pegging phase begins take a look at your opponents hand"
+rarity = 0
+base_price = 5
+hook = "peeping_tom"
+amount = 1

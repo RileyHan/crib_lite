@@ -50,7 +50,7 @@ func _initialize() -> void:
 
 
 func _test_table() -> void:
-	var expected := {"fifteen": 10, "pair": 15, "run_3": 20, "double_run_3": 25, "nobs": 20, "two_pairs": 25, "four_flush": 30, "three_of_a_kind": 35, "run_4": 40, "double_run_4": 50, "double_double_run": 65, "five_flush": 70, "run_5": 85, "full_house": 95, "triple_run_3": 110, "four_of_a_kind": 175}
+	var expected := {"fifteen": 10, "pair": 15, "run_3": 20, "double_run_3": 25, "nobs": 20, "two_pairs": 25, "four_flush": 30, "three_of_a_kind": 45, "run_4": 55, "double_run_4": 60, "double_double_run": 65, "five_flush": 70, "run_5": 85, "full_house": 95, "triple_run_3": 110, "four_of_a_kind": 175}
 	for key in expected:
 		_check(ScoreTable.points(key), expected[key], "base points %s" % key)
 	_check(ScoreTable.TABLE.size(), 16, "sixteen combinations")

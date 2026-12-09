@@ -3,22 +3,10 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_uw44l"]
 [ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_b5cxy"]
 
-[sub_resource type="Resource" id="Resource_uw44l"]
-script = ExtResource("1_uw44l")
-kind = 0
-value = 10.0
-category = "run"
-label = "Runner queue"
-event_keys = PackedStringArray()
-bank_pay_on = "any"
-bank_cap = 20.0
-bank_pay_step = 10.0
-
 [resource]
 script = ExtResource("2_b5cxy")
 id = "REL-004"
-display_name = "Runner Relic"
-description = "Whenever a run scores, the next scoring event in the same hand receives +10 bonus Points. This bonus can be queued up to twice; each subsequent scoring event consumes one queued bonus."
-rarity = 2
-base_price = 12
-effects = Array[ExtResource("1_uw44l")]([SubResource("Resource_uw44l")])
+display_name = "Royal Seal"
+description = "Double the amount of currency gained from all matches"
+rarity = 0
+base_price = 5

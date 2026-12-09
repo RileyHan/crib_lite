@@ -3,18 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_wfswi"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_oiab3"]
 
-[sub_resource type="Resource" id="Resource_hsh2c"]
-script = ExtResource("1_wfswi")
-kind = 0
-value = 10.0
-category = "fifteen"
-event_keys = PackedStringArray()
-exact_cards = 2
-
 [resource]
 script = ExtResource("2_oiab3")
 id = "PEG-004"
-display_name = "Perfect Fifteen"
-description = "+10 Points when a fifteen is made using exactly two cards."
+display_name = "Bronze Run"
+description = "Whenever the player scores a run they add +7 points to the phase total"
 base_price = 4
-effects = Array[ExtResource("1_wfswi")]([SubResource("Resource_hsh2c")])

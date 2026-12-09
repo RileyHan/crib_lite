@@ -2,10 +2,9 @@ class_name RunSetup
 extends RefCounted
 
 # Pre-run configuration: deck first, then exactly one relic, then the run starts and both are locked.
-# Gambler's Deck assigns its sole relic itself, randomly (from the run seed) among the currently unlocked relics.
 # Serialisable so a saved run restores the same deck and relic without rerolling.
 
-const STANDARD_RELIC := "REL-011"
+const STANDARD_RELIC := "REL-001"
 
 var career: CareerProgression
 var run_seed := 0
@@ -19,29 +18,23 @@ func _init(profile: CareerProgression, seed_value: int) -> void:
 	run_seed = seed_value
 
 
-func is_gambler() -> bool:
-	return deck_id == DeckCatalog.GAMBLER
-
-
 # Relics the player may pick from (unlocked, never locked ones).
 func available_relics() -> Array[String]:
 	return career.unlocked_ids("relic")
 
 
-# Step 1. Picking a deck clears any earlier relic choice; Gambler's Deck assigns its relic immediately.
+# Step 1. Picking a deck clears any earlier relic choice.
 func select_deck(id: String) -> bool:
 	if started or not career.is_deck_unlocked(id) or DeckCatalog.get_deck(id).is_empty():
 		return false
 	deck_id = id
 	relic_id = ""
-	if is_gambler():
-		relic_id = _gambler_relic()
 	return true
 
 
-# Step 2. One relic; may be changed until the run starts. Not allowed for Gambler's Deck.
+# Step 2. One relic; may be changed until the run starts.
 func select_relic(id: String) -> bool:
-	if started or deck_id == "" or is_gambler() or not available_relics().has(id):
+	if started or deck_id == "" or not available_relics().has(id):
 		return false
 	relic_id = id
 	return true
@@ -60,7 +53,7 @@ func start() -> bool:
 
 
 func starting_funds(standard_funds: int) -> int:
-	return maxi(0, standard_funds + DeckCatalog.starting_funds_delta(deck_id))
+	return standard_funds
 
 
 func build_player_deck(owner_id: String) -> CardDeck:
@@ -88,13 +81,6 @@ func from_dict(data: Dictionary) -> void:
 	deck_id = str(data.get("deck_id", ""))
 	relic_id = str(data.get("relic_id", ""))
 	started = bool(data.get("started", false))
-
-
-func _gambler_relic() -> String:
-	var pool := available_relics()
-	if pool.is_empty():
-		return ""
-	return pool[_rng("gambler").randi_range(0, pool.size() - 1)]
 
 
 # Independent deterministic stream per purpose, so one use never shifts another.

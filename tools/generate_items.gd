@@ -1,10 +1,12 @@
 extends SceneTree
 
-# Regenerates resources/pegs/peg_###.tres (and later relics/tokens) from the catalogs and points the default run
+# Regenerates the peg, relic and token .tres files from the catalogs and points the default run
 # config's pools at them. Run: godot --headless -s tools/generate_items.gd
 
 
 func _init() -> void:
+	DirAccess.make_dir_recursive_absolute("res://resources/pegs")
+	DirAccess.make_dir_recursive_absolute("res://resources/relics")
 	var pegs := PegCatalog.all()
 	for peg in pegs:
 		var path := "res://resources/pegs/%s.tres" % peg.id
@@ -24,6 +26,7 @@ func _init() -> void:
 			push_error("Could not save " + rpath)
 		loaded_relics.append(load(rpath))
 	config.relic_pool = loaded_relics
+	config.starting_relics = [loaded_relics[0]] as Array[RelicData]
 	var loaded_tokens: Array[TokenData] = []
 	DirAccess.make_dir_recursive_absolute("res://resources/tokens")
 	for token in TokenCatalog.all():

@@ -5,8 +5,5 @@
 [resource]
 script = ExtResource("1_5gjer")
 id = "TOK-005"
-display_name = "Rank Swap"
-description = "Choose a rank; replace one card in your hand with the next available card of that rank from the draw pile."
-rarity = 2
-base_price = 11
-kind = "loaded_deck"
+display_name = "Pocket Change"
+description = "Add this token to any card in your hand - whenever the card is played gain (+$3) currency"

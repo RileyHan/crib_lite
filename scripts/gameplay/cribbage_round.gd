@@ -41,15 +41,14 @@ var second_deal_used := false
 var revealed_card: PlayingCard
 # Lucky Dealer relic: 0 keeps the top card as the starter, 1 takes the next one; the other goes to the bottom of the deck.
 var lucky_pick := 0
-# Inputs for PegRules: the player's crib discards, and the show events scored so far by each seat.
+# The player's crib discards, and the show events scored so far by each seat.
 var rule_discards: Array[PlayingCard] = []
 # True on the encounter's last hand; set by Encounter.
 var final_hand := false
 # True once a crib discard was exchanged or otherwise manipulated (e.g. by a relic or token).
 var crib_manipulated := false
 var show_events: Dictionary = {PLAYER_ID: {"hand": [], "crib": []}, OPPONENT_ID: {"hand": [], "crib": []}}
-var _mult_granted := false
-# Deck effects (DeckRules) apply to the player's scoring; set by the encounter.
+# The active deck's id; set by the encounter.
 var deck_id := ""
 # Which scoring pass the points/events being emitted belong to: "pegging", "hand", "crib" or "".
 var event_scope := ""
@@ -124,7 +123,7 @@ func discard(id: String, discards: Array[PlayingCard]) -> bool:
 	return true
 
 
-# ---- Token support (see TokenEffects) ----------------------------------------------------------------------------
+# ---- Token support  ----------------------------------------------------------------------------
 var temp_cards: Array[PlayingCard] = []
 var cut_replaced := false
 
@@ -140,21 +139,6 @@ func mulligan() -> bool:
 	hand.add_cards(fresh)
 	manipulated = true
 	return true
-
-
-# The Dealer's Favor deck: once per encounter, replace one hand card with a random draw. The replaced card
-# leaves the encounter's card pool (the encounter restores it when the encounter ends).
-func dealers_favor(card: PlayingCard) -> PlayingCard:
-	var hand: CardHand = hands[PLAYER_ID]
-	if deck_id != DeckCatalog.DEALERS_FAVOR or favor_used or phase != Phase.DISCARD or not hand.cards.has(card) or decks[PLAYER_ID].size() == 0:
-		return null
-	var replacement: PlayingCard = _draw_replacement()
-	hand.remove_card(card)
-	hand.add_cards([replacement] as Array[PlayingCard])
-	removed_from_pool.append(card)
-	favor_used = true
-	manipulated = true
-	return replacement
 
 
 # Second Chance: replaces one hand card with the next card of the draw pile.
@@ -182,7 +166,7 @@ func _draw_replacement() -> PlayingCard:
 	return decks[PLAYER_ID].draw(1)[0]
 
 
-# ---- Tokens 021..050 (see TokenEffects and TokenRules) ------------------------------------------------------------
+# ---- Tokens 021..050  ------------------------------------------------------------
 var loaded_rank := 0
 var token_extra_cards := 0
 var opponent_revealed := false
@@ -510,8 +494,6 @@ func score_show() -> Array[Dictionary]:
 		_add_result("%s hand" % id.capitalize(), id, Scoring.score_hand(hands[id].cards, cut_card), "hand", hands[id].cards + [cut_card])
 	if winner_id == "":
 		_add_result("Crib (%s)" % dealer_id, dealer_id, Scoring.score_hand(crib.cards, cut_card, true), "crib", crib.cards + [cut_card])
-	_apply_peg_rules()
-	_remember_hand()
 	phase = Phase.DONE
 	return show_results
 
@@ -535,8 +517,6 @@ func cleanup() -> void:
 
 
 func _add_result(label: String, id: String, result: Dictionary, scope := "", hand_cards: Array = []) -> void:
-	if id == PLAYER_ID and scope != "" and deck_id != "":
-		result["total"] += DeckRules.adjust_show(deck_id, result["events"])
 	if perks != null and scope != "":
 		var context := {"owner_id": id, "scope": scope, "events": result["events"].duplicate()}
 		for event in perks.dispatch(PerkData.Trigger.SHOW_SCORED, context):
@@ -548,12 +528,6 @@ func _add_result(label: String, id: String, result: Dictionary, scope := "", han
 			result["total"] += multiplied["points"]
 		perks.grow_multipliers(PerkData.Trigger.SHOW_SCORED, context)
 	if loadout != null and id == loadout.owner_id and scope != "":
-		if not _mult_granted:
-			_mult_granted = true
-			var grants := PegRules.mult_grants(loadout, _rule_context(result["events"], scope))
-			_grant_mults(grants)
-		if scope == "crib":
-			_grant_mults(PegRules.crib_mult_grants(loadout, _rule_context(result["events"], scope)))
 		show_events[id][scope].append_array(result["events"])
 		loadout.hand_cards = hand_cards
 		var bonus := loadout.bonus_event(result["events"], scope)
@@ -567,116 +541,6 @@ func _add_result(label: String, id: String, result: Dictionary, scope := "", han
 	show_results.append({"label": label, "owner_id": id, "result": result})
 	if scope != "" and (loadout == null or id != loadout.owner_id):
 		show_events[id][scope].append_array(result["events"])
-
-
-# Everything PegRules needs about the player's hand so far; `extra` are show events not yet recorded.
-func _rule_context(extra: Array = [], scope := "") -> Dictionary:
-	var own: Array = []
-	var hand_events: Array = show_events[PLAYER_ID]["hand"].duplicate()
-	var crib_events: Array = show_events[PLAYER_ID]["crib"].duplicate()
-	if scope == "hand":
-		hand_events.append_array(extra)
-	elif scope == "crib":
-		crib_events.append_array(extra)
-	var opp_events: Array = []
-	var opp_peg: Array = []
-	var last_play := -1
-	var play_points: Array = []
-	var cards_left := 0
-	var forced_go := 0
-	if pegging != null:
-		for entry in pegging.play_log:
-			if entry["id"] == PLAYER_ID:
-				play_points.append(entry["points"])
-		cards_left = pegging.hands[PLAYER_ID].size()
-		forced_go = int(pegging.forced_go.get(PLAYER_ID, 0))
-		own.append_array(pegging.events_for(PLAYER_ID))
-		opp_peg = pegging.events_for(OPPONENT_ID)
-		last_play = int(pegging.last_play_points.get(PLAYER_ID, -1))
-	opp_events.append_array(opp_peg)
-	opp_events.append_array(show_events[OPPONENT_ID]["hand"])
-	opp_events.append_array(show_events[OPPONENT_ID]["crib"])
-	own.append_array(hand_events)
-	own.append_array(crib_events)
-	return {
-		"events": own, "hand_events": hand_events, "crib_events": crib_events,
-		"opp_events": opp_events, "opp_peg_events": opp_peg, "opp_crib_events": show_events[OPPONENT_ID]["crib"],
-		"play_points": play_points, "cards_left": cards_left, "pegged": pegging != null, "forced_go": forced_go,
-		"draws": burned.size(), "prev": loadout.last_hand if loadout != null else {},
-		"cut_card": cut_card, "final_hand": final_hand, "crib_manipulated": crib_manipulated,
-		"start_scores": {"player": int(carried.get(PLAYER_ID, 0)), "opponent": int(carried.get(OPPONENT_ID, 0))},
-		"hand_cards": hands[PLAYER_ID].cards.duplicate(), "crib_cards": crib.cards.duplicate(),
-		"discards": rule_discards, "removals": burned.size(), "is_dealer": dealer_id == PLAYER_ID,
-		"last_play": last_play, "rng": loadout.rng if loadout != null and loadout.rng != null else RandomNumberGenerator.new(),
-	}
-
-
-func _grant_mults(grants: Dictionary) -> void:
-	for peg_id in grants:
-		loadout.state.add_entry({"key": peg_id, "source_id": peg_id, "kind": ScoreEffectData.Kind.ADD_MULT, "value": grants[peg_id], "duration": ScoreState.HAND, "left": 0})
-
-
-func _remember_hand() -> void:
-	if loadout == null:
-		return
-	var own := PegRules.scoring_events(show_events[PLAYER_ID]["hand"])
-	var base := 0
-	for event in own:
-		base += int(event["points"])
-	var kinds: Array = []
-	for event in own:
-		if not kinds.has(event["type"]):
-			kinds.append(event["type"])
-	loadout.last_hand = {
-		"lost": int(scores[OPPONENT_ID]) > int(scores[PLAYER_ID]), "base": base, "kinds": kinds,
-		"dealer": dealer_id, "scored": int(scores[PLAYER_ID]),
-	}
-	if loadout.has_peg("PEG-131"):
-		loadout.reserve_bank += mini(int(scores[PLAYER_ID]) / 5, 5)
-
-
-# Banks the hand-level peg rules once the whole show has been scored. Points lost never go below zero.
-func _apply_peg_rules() -> void:
-	if loadout == null or winner_id != "":
-		return
-	var rules: Array[Dictionary] = []
-	if loadout.has_hook("stolen_spotlight"):
-		var run_scored := PegRules.count_type(_rule_context()["events"], "run") > 0
-		rules.append({"id": "REL-019", "points": 0 if run_scored else -2, "steal": 3 if run_scored else 0})
-	if loadout.has_hook("thirty_one_club") and PegRules.count_type(_rule_context()["events"], "thirty_one") > 0:
-		rules.append({"id": "REL-020", "points": loadout.hook_amount("thirty_one_club"), "steal": 0})
-	if not loadout.pegs.is_empty():
-		rules.append_array(PegRules.resolve(loadout, _rule_context()))
-	if not loadout.armed.is_empty():
-		var context := _rule_context()
-		context["round"] = self
-		context["hand_score"] = int(scores[PLAYER_ID])
-		context["scores"] = {
-			"player": int(carried.get(PLAYER_ID, 0)) + int(scores[PLAYER_ID]),
-			"opponent": int(carried.get(OPPONENT_ID, 0)) + int(scores[OPPONENT_ID]),
-		}
-		rules.append_array(TokenRules.resolve(loadout, context))
-	if loadout.bank_amount > 0 and loadout.bank_age >= 1:
-		var returned := loadout.bank_amount
-		loadout.bank_amount = 0
-		loadout.bank_age = 0
-		scores[PLAYER_ID] += returned
-		show_results.append({"label": "Point Bank", "owner_id": PLAYER_ID, "result": {"total": returned, "events": [{"type": "peg_rule", "points": returned, "cards": [] as Array[PlayingCard], "description": "Point Bank: +%d" % returned, "key": "TOK-042"}]}})
-	for rule in rules:
-		var points: int = rule["points"]
-		if points < 0 and loadout.armed.has("point_guard"):
-			loadout.armed.erase("point_guard")
-			continue
-		var steal: int = mini(int(rule["steal"]), int(scores[OPPONENT_ID]))
-		if steal > 0:
-			scores[OPPONENT_ID] -= steal
-			points += steal
-		points = maxi(points, -int(scores[loadout.owner_id]))
-		if points == 0:
-			continue
-		var event := {"type": "peg_rule", "points": points, "cards": [] as Array[PlayingCard], "description": "%s: %+d" % [rule["id"], points], "key": rule["id"]}
-		_bank(loadout.owner_id, points)
-		show_results.append({"label": "Peg %s" % rule["id"], "owner_id": loadout.owner_id, "result": {"total": points, "events": [event]}})
 
 
 func _bank(id: String, points: int) -> void:

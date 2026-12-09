@@ -3,18 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_fcvkg"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_ondjp"]
 
-[sub_resource type="Resource" id="Resource_m0jvp"]
-script = ExtResource("1_fcvkg")
-kind = 0
-value = 5.0
-category = "run"
-event_keys = PackedStringArray()
-per = 2
-
 [resource]
 script = ExtResource("2_ondjp")
 id = "PEG-022"
-display_name = "Long Stride"
-description = "+5 Points for each card in a scored run."
+display_name = "Chain Reaction"
+description = "Scoring a Pair adds (+5) points to the next item scored"
 base_price = 4
-effects = Array[ExtResource("1_fcvkg")]([SubResource("Resource_m0jvp")])

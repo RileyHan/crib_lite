@@ -3,19 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_kkqus"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_syabv"]
 
-[sub_resource type="Resource" id="Resource_rvu2i"]
-script = ExtResource("1_kkqus")
-kind = 0
-category = "pair"
-chance = 0.25
-scale_by_points = true
-event_keys = PackedStringArray()
-
 [resource]
 script = ExtResource("2_syabv")
 id = "PEG-019"
-display_name = "Perfect Match"
-description = "25% chance that scoring a pair generates an additional pair bonus."
-rarity = 2
-base_price = 11
-effects = Array[ExtResource("1_kkqus")]([SubResource("Resource_rvu2i")])
+display_name = "Rise and Fall"
+description = "(+10) mult per phase, but decreases by (-1) after every match"
+base_price = 4

@@ -3,20 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_ftsxn"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_bsg6v"]
 
-[sub_resource type="Resource" id="Resource_5qhsu"]
-script = ExtResource("1_ftsxn")
-value = 5.0
-timing = 1
-category = "run"
-event_keys = PackedStringArray()
-hand_cond = "runs"
-hand_min = 2
-
 [resource]
 script = ExtResource("2_bsg6v")
 id = "PEG-026"
-display_name = "Run the Table"
-description = "+5 Mult when a hand scores two or more distinct runs for the current hand only."
-rarity = 1
-base_price = 7
-effects = Array[ExtResource("1_ftsxn")]([SubResource("Resource_5qhsu")])
+display_name = "One of Each"
+description = "Double the hand or crib score if the hand or crib consists of exactly one card from each suit"
+base_price = 4

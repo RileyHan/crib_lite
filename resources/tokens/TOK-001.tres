@@ -5,7 +5,5 @@
 [resource]
 script = ExtResource("1_165d8")
 id = "TOK-001"
-display_name = "Reinforcement"
-description = "Add +5 bonus Points to one selected card the first time it contributes to scoring in each hand."
-base_price = 4
-kind = "reinforcement"
+display_name = "50/50"
+description = "50/50 chance to double the total points of the current phase"

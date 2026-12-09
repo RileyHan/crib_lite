@@ -5,7 +5,5 @@
 [resource]
 script = ExtResource("1_0r6y0")
 id = "TOK-004"
-display_name = "Second Chance"
-description = "Choose one card in the current hand, discard it, and draw one replacement."
-base_price = 4
-kind = "second_chance"
+display_name = "Time Reversal"
+description = "Revert gameplay back to the start of the current phase"

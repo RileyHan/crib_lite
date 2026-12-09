@@ -146,16 +146,6 @@ func _on_events_scored(owner_id: String, events: Array) -> void:
 		career.record_events(events)
 
 
-# Dealer's Favor: once per encounter, replaces a card of the player's current hand (see CribbageRound.dealers_favor).
-func use_dealers_favor(card: PlayingCard) -> PlayingCard:
-	if current_round == null:
-		return null
-	var replacement := current_round.dealers_favor(card)
-	if replacement != null:
-		favor_spent = true
-	return replacement
-
-
 func _report_unlocks(ids: Array[String]) -> void:
 	for id in ids:
 		deck_unlocked.emit(id)
@@ -176,13 +166,8 @@ func finish_hand() -> Outcome:
 	manipulated = manipulated or current_round.manipulated or current_round.crib_manipulated
 	current_round.cleanup()
 	current_round = null
-	if career != null:
-		_report_unlocks(DeckChallenges.on_hand(career, {"hand_points": _hand_points, "hand_runs": _hand_runs, "hand_four_kind": _hand_four_kind, "hand_flush": _hand_flush, "encounter_fifteens": encounter_fifteens}))
 	if loadout != null:
 		loadout.end_hand()
-	if capacity != null:
-		for peg_id in ["PEG-081", "PEG-150"]:
-			capacity.record_trigger(peg_id)
 	if perks != null:
 		perks.end_hand()
 	hand_finished.emit(hands_played, hand_scores)
@@ -226,8 +211,6 @@ func _finish(result: Outcome) -> void:
 	outcome = result
 	player_deck.return_cards(removed_pool)
 	removed_pool = [] as Array[PlayingCard]
-	if career != null:
-		_report_unlocks(DeckChallenges.on_encounter(career, {"won": result == Outcome.WON, "attempts": attempts, "is_boss": is_boss, "deck_size": player_deck.size(), "manipulated": manipulated, "encounter_runs": encounter_runs, "peg_points": peg_points, "show_points": show_points}))
 	if loadout != null:
 		loadout.end_encounter()
 	if perks != null:

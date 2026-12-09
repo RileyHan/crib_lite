@@ -1,11 +1,11 @@
 class_name ItemDefinitions
 extends RefCounted
 
-# The 220 canonical item definitions (20 relics, 150 pegs, 50 tokens) exported from the Item Design Tracker by
-# tools/export_items.py. Names, effect text, rarity and (tokens) price come from here; the effect code lives in the catalogs.
+# The canonical item definitions (relics, pegs, tokens, named hands) from docs/Skunked Item Tracker.xlsx.
+# Names, effect text and any rarity/price the tracker has filled in come from here; effect code lives in the catalogs.
 
 const PATH := "res://resources/progression/items.json"
-const CATEGORY_KEYS := {"relic": "relics", "peg": "pegs", "token": "tokens"}
+const CATEGORY_KEYS := {"relic": "relics", "peg": "pegs", "token": "tokens", "named_hand": "named_hands"}
 
 static var _by_id: Dictionary = {}
 static var _by_category: Dictionary = {}

@@ -3,21 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_c0kfa"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_e82mc"]
 
-[sub_resource type="Resource" id="Resource_4ge48"]
-script = ExtResource("1_c0kfa")
-kind = 0
-value = 3.0
-category = "pair"
-growth = 3.0
-event_keys = PackedStringArray()
-skip_first = true
-hand_counter = true
-
 [resource]
 script = ExtResource("2_e82mc")
 id = "PEG-017"
-display_name = "Pair Chain"
-description = "Each pair scored after the first increases this peg's bonus by +3 Points, accumulating throughout the hand."
-rarity = 1
-base_price = 7
-effects = Array[ExtResource("1_c0kfa")]([SubResource("Resource_4ge48")])
+display_name = "No Surprises"
+description = "(+10) points whenever the same combination is scored consecutively across all phases"
+base_price = 4

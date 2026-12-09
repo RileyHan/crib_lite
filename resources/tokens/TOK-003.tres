@@ -5,8 +5,5 @@
 [resource]
 script = ExtResource("1_frwjh")
 id = "TOK-003"
-display_name = "Mulligan"
-description = "Discard the current hand and draw a completely new hand from the remaining deck."
-rarity = 2
-base_price = 12
-kind = "mulligan"
+display_name = "The Wall"
+description = "Block the opponent from scoring at all this phase"

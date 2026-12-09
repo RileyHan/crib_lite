@@ -1,20 +1,15 @@
 class_name DeckCatalog
 extends RefCounted
 
-# The 16-deck roster (resources/progression/decks.json, exported from the Item Design Tracker) plus the card
-# composition of each deck. Deck unlocks are challenge based (tracked on CareerProgression), never Career Points.
+# The deck roster (resources/progression/decks.json, from docs/Skunked Item Tracker.xlsx) plus the card composition
+# of each deck. Decks unlock with Career Points via unlock_timeline.json.
 
 const DECKS_PATH := "res://resources/progression/decks.json"
 const STANDARD := "DECK-001"
-const GAMBLER := "DECK-010"
-const CHAOS := "DECK-014"
-const STRIPPED := "DECK-015"
-const DEALERS_FAVOR := "DECK-016"
-
-# Decks whose effect is not implemented yet (only composition and starting funds are).
-const PENDING_EFFECTS: Array[String] = []
-# Starting funds relative to the Standard Deck.
-const STARTING_FUNDS_DELTA := {"DECK-009": 20, "DECK-010": -5, "DECK-011": 15}
+const JOKER := "DECK-002"
+const RED := "DECK-003"
+const TRADE_OFF := "DECK-004"
+const BEST_OF_LUCK := "DECK-005"
 
 static var _decks: Array = []
 
@@ -35,40 +30,26 @@ static func get_deck(deck_id: String) -> Dictionary:
 	return {}
 
 
-static func starting_funds_delta(deck_id: String) -> int:
-	return int(STARTING_FUNDS_DELTA.get(deck_id, 0))
-
-
-# Builds the player's deck for a run. Random compositions (Chaos, Stripped) come only from `rng`, so the run seed
+# Builds the player's deck for a run. Random compositions (Best Of Luck) come only from `rng`, so the run seed
 # reproduces them exactly.
 static func build(deck_id: String, owner_id: String, rng: RandomNumberGenerator) -> CardDeck:
 	var deck := CardDeck.new(owner_id)
 	var cards: Array[PlayingCard] = []
 	match deck_id:
-		"DECK-002":
+		JOKER:
 			cards = _filtered(deck, func(_card: PlayingCard) -> bool: return true)
 			for i in 2:
 				var joker := PlayingCard.new(1, PlayingCard.Suit.CLUBS, owner_id)
 				joker.is_joker = true
 				cards.append(joker)
-		"DECK-003":
-			cards = _filtered(deck, func(card: PlayingCard) -> bool: return not [1, 2, 12, 13].has(card.rank))
-		"DECK-004":
-			cards = _filtered(deck, func(card: PlayingCard) -> bool: return card.rank < 10)
-		"DECK-013":
+		RED:
 			for suit in [PlayingCard.Suit.HEARTS, PlayingCard.Suit.DIAMONDS]:
 				for copy in 2:
 					for rank in range(1, 14):
 						cards.append(PlayingCard.new(rank, suit, owner_id))
-		CHAOS:
-			for suit in [PlayingCard.Suit.CLUBS, PlayingCard.Suit.DIAMONDS, PlayingCard.Suit.HEARTS, PlayingCard.Suit.SPADES]:
-				for i in 13:
-					cards.append(PlayingCard.new(rng.randi_range(1, 13), suit, owner_id))
-		STRIPPED:
-			var removed := {}
-			for rank in range(1, 14):
-				removed[rank] = rng.randi_range(0, 3)
-			cards = _filtered(deck, func(card: PlayingCard) -> bool: return int(card.suit) != int(removed[card.rank]))
+		BEST_OF_LUCK:
+			for i in 52:
+				cards.append(PlayingCard.new(rng.randi_range(1, 13), rng.randi_range(0, 3) as PlayingCard.Suit, owner_id))
 		_:
 			return deck
 	deck.cards = cards

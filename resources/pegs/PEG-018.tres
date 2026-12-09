@@ -3,20 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_ms627"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_q0j0s"]
 
-[sub_resource type="Resource" id="Resource_vvvpg"]
-script = ExtResource("1_ms627")
-kind = 0
-value = 10.0
-category = "pair"
-chance = 0.2
-event_keys = PackedStringArray()
-per = 1
-
 [resource]
 script = ExtResource("2_q0j0s")
 id = "PEG-018"
-display_name = "Lucky Match"
-description = "20% chance for a scored pair to receive an additional +10 Points."
-rarity = 2
-base_price = 11
-effects = Array[ExtResource("1_ms627")]([SubResource("Resource_vvvpg")])
+display_name = "Last Laugh"
+description = "(+3) mult to the last scoring combination in a phase"
+base_price = 4

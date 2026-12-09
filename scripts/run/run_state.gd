@@ -51,10 +51,6 @@ var _rng: RandomNumberGenerator
 var _stage_rng_state := 0
 # The deck/relic configuration this run was started with; saved so Gambler's relic never rerolls.
 var setup: RunSetup
-# The House deck's debt, tracked separately from currency.
-var debt: int:
-	get:
-		return DeckRules.starting_debt(deck_id())
 var _loss_charged_attempt := 0
 
 
@@ -208,12 +204,8 @@ func finish_encounter() -> Phase:
 		return phase
 	if current_encounter.outcome == Encounter.Outcome.LOST and _loss_charged_attempt != current_encounter.attempts:
 		_loss_charged_attempt = current_encounter.attempts
-		var penalty := DeckRules.encounter_money(deck_id(), false)
-		if penalty < 0:
-			_add_currency(-mini(currency, -penalty))
 	if current_encounter.outcome == Encounter.Outcome.WON:
 		_add_currency(current_encounter.reward())
-		_add_currency(DeckRules.encounter_money(deck_id(), true))
 		if loadout != null:
 			_add_currency(loadout.encounter_payout())
 			loadout.resolve_encounter_tokens()
@@ -352,10 +344,6 @@ func _open_shop() -> void:
 			relics = []
 		upgrade_shop = UpgradeShop.new(shop_config, pegs, relics, loadout, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng, tokens)
 		upgrade_shop.relics_sellable = false
-		upgrade_shop.price_multiplier = DeckRules.price_multiplier(deck_id())
-		upgrade_shop.item_purchased.connect(func(_item: Resource, _price: int) -> void:
-			if career != null:
-				_announce(DeckChallenges.on_purchase(career)))
 		upgrade_shop_opened.emit(upgrade_shop)
 		return
 	shop = Shop.new(shop_config, config.perk_pool, perks, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng)
@@ -376,8 +364,6 @@ func _end_run(won: bool) -> void:
 func _add_currency(amount: int) -> void:
 	currency += amount
 	currency_changed.emit(currency)
-	if career != null and amount > 0:
-		_announce(DeckChallenges.on_funds(career, currency))
 
 
 func deck_id() -> String:

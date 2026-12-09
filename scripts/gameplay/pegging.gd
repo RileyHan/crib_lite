@@ -31,7 +31,7 @@ var forced_go: Dictionary = {}
 var perks: PerkManager
 # Chips x Mult upgrades of one seat (loadout.owner_id); null for plain pegging.
 var loadout: ScoreLoadout
-# Deck effect id for the player (see DeckRules); empty for none.
+# Deck effect id for the player ; empty for none.
 var deck_id := ""
 
 
@@ -210,8 +210,6 @@ func _all_empty() -> bool:
 
 func _award(id: String, event: Dictionary) -> void:
 	event["owner_id"] = id
-	if id == CribbageRound.PLAYER_ID and deck_id != "" and event["type"] != "chips_mult":
-		event["points"] += DeckRules.peg_bonus(deck_id, int(event["points"]))
 	scores[id] += event["points"]
 	event_log.append({"owner_id": id, "event": event})
 	points_scored.emit(id, event)

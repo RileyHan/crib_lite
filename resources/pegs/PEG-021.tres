@@ -3,17 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_25ytl"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_5aea1"]
 
-[sub_resource type="Resource" id="Resource_ombi4"]
-script = ExtResource("1_25ytl")
-value = 2.0
-category = "run"
-event_keys = PackedStringArray()
-per = 1
-
 [resource]
 script = ExtResource("2_5aea1")
 id = "PEG-021"
-display_name = "Run Peg"
-description = "+2 Mult for each run scored for the current hand only."
+display_name = "Plush Flush"
+description = "If scoring a 4 or more card flush - draw and keep an extra card next hand"
 base_price = 4
-effects = Array[ExtResource("1_25ytl")]([SubResource("Resource_ombi4")])

@@ -5,8 +5,5 @@
 [resource]
 script = ExtResource("1_qie31")
 id = "TOK-010"
-display_name = "Lucky Charm"
-description = "Give one selected card a visible 20% chance to grant +10 bonus Points the first time it contributes to scoring each hand."
-rarity = 2
-base_price = 12
-kind = "lucky_charm"
+display_name = "The Reaper"
+description = "Permanently remove 4 cards from your deck at random"
