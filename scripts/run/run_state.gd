@@ -26,7 +26,7 @@ var career: CareerProgression:
 		career = value
 		_capacity = null
 		if career != null and loadout != null:
-			loadout.slot_limit = func() -> int: return capacity_track().standard_capacity()
+			loadout.slot_limit = func() -> int: return capacity_track().standard_capacity() + DeckCatalog.peg_slot_bonus(deck_id())
 # True once this run's Stage 1 boss is beaten; pegs cannot be bought before that. Resets with every new run.
 var boss_defeated := false
 var _capacity: CapacityTrack
@@ -324,8 +324,14 @@ func shop_pegs() -> Array[PegData]:
 	return pegs
 
 
+func deck_id() -> String:
+	return setup.deck_id if setup != null else ""
+
+
 func shop_tokens() -> Array[TokenData]:
 	var tokens: Array[TokenData] = []
+	if not DeckCatalog.tokens_allowed(deck_id()):
+		return tokens
 	for token in config.token_pool:
 		if career == null or career.is_unlocked(token.id):
 			tokens.append(token)
@@ -337,7 +343,7 @@ func _open_shop() -> void:
 	if config.chips_mult:
 		var pegs: Array[PegData] = config.peg_pool
 		var relics: Array[RelicData] = config.unlocked_relics()
-		var tokens: Array[TokenData] = config.token_pool
+		var tokens: Array[TokenData] = config.token_pool if DeckCatalog.tokens_allowed(deck_id()) else []
 		if career != null:
 			pegs = shop_pegs()
 			tokens = shop_tokens()
@@ -364,10 +370,6 @@ func _end_run(won: bool) -> void:
 func _add_currency(amount: int) -> void:
 	currency += amount
 	currency_changed.emit(currency)
-
-
-func deck_id() -> String:
-	return setup.deck_id if setup != null else ""
 
 
 func _announce(ids: Array[String]) -> void:

@@ -30,6 +30,16 @@ static func get_deck(deck_id: String) -> Dictionary:
 	return {}
 
 
+# Extra standard peg slots a deck grants (Trade Off: +2).
+static func peg_slot_bonus(deck_id: String) -> int:
+	return 2 if deck_id == TRADE_OFF else 0
+
+
+# Whether the run may use tokens at all (Trade Off gives them up).
+static func tokens_allowed(deck_id: String) -> bool:
+	return deck_id != TRADE_OFF
+
+
 # Builds the player's deck for a run. Random compositions (Best Of Luck) come only from `rng`, so the run seed
 # reproduces them exactly.
 static func build(deck_id: String, owner_id: String, rng: RandomNumberGenerator) -> CardDeck:

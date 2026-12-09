@@ -32,6 +32,17 @@ func _initialize() -> void:
 	_check(run.player_deck.size(), 52, "standard deck")
 	_check(RunDefault.starting_relics.size() <= 1, true, "base config untouched")
 
+	career.add_points(250000)
+	var trade := RunSetup.new(career, 7)
+	trade.select_deck("DECK-004")
+	trade.select_relic("REL-001")
+	trade.start()
+	var trun := RunFactory.create(trade, RunDefault, career)
+	_check(trun.loadout.slot_capacity(), 7, "Trade Off grants +2 peg slots")
+	_check(run.loadout.slot_capacity(), 5, "other decks keep five slots")
+	_check(trun.shop_tokens().size(), 0, "Trade Off cannot use tokens")
+	_check(run.shop_tokens().size() > 0, true, "other decks can use tokens")
+
 	var second := RunFactory.create(setup, RunDefault, career)
 	_check(second.loadout.relics.size(), 1, "second run does not stack relics")
 	_check(second.loadout != run.loadout, true, "separate loadouts")
