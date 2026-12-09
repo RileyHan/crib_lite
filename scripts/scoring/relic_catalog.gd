@@ -3,7 +3,7 @@ extends RefCounted
 
 # The 6 relics of docs/Skunked Item Tracker.xlsx (REL-001..006), written to resources/relics by tools/generate_items.gd.
 # Names and effect text come from ItemDefinitions. Rarity and price are TBD in the tracker, so the defaults below apply.
-# REL-001..003 reuse existing hooks; REL-004..006 are data only until their effects are built.
+# Hooks: extra_hand, peeping_tom, extra_card, double_rewards (RunState), collectors_case (UpgradeShop), replay (ScoreLoadout).
 
 const PRICES := [5, 8, 12, 18]
 
@@ -13,8 +13,9 @@ static func all() -> Array[RelicData]:
 	relics.append(_relic(1, "extra_hand", 1))
 	relics.append(_relic(2, "peeping_tom", 1))
 	relics.append(_relic(3, "extra_card", 1))
-	for number in range(4, 7):
-		relics.append(_relic(number))
+	relics.append(_relic(4, "double_rewards", 2))
+	relics.append(_relic(5, "collectors_case", 1))
+	relics.append(_relic(6, "replay", 1))
 	return relics
 
 

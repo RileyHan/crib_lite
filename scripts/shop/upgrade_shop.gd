@@ -16,6 +16,7 @@ var reroll_count := 0
 # False in a real run: the single starting relic can never be sold.
 var relics_sellable := true
 var price_multiplier := 1.0
+var _free_reroll_used := false
 var _pool: Array[Resource] = []
 var _loadout: ScoreLoadout
 var _funds: Callable
@@ -129,7 +130,16 @@ func can_reroll() -> bool:
 	return int(_funds.call()) >= reroll_cost() and not _candidates().is_empty()
 
 
+func has_free_reroll() -> bool:
+	return not _free_reroll_used and _loadout.has_hook("collectors_case")
+
+
 func reroll() -> bool:
+	if has_free_reroll() and not _candidates().is_empty():
+		_free_reroll_used = true
+		_generate()
+		rerolled.emit(0)
+		return true
 	if not can_reroll():
 		return false
 	var cost := reroll_cost()
@@ -152,7 +162,8 @@ func _candidates() -> Array[Resource]:
 func _generate() -> void:
 	var candidates := _candidates()
 	offers.clear()
-	while offers.size() < config.offer_count and not candidates.is_empty():
+	var count := config.offer_count + _loadout.hook_amount("collectors_case")
+	while offers.size() < count and not candidates.is_empty():
 		offers.append(_draw(candidates))
 	offers_changed.emit()
 

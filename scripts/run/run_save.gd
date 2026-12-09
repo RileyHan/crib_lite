@@ -46,6 +46,7 @@ static func snapshot(run: RunState) -> Dictionary:
 			"voucher": loadout.voucher_active,
 			"scavenger": loadout.scavenger_active,
 			"protection_used": loadout.protection_used,
+			"replay_used": loadout.replay_used,
 			"enhanced": loadout.enhanced,
 		}
 	if run.capacity_track() != null:
@@ -99,6 +100,7 @@ static func restore(data: Dictionary, config: RunConfig, career: CareerProgressi
 		loadout.voucher_active = bool(saved.get("voucher", false))
 		loadout.scavenger_active = bool(saved.get("scavenger", false))
 		loadout.protection_used = bool(saved.get("protection_used", false))
+		loadout.replay_used = bool(saved.get("replay_used", false))
 		loadout.enhanced = bool(saved.get("enhanced", false))
 	if run.capacity_track() != null:
 		run.capacity_track().from_dict(data.get("capacity", {}))

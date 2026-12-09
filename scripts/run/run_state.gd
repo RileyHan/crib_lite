@@ -205,9 +205,13 @@ func finish_encounter() -> Phase:
 	if current_encounter.outcome == Encounter.Outcome.LOST and _loss_charged_attempt != current_encounter.attempts:
 		_loss_charged_attempt = current_encounter.attempts
 	if current_encounter.outcome == Encounter.Outcome.WON:
-		_add_currency(current_encounter.reward())
+		var winnings := current_encounter.reward()
 		if loadout != null:
-			_add_currency(loadout.encounter_payout())
+			winnings += loadout.encounter_payout()
+			if loadout.has_hook("double_rewards"):
+				winnings *= 2
+		_add_currency(winnings)
+		if loadout != null:
 			loadout.resolve_encounter_tokens()
 			if loadout.scavenger_active:
 				loadout.scavenger_active = false

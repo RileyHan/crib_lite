@@ -10,3 +10,5 @@ display_name = "Royal Seal"
 description = "Double the amount of currency gained from all matches"
 rarity = 0
 base_price = 5
+hook = "double_rewards"
+amount = 2

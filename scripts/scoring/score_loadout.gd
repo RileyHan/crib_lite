@@ -278,6 +278,8 @@ func _apply_enhancements(events: Array) -> Dictionary:
 
 # ---- Relic hooks -----------------------------------------------------------------------------------------------
 var protection_used := false
+# Please Play Again: the first lost match of the run is replayed.
+var replay_used := false
 # Full House relic: asks the run to add a card to the player deck.
 var deck_card_provider: Callable
 var _discount_used := false
@@ -359,6 +361,9 @@ func use_discount() -> void:
 func consume_protection(is_boss: bool = true) -> bool:
 	if insurance_active:
 		insurance_active = false
+		return true
+	if not replay_used and has_hook("replay"):
+		replay_used = true
 		return true
 	if not is_boss or protection_used or not has_hook("protection"):
 		return false

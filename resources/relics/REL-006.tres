@@ -10,3 +10,5 @@ display_name = "Please Play Again"
 description = "The first item you lose a match - try the match again"
 rarity = 0
 base_price = 5
+hook = "replay"
+amount = 1
