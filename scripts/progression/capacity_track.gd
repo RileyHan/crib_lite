@@ -1,8 +1,8 @@
 class_name CapacityTrack
 extends RefCounted
 
-# The seven dedicated Capacity Track spaces. Capacity pegs are equipped here, not in the standard scoring-peg slots.
-# Each equipped capacity peg whose lifetime condition is met adds one standard slot (5 base + 7 = 12 max).
+# The dedicated Capacity Track spaces (none in the current item set). Capacity pegs are equipped here, not in the standard scoring-peg slots.
+# Each equipped capacity peg whose lifetime condition is met adds one standard slot .
 # Bonuses vanish when the peg is unequipped; lifetime progress (kept in CareerProgression.lifetime) never resets.
 
 signal changed
@@ -11,15 +11,7 @@ signal over_capacity(excess: int)
 
 const BASE_SLOTS := 5
 # slot -> {peg, counter (CareerProgression.lifetime key), need}; need 0 = active immediately while equipped.
-const SLOTS := {
-	"CAP-01": {"peg": "PEG-076", "counter": "", "need": 0},
-	"CAP-02": {"peg": "PEG-077", "counter": "combinations", "need": 100},
-	"CAP-03": {"peg": "PEG-078", "counter": "run_wins", "need": 10},
-	"CAP-04": {"peg": "PEG-079", "counter": "fifteens", "need": 500},
-	"CAP-05": {"peg": "PEG-080", "counter": "scoring_events", "need": 250},
-	"CAP-06": {"peg": "PEG-081", "counter": "triggers_PEG-081", "need": 25},
-	"CAP-07": {"peg": "PEG-150", "counter": "triggers_PEG-150", "need": 50},
-}
+const SLOTS := {}
 
 var career: CareerProgression
 # Returns how many standard pegs are currently equipped.

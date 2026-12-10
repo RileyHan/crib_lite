@@ -6,27 +6,21 @@
 [sub_resource type="Resource" id="Resource_8qhih"]
 script = ExtResource("1_rb2le")
 kind = 0
-value = 0.0
-category = "run"
+scale_by_points = true
 event_keys = PackedStringArray()
-arms_flag = "momentum"
 
 [sub_resource type="Resource" id="Resource_j3kh8"]
 script = ExtResource("1_rb2le")
-kind = 0
-value = 5.0
-category = "run"
-max_activations = 1
+kind = 2
+value = 0.5
+duration = 1
 event_keys = PackedStringArray()
-hand_counter = true
-per = 2
-requires_flag = "momentum"
 
 [resource]
 script = ExtResource("2_5ct3i")
 id = "PEG-029"
-display_name = "Momentum Run"
-description = "After scoring a run, your next hand receives +5 Points for every card in its first scored run."
-rarity = 2
-base_price = 11
+display_name = "All Or Nothing"
+description = "Double all points earned but reduce overall mult by 50%"
+rarity = 3
+base_price = 12
 effects = Array[ExtResource("1_rb2le")]([SubResource("Resource_8qhih"), SubResource("Resource_j3kh8")])

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_y5faf")
 id = "TOK-007"
-display_name = "The Cut"
-description = "Replace the starter card with the next card from the draw pile."
-rarity = 1
-base_price = 8
-kind = "the_cut"
+display_name = "Ace Up The Sleeve"
+description = "Grant the player one more hand for this match"
+rarity = 2
+base_price = 10
+kind = "ace_sleeve"

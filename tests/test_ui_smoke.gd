@@ -26,7 +26,7 @@ func _run() -> void:
 	screen._pick_deck("DECK-001")
 	await process_frame
 	_check(screen.setup.can_start(), false, "relic still needed")
-	screen._pick_relic("REL-011")
+	screen._pick_relic("REL-001")
 	screen.setup.start()
 	RunLaunch.pending_setup = screen.setup
 	_check(RunLaunch.pending_setup != null and RunLaunch.pending_setup.started, true, "setup launched and locked")
@@ -36,7 +36,7 @@ func _run() -> void:
 	var run_scene: Control = load("res://scenes/run/run_demo.tscn").instantiate()
 	root.add_child(run_scene)
 	await process_frame
-	_check(run_scene.run.setup != null and run_scene.run.setup.relic_id == "REL-011", true, "run built from the chosen setup")
+	_check(run_scene.run.setup != null and run_scene.run.setup.relic_id == "REL-001", true, "run built from the chosen setup")
 	_check(run_scene.run.loadout.relics.size(), 1, "one relic")
 	_check(RunLaunch.pending_setup, null, "launch consumed")
 	var inventory := PegInventory.open(run_scene, run_scene.run)

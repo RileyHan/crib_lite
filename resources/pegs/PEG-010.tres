@@ -5,17 +5,15 @@
 
 [sub_resource type="Resource" id="Resource_2fuh3"]
 script = ExtResource("1_hatnu")
-value = 10.0
-category = "fifteen"
+category = "run"
+duration = 5
 event_keys = PackedStringArray()
-every_nth = 2
-hand_counter = true
 
 [resource]
 script = ExtResource("2_jpe4u")
 id = "PEG-010"
-display_name = "Royal Fifteen"
-description = "Every second fifteen scored in a hand grants an additional +10 Mult for the current hand only."
-rarity = 3
-base_price = 16
+display_name = "Gold Run"
+description = "(+1) permanent mult whenever a run is scored"
+rarity = 2
+base_price = 9
 effects = Array[ExtResource("1_hatnu")]([SubResource("Resource_2fuh3")])

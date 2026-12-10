@@ -5,15 +5,17 @@
 
 [sub_resource type="Resource" id="Resource_x1n8m"]
 script = ExtResource("1_36p7c")
-value = 2.0
-category = "pair"
+kind = 0
+value = 10.0
+category = "fifteen"
 event_keys = PackedStringArray()
-per = 1
+exact_cards = 2
 
 [resource]
 script = ExtResource("2_lsi08")
 id = "PEG-011"
-display_name = "Pair Peg"
-description = "+2 Mult for every pair scored for the current hand only."
-base_price = 4
+display_name = "Perfect 15"
+description = "When a 15 is scored using exactly two cards grant +10 points to the overall phase score"
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_36p7c")]([SubResource("Resource_x1n8m")])

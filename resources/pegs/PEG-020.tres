@@ -5,18 +5,17 @@
 
 [sub_resource type="Resource" id="Resource_0jido"]
 script = ExtResource("1_osk11")
-kind = 0
-value = 5.0
-category = "pair"
+value = 2.0
+timing = 1
+scope_filter = "hand"
 event_keys = PackedStringArray()
-per = 1
-bank_pay_on = "other"
+crib_cond = "other"
 
 [resource]
 script = ExtResource("2_25lti")
 id = "PEG-020"
-display_name = "Pairadox"
-description = "Each distinct pair scored banks a small Points bonus for the next non-pair scoring combination in the same hand."
-rarity = 3
-base_price = 16
+display_name = "Neener Neener"
+description = "(+2) Mult on your hand if it is not your crib"
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_osk11")]([SubResource("Resource_0jido")])

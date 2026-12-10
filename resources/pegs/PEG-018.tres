@@ -5,18 +5,15 @@
 
 [sub_resource type="Resource" id="Resource_vvvpg"]
 script = ExtResource("1_ms627")
-kind = 0
-value = 10.0
-category = "pair"
-chance = 0.2
+value = 3.0
 event_keys = PackedStringArray()
-per = 1
+last_event_only = true
 
 [resource]
 script = ExtResource("2_q0j0s")
 id = "PEG-018"
-display_name = "Lucky Match"
-description = "20% chance for a scored pair to receive an additional +10 Points."
+display_name = "Last Laugh"
+description = "(+3) mult to the last scoring combination in a phase"
 rarity = 2
-base_price = 11
+base_price = 8
 effects = Array[ExtResource("1_ms627")]([SubResource("Resource_vvvpg")])

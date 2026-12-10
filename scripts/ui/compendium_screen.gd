@@ -3,7 +3,7 @@ extends Control
 # Compendium: every relic, peg and token in the game. Locked items are shown dimmed with their unlock threshold.
 
 const MENU_SCENE := "res://scenes/main/main_menu.tscn"
-const RARITY_COLORS := {"Common": Color("b0b0b0"), "Uncommon": Color("5cc86a"), "Rare": Color("5c9ee0"), "Legendary": Color("e0a43a")}
+const RARITY_COLORS := {"Common": Color("b0b0b0"), "Uncommon": Color("5cc86a"), "Rare": Color("5c9ee0"), "Epic": Color("b36ae0"), "Legendary": Color("e0a43a")}
 
 
 func _ready() -> void:

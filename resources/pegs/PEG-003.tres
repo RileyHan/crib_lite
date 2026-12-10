@@ -6,15 +6,14 @@
 [sub_resource type="Resource" id="Resource_8roj5"]
 script = ExtResource("1_xovvp")
 kind = 0
-value = 10.0
-category = "fifteen"
+value = 5.0
+category = "pair"
 event_keys = PackedStringArray()
-require_rank = 5
 
 [resource]
 script = ExtResource("2_xbusb")
 id = "PEG-003"
-display_name = "Five Alive"
-description = "+10 Points whenever a five contributes to a fifteen."
+display_name = "Bronze Pair"
+description = "Whenever the player scores a pair they add +5 points to the phase total"
 base_price = 4
 effects = Array[ExtResource("1_xovvp")]([SubResource("Resource_8roj5")])

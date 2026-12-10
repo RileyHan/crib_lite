@@ -3,22 +3,11 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_1xk65"]
 [ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_qq00v"]
 
-[sub_resource type="Resource" id="Resource_1xk65"]
-script = ExtResource("1_1xk65")
-kind = 0
-value = 10.0
-category = "fifteen"
-max_activations = 1
-label = "Cutthroat"
-event_keys = PackedStringArray()
-hand_counter = true
-use_choice = true
-
 [resource]
 script = ExtResource("2_qq00v")
 id = "REL-003"
-display_name = "Cutthroat Relic"
-description = "At the start of each encounter, choose one scoring combination type. The first time that combination scores during each hand, it receives +10 bonus Points."
+display_name = "Hands Full"
+description = "Draw and keep one extra card per hand"
 rarity = 2
-base_price = 12
-effects = Array[ExtResource("1_1xk65")]([SubResource("Resource_1xk65")])
+hook = "extra_card"
+amount = 1

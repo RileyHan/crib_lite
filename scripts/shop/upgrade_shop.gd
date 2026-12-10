@@ -16,6 +16,7 @@ var reroll_count := 0
 # False in a real run: the single starting relic can never be sold.
 var relics_sellable := true
 var price_multiplier := 1.0
+var _free_reroll_used := false
 var _pool: Array[Resource] = []
 var _loadout: ScoreLoadout
 var _funds: Callable
@@ -59,7 +60,8 @@ func price_of(item: Resource) -> int:
 
 
 func _raw_price(item: Resource) -> int:
-	var scale := config.price_scale_for(int(item.rarity)) * (1.0 + config.stage_price_growth * float(stage_number - 1))
+	# Tracker items carry an explicit shop price, so only stage growth applies.
+	var scale := 1.0 + config.stage_price_growth * float(stage_number - 1)
 	return maxi(roundi(float(item.base_price) * scale), 1)
 
 
@@ -72,7 +74,16 @@ func reroll_cost() -> int:
 
 
 func can_buy(item: Resource) -> bool:
-	return offers.has(item) and not owns(item) and int(_funds.call()) >= price_of(item)
+	return offers.has(item) and not owns(item) and has_room_for(item) and int(_funds.call()) >= price_of(item)
+
+
+# Pegs need a free equipment slot (sell one or unlock capacity); tokens need a free token slot.
+func has_room_for(item: Resource) -> bool:
+	if item is PegData:
+		return _loadout.free_slots() > 0 or ScoreLoadout.is_capacity_peg(item.id)
+	if item is TokenData:
+		return _loadout.token_slots_free() > 0
+	return true
 
 
 func buy(item: Resource) -> bool:
@@ -129,7 +140,16 @@ func can_reroll() -> bool:
 	return int(_funds.call()) >= reroll_cost() and not _candidates().is_empty()
 
 
+func has_free_reroll() -> bool:
+	return not _free_reroll_used and _loadout.has_hook("collectors_case")
+
+
 func reroll() -> bool:
+	if has_free_reroll() and not _candidates().is_empty():
+		_free_reroll_used = true
+		_generate()
+		rerolled.emit(0)
+		return true
 	if not can_reroll():
 		return false
 	var cost := reroll_cost()
@@ -151,9 +171,22 @@ func _candidates() -> Array[Resource]:
 
 func _generate() -> void:
 	var candidates := _candidates()
+	var token_candidates: Array[Resource] = []
+	var other_candidates: Array[Resource] = []
+	for item in candidates:
+		if item is TokenData:
+			token_candidates.append(item)
+		else:
+			other_candidates.append(item)
 	offers.clear()
-	while offers.size() < config.offer_count and not candidates.is_empty():
-		offers.append(_draw(candidates))
+	var count := config.offer_count + _loadout.hook_amount("collectors_case")
+	while offers.size() < count and not other_candidates.is_empty():
+		offers.append(_draw(other_candidates))
+	# Every shop stocks its own token slots on top of the peg and relic offers.
+	var token_offers := 0
+	while token_offers < config.token_offer_count and not token_candidates.is_empty():
+		offers.append(_draw(token_candidates))
+		token_offers += 1
 	offers_changed.emit()
 
 

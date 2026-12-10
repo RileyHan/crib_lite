@@ -58,7 +58,7 @@ enum OncePer { NONE, HAND, ROUND, ENCOUNTER, RUN }
 # The event must be a flush or share a card with this hand's scored flush.
 @export var flush_overlap := false
 # Whole-hand condition evaluated from the complete list of events of the hand (see ScoringEngine._facts):
-# "fifteens", "pairs", "runs", "types", "run_length", "base_points", "same_suit", "all_contribute", "perfect".
+# "fifteens", "pairs", "runs", "types", "run_length", "base_points", "same_suit", "all_contribute", "perfect", "one_each" (the four held cards, without the starter, show all four suits).
 # The hand must reach hand_min (booleans ignore it). Whole-hand effects fire on the first matching event.
 @export var hand_cond := ""
 @export var hand_min := 0
@@ -69,8 +69,10 @@ enum OncePer { NONE, HAND, ROUND, ENCOUNTER, RUN }
 @export var hand_counter := false
 # ---- Amount ---------------------------------------------------------------------------------------------------
 # Scales the value by something about the event or hand.
-enum Per { NONE, UNIT, CARDS, DISTINCT_RANKS, FACE_CARDS, RANK_BONUS, HAND_TYPES, MULTI_CARDS, EXTRA_UNITS, HAND_FACES }
+enum Per { NONE, UNIT, CARDS, DISTINCT_RANKS, FACE_CARDS, RANK_BONUS, HAND_TYPES, MULTI_CARDS, EXTRA_UNITS, HAND_FACES, EXTRA_RUN_CARDS }
 @export var per: Per = Per.NONE
+# Fires only on the last event of the phase being scored.
+@export var last_event_only := false
 # Chance that an activation doubles its own bonus (rolled once per activation).
 @export_range(0.0, 1.0) var double_chance := 0.0
 # Streak: added to the amount per consecutive previous hand that scored this effect's category.
@@ -90,6 +92,16 @@ enum Per { NONE, UNIT, CARDS, DISTINCT_RANKS, FACE_CARDS, RANK_BONUS, HAND_TYPES
 # Arms a flag that is active during the next hand / requires a flag armed during the previous hand.
 @export var arms_flag := ""
 @export var requires_flag := ""
+# Fires at most once per scoring phase (pegging, the hand, the crib).
+@export var once_per_phase := false
+# The event's combination family must also have been scored in the immediately preceding phase.
+@export var prev_phase_combo := false
+# The amount shrinks by this much for every match (encounter) completed while the peg is owned; it never goes below 0.
+@export var decay_per_match := 0.0
+# "" = any, "own" = only when the owner has the crib, "other" = only when the opponent has it.
+@export var crib_cond := ""
+# Cards added to the owner's next hand (kept, not discarded) when the effect fires.
+@export var next_hand_cards := 0
 
 
 func effective_duration() -> int:

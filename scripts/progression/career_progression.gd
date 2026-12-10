@@ -2,7 +2,7 @@ class_name CareerProgression
 extends RefCounted
 
 # Account-wide Career Points, rank and permanent item unlocks. Data-driven from
-# resources/progression/unlock_timeline.json (exported from the Master Unlock Timeline workbook).
+# resources/progression/unlock_timeline.json (from docs/Skunked Item Tracker.xlsx).
 # Career Points are cumulative, never spent and never reduced; unlocks only extend selection/shop pools and
 # are never granted as owned items. Item ids are canonical (REL-/PEG-/TOK-).
 
@@ -17,10 +17,8 @@ var items: Dictionary = {}
 var total_points := 0
 var reached: Array[int] = []
 var unlocked: Dictionary = {}
-# Decks unlock through their own challenges (never Career Points); the Standard Deck is always available.
+# Decks unlock from the timeline's "decks" lists, like the other items.
 var unlocked_decks: Dictionary = {"DECK-001": true}
-# Set when unlock_deck also unlocked the Chaos Deck; consumed by DeckChallenges to report it.
-var just_unlocked_chaos := false
 # Account-wide lifetime counters (combinations, fifteens, run_wins, scoring_events, triggers_<peg id>) for the Capacity Track.
 var lifetime: Dictionary = {}
 
@@ -91,21 +89,6 @@ func is_deck_unlocked(deck_id: String) -> bool:
 	return unlocked_decks.has(deck_id)
 
 
-# Records a challenge-based deck unlock; returns true only the first time. Unlocking 8 other decks unlocks the Chaos Deck.
-func unlock_deck(deck_id: String) -> bool:
-	if unlocked_decks.has(deck_id):
-		return false
-	unlocked_decks[deck_id] = true
-	var others := 0
-	for id in unlocked_decks:
-		if id != DeckCatalog.CHAOS and id != DeckCatalog.STANDARD:
-			others += 1
-	if others >= 8 and not unlocked_decks.has(DeckCatalog.CHAOS):
-		unlocked_decks[DeckCatalog.CHAOS] = true
-		just_unlocked_chaos = true
-	return true
-
-
 func lifetime_count(key: String) -> int:
 	return int(lifetime.get(key, 0))
 
@@ -133,13 +116,13 @@ func record_run_win() -> void:
 	_bump("run_wins")
 
 
-# Triggers of a capacity peg that counts its own triggers (PEG-081, PEG-150); the caller only reports them while equipped.
+# Triggers of a capacity peg that counts its own triggers ; the caller only reports them while equipped.
 func record_peg_trigger(peg_id: String) -> void:
 	_bump("triggers_" + peg_id)
 
 
 func to_dict() -> Dictionary:
-	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys(), "unlocked_decks": unlocked_decks.keys(), "lifetime": lifetime.duplicate()}
+	return {"version": SAVE_VERSION, "total_points": total_points, "reached": reached.duplicate(), "unlocked": unlocked.keys(), "lifetime": lifetime.duplicate()}
 
 
 func from_dict(data: Dictionary) -> void:
@@ -152,8 +135,6 @@ func from_dict(data: Dictionary) -> void:
 	if saved_lifetime is Dictionary:
 		for key in saved_lifetime:
 			lifetime[str(key)] = maxi(0, int(saved_lifetime[key]))
-	for id in data.get("unlocked_decks", []):
-		unlocked_decks[str(id)] = true
 	for id in data.get("unlocked", []):
 		unlocked[str(id)] = true
 	for points in data.get("reached", []):
@@ -191,6 +172,8 @@ func _process_milestones() -> Array[Dictionary]:
 		for category in ["relics", "pegs", "tokens"]:
 			for id in milestone[category]:
 				unlocked[id] = true
+		for id in milestone.get("decks", []):
+			unlocked_decks[id] = true
 		newly.append(milestone)
 	for milestone in newly:
 		milestone_reached.emit(milestone)

@@ -3,20 +3,10 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_tpo5k"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_rdjwf"]
 
-[sub_resource type="Resource" id="Resource_8khug"]
-script = ExtResource("1_tpo5k")
-kind = 0
-value = 10.0
-category = "run"
-chance = 0.2
-event_keys = PackedStringArray()
-per = 1
-
 [resource]
 script = ExtResource("2_rdjwf")
 id = "PEG-028"
-display_name = "Lucky Sequence"
-description = "20% chance for a scored run to receive an additional +10 Points."
-rarity = 2
-base_price = 11
-effects = Array[ExtResource("1_tpo5k")]([SubResource("Resource_8khug")])
+display_name = "That's Mine!"
+description = "After the pegging phase you can choose a random card from your opponent and swap with one of your choosing"
+rarity = 3
+base_price = 12

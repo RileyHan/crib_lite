@@ -44,7 +44,7 @@ func _test_multiplier() -> void:
 	pegging.play("player", player[0])
 	pegging.play("opponent", opponent[1])
 	var run_events: Array = pegging.play("player", player[1])["events"]
-	_check(pegging.scores["player"], 40, "run of four scored at the old multiplier")
+	_check(pegging.scores["player"], 55, "run of four scored at the old multiplier")
 	_check(manager.multiplier(), 2, "scoring a run grows the multiplier after the score")
 	pegging.play("opponent", opponent[2])
 	var tail: Array = pegging.play("player", player[2])["events"]
@@ -52,7 +52,7 @@ func _test_multiplier() -> void:
 	for event in tail:
 		multiplied = multiplied or event["type"] == "multiplier"
 	_check(multiplied, true, "later scoring is multiplied")
-	_check(pegging.scores["player"], 50, "last card (5) doubled to 2 on top of the run")
+	_check(pegging.scores["player"], 65, "last card (5) doubled to 2 on top of the run")
 	_check(pegging.scores["opponent"] > 0 and run_events.size() > 0, true, "opponent scoring is unaffected")
 
 	# The multiplier is capped and is dropped with its perk.

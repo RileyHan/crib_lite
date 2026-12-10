@@ -5,17 +5,16 @@
 
 [sub_resource type="Resource" id="Resource_rvu2i"]
 script = ExtResource("1_kkqus")
-kind = 0
-category = "pair"
-chance = 0.25
-scale_by_points = true
+value = 10.0
 event_keys = PackedStringArray()
+once_per_phase = true
+decay_per_match = 1.0
 
 [resource]
 script = ExtResource("2_syabv")
 id = "PEG-019"
-display_name = "Perfect Match"
-description = "25% chance that scoring a pair generates an additional pair bonus."
-rarity = 2
-base_price = 11
+display_name = "Rise and Fall"
+description = "(+10) mult per phase, but decreases by (-1) after every match"
+rarity = 3
+base_price = 12
 effects = Array[ExtResource("1_kkqus")]([SubResource("Resource_rvu2i")])

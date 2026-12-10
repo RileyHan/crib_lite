@@ -7,14 +7,16 @@
 script = ExtResource("1_fcvkg")
 kind = 0
 value = 5.0
-category = "run"
+category = "pair"
+target = 1
+duration = 1
 event_keys = PackedStringArray()
-per = 2
 
 [resource]
 script = ExtResource("2_ondjp")
 id = "PEG-022"
-display_name = "Long Stride"
-description = "+5 Points for each card in a scored run."
-base_price = 4
+display_name = "Chain Reaction"
+description = "Scoring a Pair adds (+5) points to the next item scored"
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_fcvkg")]([SubResource("Resource_m0jvp")])

@@ -3,21 +3,10 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_kgunr"]
 [ext_resource type="Script" path="res://scripts/scoring/relic_data.gd" id="2_wldxl"]
 
-[sub_resource type="Resource" id="Resource_kgunr"]
-script = ExtResource("1_kgunr")
-kind = 0
-value = 5.0
-category = "pair"
-label = "Pairadox bank"
-event_keys = PackedStringArray()
-bank_pay_on = "other"
-bank_cap = 15.0
-
 [resource]
 script = ExtResource("2_wldxl")
 id = "REL-005"
-display_name = "Pairadox Relic"
-description = "Whenever a pair scores, bank +5 bonus Points for the next non-pair scoring event in the same hand. The bank can accumulate up to +15 Points and is consumed by the next non-pair event."
-rarity = 2
-base_price = 12
-effects = Array[ExtResource("1_kgunr")]([SubResource("Resource_kgunr")])
+display_name = "Collector's Case"
+description = "Have one more option in the shop and one free re-roll every time you visit the shop"
+hook = "collectors_case"
+amount = 1

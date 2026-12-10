@@ -5,17 +5,15 @@
 
 [sub_resource type="Resource" id="Resource_ltlyv"]
 script = ExtResource("1_iaqlp")
-value = 2.0
-category = "fifteen"
-growth = 2.0
+category = "pair"
+duration = 5
 event_keys = PackedStringArray()
-hand_counter = true
 
 [resource]
 script = ExtResource("2_xfnki")
 id = "PEG-009"
-display_name = "Fifteen Frenzy"
-description = "Each additional fifteen in the hand increases this peg's bonus by +2 Mult for the current hand only."
+display_name = "Gold Pair"
+description = "(+1) permanent mult whenever a pair is scored"
 rarity = 2
-base_price = 11
+base_price = 9
 effects = Array[ExtResource("1_iaqlp")]([SubResource("Resource_ltlyv")])

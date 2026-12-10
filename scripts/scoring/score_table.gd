@@ -14,9 +14,9 @@ const TABLE := {
 	"nobs": {"name": "Nobs", "points": 20, "rarity": "Uncommon", "chance": 0.079, "phases": ["counting"]},
 	"two_pairs": {"name": "Two Pairs", "points": 25, "rarity": "Uncommon", "chance": 0.097, "phases": ["counting"]},
 	"four_flush": {"name": "Four-card flush", "points": 30, "rarity": "Uncommon", "chance": 0.058, "phases": ["counting"]},
-	"three_of_a_kind": {"name": "Three of a kind", "points": 35, "rarity": "Uncommon", "chance": 0.048, "phases": ["pegging", "counting"]},
-	"run_4": {"name": "Run of 4", "points": 40, "rarity": "Uncommon", "chance": 0.052, "phases": ["pegging", "counting"]},
-	"double_run_4": {"name": "Double run of 4", "points": 50, "rarity": "Rare", "chance": 0.030, "phases": ["counting"]},
+	"three_of_a_kind": {"name": "Three of a kind", "points": 45, "rarity": "Uncommon", "chance": 0.048, "phases": ["pegging", "counting"]},
+	"run_4": {"name": "Run of 4", "points": 55, "rarity": "Uncommon", "chance": 0.052, "phases": ["pegging", "counting"]},
+	"double_run_4": {"name": "Double run of 4", "points": 60, "rarity": "Rare", "chance": 0.030, "phases": ["counting"]},
 	"double_double_run": {"name": "Double-double run", "points": 65, "rarity": "Rare", "chance": 0.016, "phases": ["counting"]},
 	"five_flush": {"name": "Five-card flush", "points": 70, "rarity": "Rare", "chance": 0.013, "phases": ["counting"]},
 	"run_5": {"name": "Run of 5", "points": 85, "rarity": "Epic", "chance": 0.009, "phases": ["pegging", "counting"]},
@@ -34,8 +34,16 @@ const POINTS_HIS_HEELS := 10
 const POINTS_PER_EXTRA_RUN_CARD := 10
 
 
+# Every combination has a base Mult of 1 in the item tracker's scoring table.
+const BASE_MULT := 1
+
+
 static func points(key: String) -> int:
 	return int(TABLE[key]["points"])
+
+
+static func mult(_key: String) -> int:
+	return BASE_MULT
 
 
 static func rarity(key: String) -> String:

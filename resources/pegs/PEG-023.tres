@@ -7,13 +7,15 @@
 script = ExtResource("1_oljsp")
 kind = 0
 value = 10.0
-category = "run"
-event_keys = PackedStringArray("run_5")
+category = "fifteen"
+event_keys = PackedStringArray()
+require_rank = 5
 
 [resource]
 script = ExtResource("2_u0an5")
 id = "PEG-023"
-display_name = "Consecutive"
-description = "+10 Points when a five-card run scores."
-base_price = 4
+display_name = "Five Alive"
+description = "(+10) points whenever a 5 is used to score a 15"
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_oljsp")]([SubResource("Resource_rf1kb")])

@@ -6,7 +6,8 @@
 [resource]
 script = ExtResource("2_v5c1k")
 id = "REL-006"
-display_name = "Open Table"
-description = "Draw 1 additional card at the start of each hand, then choose the normal number of cards to play/discard under the game's hand rules."
-hook = "extra_card"
+display_name = "Please Play Again"
+description = "The first time you lose a match - try the match again"
+rarity = 3
+hook = "replay"
 amount = 1

@@ -143,17 +143,31 @@ func _on_milestone(milestone: Dictionary) -> void:
 	_notice("Career Milestone", ProgressionView.notification_text(milestone))
 
 
+var _pending_notices: Array[Array] = []
+
+
+# Career progression notices are held until the run ends.
 func _notice(title: String, text: String) -> void:
-	var dialog := AcceptDialog.new()
-	dialog.title = title
-	dialog.dialog_text = text
-	dialog.confirmed.connect(dialog.queue_free)
-	dialog.canceled.connect(dialog.queue_free)
-	add_child(dialog)
-	dialog.popup_centered(Vector2i(520, 320))
+	_pending_notices.append([title, text])
+	_flush_notices()
+
+
+func _flush_notices() -> void:
+	if run == null or (run.phase != RunState.Phase.WON and run.phase != RunState.Phase.LOST):
+		return
+	for entry in _pending_notices:
+		var dialog := AcceptDialog.new()
+		dialog.title = entry[0]
+		dialog.dialog_text = entry[1]
+		dialog.confirmed.connect(dialog.queue_free)
+		dialog.canceled.connect(dialog.queue_free)
+		add_child(dialog)
+		dialog.popup_centered(Vector2i(520, 320))
+	_pending_notices.clear()
 
 
 func _refresh() -> void:
+	_flush_notices()
 	header.text = "Round %d of %d   |   Winnings: $%d" % [mini(run.stage_number(), CONFIG.stage_count), CONFIG.stage_count, run.currency]
 	sidebar_coins.text = "$%d" % run.currency
 	sidebar_ante.text = "%d / %d" % [mini(run.stage_number(), CONFIG.stage_count), CONFIG.stage_count]
@@ -313,11 +327,17 @@ func _build_shop() -> void:
 	if shop == null:
 		_shop_button("Leave shop", Color("c0392b"), _leave_shop)
 		return
-	for item in shop.offers:
-		var text := "Buy %s: %s [%s]\n%s  -  $%d" % [UpgradeShop.kind_of(item), item.display_name, _rarity_name(item), item.description, shop.price_of(item)]
-		_shop_button(text, Color("2e9e4f"), _buy.bind(item)).disabled = not shop.can_buy(item)
-	if shop.offers.is_empty():
-		_add_label("Sold out.")
+	var sections := [["Pegs", false], ["Tokens", true]]
+	for section in sections:
+		_add_label("-- %s --" % section[0])
+		var shown := 0
+		for item in shop.offers:
+			if (item is TokenData) == section[1]:
+				var text := "Buy %s: %s [%s]\n%s  -  $%d" % [UpgradeShop.kind_of(item), item.display_name, _rarity_name(item), item.description, shop.price_of(item)]
+				_shop_button(text, Color("2e9e4f"), _buy.bind(item)).disabled = not shop.can_buy(item)
+				shown += 1
+		if shown == 0:
+			_add_label("Sold out.")
 	_shop_button("Reroll offers ($%d)" % shop.reroll_cost(), Color("d4a017"), _reroll).disabled = not shop.can_reroll()
 	var owned: Array[Resource] = []
 	owned.append_array(run.loadout.pegs)

@@ -6,18 +6,16 @@
 [sub_resource type="Resource" id="Resource_4ge48"]
 script = ExtResource("1_c0kfa")
 kind = 0
-value = 3.0
-category = "pair"
-growth = 3.0
+value = 10.0
 event_keys = PackedStringArray()
-skip_first = true
-hand_counter = true
+once_per_phase = true
+prev_phase_combo = true
 
 [resource]
 script = ExtResource("2_e82mc")
 id = "PEG-017"
-display_name = "Pair Chain"
-description = "Each pair scored after the first increases this peg's bonus by +3 Points, accumulating throughout the hand."
+display_name = "No Surprises"
+description = "(+10) points whenever the same combination is scored consecutively across all phases"
 rarity = 1
-base_price = 7
+base_price = 6
 effects = Array[ExtResource("1_c0kfa")]([SubResource("Resource_4ge48")])

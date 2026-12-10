@@ -26,7 +26,7 @@ var career: CareerProgression:
 		career = value
 		_capacity = null
 		if career != null and loadout != null:
-			loadout.slot_limit = func() -> int: return capacity_track().standard_capacity()
+			loadout.slot_limit = func() -> int: return capacity_track().standard_capacity() + DeckCatalog.peg_slot_bonus(deck_id())
 # True once this run's Stage 1 boss is beaten; pegs cannot be bought before that. Resets with every new run.
 var boss_defeated := false
 var _capacity: CapacityTrack
@@ -51,10 +51,6 @@ var _rng: RandomNumberGenerator
 var _stage_rng_state := 0
 # The deck/relic configuration this run was started with; saved so Gambler's relic never rerolls.
 var setup: RunSetup
-# The House deck's debt, tracked separately from currency.
-var debt: int:
-	get:
-		return DeckRules.starting_debt(deck_id())
 var _loss_charged_attempt := 0
 
 
@@ -208,14 +204,16 @@ func finish_encounter() -> Phase:
 		return phase
 	if current_encounter.outcome == Encounter.Outcome.LOST and _loss_charged_attempt != current_encounter.attempts:
 		_loss_charged_attempt = current_encounter.attempts
-		var penalty := DeckRules.encounter_money(deck_id(), false)
-		if penalty < 0:
-			_add_currency(-mini(currency, -penalty))
 	if current_encounter.outcome == Encounter.Outcome.WON:
-		_add_currency(current_encounter.reward())
-		_add_currency(DeckRules.encounter_money(deck_id(), true))
+		var winnings := current_encounter.reward()
+		if owns_payday():
+			winnings += PAYDAY_BONUS
 		if loadout != null:
-			_add_currency(loadout.encounter_payout())
+			winnings += loadout.encounter_payout()
+			if loadout.has_hook("double_rewards"):
+				winnings *= 2
+		_add_currency(winnings)
+		if loadout != null:
 			loadout.resolve_encounter_tokens()
 			if loadout.scavenger_active:
 				loadout.scavenger_active = false
@@ -332,8 +330,22 @@ func shop_pegs() -> Array[PegData]:
 	return pegs
 
 
+const PAYDAY_BONUS := 15
+
+
+# Payday! (PEG-027): +$15 for winning a match in two hands or fewer. Counted before Royal Seal doubles winnings.
+func owns_payday() -> bool:
+	return loadout != null and loadout.owns_peg("PEG-027") and current_encounter.hands_played <= 2
+
+
+func deck_id() -> String:
+	return setup.deck_id if setup != null else ""
+
+
 func shop_tokens() -> Array[TokenData]:
 	var tokens: Array[TokenData] = []
+	if not DeckCatalog.tokens_allowed(deck_id()):
+		return tokens
 	for token in config.token_pool:
 		if career == null or career.is_unlocked(token.id):
 			tokens.append(token)
@@ -345,17 +357,13 @@ func _open_shop() -> void:
 	if config.chips_mult:
 		var pegs: Array[PegData] = config.peg_pool
 		var relics: Array[RelicData] = config.unlocked_relics()
-		var tokens: Array[TokenData] = config.token_pool
+		var tokens: Array[TokenData] = config.token_pool if DeckCatalog.tokens_allowed(deck_id()) else []
 		if career != null:
 			pegs = shop_pegs()
 			tokens = shop_tokens()
 			relics = []
 		upgrade_shop = UpgradeShop.new(shop_config, pegs, relics, loadout, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng, tokens)
 		upgrade_shop.relics_sellable = false
-		upgrade_shop.price_multiplier = DeckRules.price_multiplier(deck_id())
-		upgrade_shop.item_purchased.connect(func(_item: Resource, _price: int) -> void:
-			if career != null:
-				_announce(DeckChallenges.on_purchase(career)))
 		upgrade_shop_opened.emit(upgrade_shop)
 		return
 	shop = Shop.new(shop_config, config.perk_pool, perks, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng)
@@ -376,12 +384,6 @@ func _end_run(won: bool) -> void:
 func _add_currency(amount: int) -> void:
 	currency += amount
 	currency_changed.emit(currency)
-	if career != null and amount > 0:
-		_announce(DeckChallenges.on_funds(career, currency))
-
-
-func deck_id() -> String:
-	return setup.deck_id if setup != null else ""
 
 
 func _announce(ids: Array[String]) -> void:

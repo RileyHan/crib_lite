@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_ida7i")
 id = "TOK-009"
-display_name = "Golden Edge"
-description = "Give one selected card +5 bonus Points the first time it contributes to scoring in each hand."
-rarity = 1
-base_price = 8
-kind = "golden_edge"
+display_name = "Mine Now"
+description = "Replace your hand with your opponents"
+rarity = 3
+base_price = 14
+kind = "mine_now"

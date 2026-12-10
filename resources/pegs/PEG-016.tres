@@ -5,15 +5,16 @@
 
 [sub_resource type="Resource" id="Resource_n8k1w"]
 script = ExtResource("1_akf1a")
-value = 10.0
+value = 2.0
 category = "pair"
-event_keys = PackedStringArray("four_of_a_kind")
+duration = 5
+event_keys = PackedStringArray("three_of_a_kind")
 
 [resource]
 script = ExtResource("2_3035u")
 id = "PEG-016"
-display_name = "Four's a Crowd"
-description = "Four-of-a-kind grants an additional +10 Mult for the current hand only."
-rarity = 1
-base_price = 7
+display_name = "Three's Company"
+description = "(+2) permanent mult whenever a three of a kind is scored"
+rarity = 3
+base_price = 12
 effects = Array[ExtResource("1_akf1a")]([SubResource("Resource_n8k1w")])

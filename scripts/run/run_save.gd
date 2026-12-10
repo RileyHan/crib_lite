@@ -46,7 +46,10 @@ static func snapshot(run: RunState) -> Dictionary:
 			"voucher": loadout.voucher_active,
 			"scavenger": loadout.scavenger_active,
 			"protection_used": loadout.protection_used,
+			"replay_used": loadout.replay_used,
+			"peg_matches": loadout.state.peg_matches,
 			"enhanced": loadout.enhanced,
+			"powered": loadout.powered,
 		}
 	if run.capacity_track() != null:
 		data["capacity"] = run.capacity_track().to_dict()
@@ -99,7 +102,12 @@ static func restore(data: Dictionary, config: RunConfig, career: CareerProgressi
 		loadout.voucher_active = bool(saved.get("voucher", false))
 		loadout.scavenger_active = bool(saved.get("scavenger", false))
 		loadout.protection_used = bool(saved.get("protection_used", false))
+		loadout.replay_used = bool(saved.get("replay_used", false))
+		loadout.state.peg_matches = (saved.get("peg_matches", {}) as Dictionary).duplicate()
 		loadout.enhanced = bool(saved.get("enhanced", false))
+		loadout.powered = {}
+		for key in saved.get("powered", {}):
+			loadout.powered[str(key)] = int(saved["powered"][key])
 	if run.capacity_track() != null:
 		run.capacity_track().from_dict(data.get("capacity", {}))
 	# Rebuild this stage exactly as it was generated, then resume the RNG where it stopped.

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_3duf0")
 id = "TOK-006"
-display_name = "Suit Swap"
-description = "Change the suit of one card in your hand to a suit of your choice for scoring purposes."
-rarity = 1
-base_price = 7
-kind = "suit_swap"
+display_name = "Powered Up"
+description = "Permanently add (+1) mult to a random scoring combination"
+rarity = 2
+base_price = 10
+kind = "powered_up"

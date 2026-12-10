@@ -4,8 +4,8 @@ extends RefCounted
 # UI-independent view data for the Career, deck/relic selection, Capacity Track and unlock-notification screens.
 # Keeps all wording and row-building testable without any scene.
 
-const RARITY_NAMES := ["Common", "Uncommon", "Rare", "Legendary"]
-const CATEGORY_LABELS := {"relic": "Relic", "peg": "Peg", "token": "Token"}
+const RARITY_NAMES := ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
+const CATEGORY_LABELS := {"relic": "Relic", "peg": "Peg", "token": "Token", "deck": "Deck"}
 
 
 static func item_name(item_id: String) -> String:
@@ -15,6 +15,8 @@ static func item_name(item_id: String) -> String:
 
 static func rarity_name(item_id: String) -> String:
 	var def := ItemDefinitions.get_def(item_id)
+	if not def.has("rarity"):
+		return "TBD"
 	return RARITY_NAMES[clampi(int(def.get("rarity", 0)), 0, RARITY_NAMES.size() - 1)]
 
 
@@ -58,13 +60,13 @@ static func reached_milestones(career: CareerProgression) -> Array[Dictionary]:
 # "1,000 CP - Rookie: Relic Dealer Relic; Peg ...; Token ..." for an unlock notification or the history list.
 static func milestone_text(milestone: Dictionary) -> String:
 	var parts: Array[String] = []
-	for category in ["relic", "peg", "token"]:
+	for category in ["relic", "peg", "token", "deck"]:
 		var ids: Array = milestone.get(category + "s", [])
 		if ids.is_empty():
 			continue
 		var names: Array[String] = []
 		for id in ids:
-			names.append(item_name(str(id)))
+			names.append(str(DeckCatalog.get_deck(str(id)).get("name", id)) if category == "deck" else item_name(str(id)))
 		parts.append("%s%s: %s" % [CATEGORY_LABELS[category], "" if ids.size() == 1 else "s", ", ".join(names)])
 	if parts.is_empty():
 		parts.append("No new items")
@@ -94,18 +96,15 @@ static func deck_rows(career: CareerProgression) -> Array[Dictionary]:
 	return rows
 
 
-# Relic choices for the selection screen. For Gambler's Deck the single assigned relic is shown and manual choice is off.
+# Relic choices for the selection screen.
 static func relic_choices(setup: RunSetup) -> Dictionary:
 	var rows: Array[Dictionary] = []
 	var ids: Array[String] = []
-	if setup.is_gambler() and setup.relic_id != "":
-		ids.append(setup.relic_id)
-	else:
-		ids.assign(setup.available_relics())
+	ids.assign(setup.available_relics())
 	for id in ids:
 		var def := ItemDefinitions.get_def(id)
 		rows.append({"id": id, "name": str(def.get("name", id)), "rarity": rarity_name(id), "effect": str(def.get("effect", ""))})
-	return {"rows": rows, "manual": not setup.is_gambler(), "selected": setup.relic_id}
+	return {"rows": rows, "manual": true, "selected": setup.relic_id}
 
 
 static func capacity_rows(track: CapacityTrack) -> Array[Dictionary]:
@@ -134,7 +133,7 @@ static func capacity_summary(track: CapacityTrack, standard_equipped: int) -> St
 # Career Points at which an item permanently unlocks, or -1 if the timeline never lists it.
 static func unlock_points(career: CareerProgression, item_id: String) -> int:
 	var category := item_id.substr(0, 3)
-	var key := {"REL": "relics", "PEG": "pegs", "TOK": "tokens"}.get(category, "") as String
+	var key := {"REL": "relics", "PEG": "pegs", "TOK": "tokens", "DEC": "decks"}.get(category, "") as String
 	if key == "":
 		return -1
 	for milestone in career.milestones:
@@ -164,7 +163,7 @@ static func compendium_rows(career: CareerProgression, category: String) -> Arra
 			"unlocked": unlocked,
 			"unlock_points": points,
 			"unlock_text": "Unlocked" if unlocked else ("Unlocks at %s Career Points" % format_points(points) if points >= 0 else "Locked"),
-			"price_text": "" if price == null else "$%s" % str(price),
+			"price_text": "" if price == null else "$%d" % int(float(str(price))),
 			"details": details,
 		})
 	return rows
