@@ -9,6 +9,5 @@ id = "REL-002"
 display_name = "Peek-a-boo"
 description = "Before the pegging phase begins take a look at your opponent's hand"
 rarity = 0
-base_price = 5
 hook = "peeping_tom"
 amount = 1

@@ -8,6 +8,5 @@ script = ExtResource("2_trlqc")
 id = "REL-001"
 display_name = "Just One More"
 description = "Grants the player (+1) hand for every match during the run"
-base_price = 7
 hook = "extra_hand"
 amount = 1

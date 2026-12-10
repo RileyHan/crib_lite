@@ -2,10 +2,9 @@ class_name RelicCatalog
 extends RefCounted
 
 # The 6 relics of docs/Skunked Item Tracker.xlsx (REL-001..006), written to resources/relics by tools/generate_items.gd.
-# Names and effect text come from ItemDefinitions. Rarity comes from the tracker; it has no relic price yet, so PRICES (by rarity) applies.
+# Names and effect text come from ItemDefinitions. Rarity comes from the tracker; relics are not purchasable, so they have no price.
 # Hooks: extra_hand, peeping_tom, extra_card, double_rewards (RunState), collectors_case (UpgradeShop), replay (ScoreLoadout).
 
-const PRICES := [5, 7, 10, 14, 18]
 
 
 static func all() -> Array[RelicData]:
@@ -26,7 +25,6 @@ static func _relic(number: int, hook := "", amount := 0) -> RelicData:
 	relic.display_name = definition.get("name", relic.id)
 	relic.description = definition.get("effect", "")
 	relic.rarity = int(definition.get("rarity", 0))
-	relic.base_price = int(definition.get("price", PRICES[relic.rarity]))
 	relic.hook = hook
 	relic.amount = amount
 	return relic

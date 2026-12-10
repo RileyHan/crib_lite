@@ -9,6 +9,5 @@ id = "REL-006"
 display_name = "Please Play Again"
 description = "The first time you lose a match - try the match again"
 rarity = 3
-base_price = 14
 hook = "replay"
 amount = 1
