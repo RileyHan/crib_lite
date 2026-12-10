@@ -327,11 +327,17 @@ func _build_shop() -> void:
 	if shop == null:
 		_shop_button("Leave shop", Color("c0392b"), _leave_shop)
 		return
-	for item in shop.offers:
-		var text := "Buy %s: %s [%s]\n%s  -  $%d" % [UpgradeShop.kind_of(item), item.display_name, _rarity_name(item), item.description, shop.price_of(item)]
-		_shop_button(text, Color("2e9e4f"), _buy.bind(item)).disabled = not shop.can_buy(item)
-	if shop.offers.is_empty():
-		_add_label("Sold out.")
+	var sections := [["Pegs", false], ["Tokens", true]]
+	for section in sections:
+		_add_label("-- %s --" % section[0])
+		var shown := 0
+		for item in shop.offers:
+			if (item is TokenData) == section[1]:
+				var text := "Buy %s: %s [%s]\n%s  -  $%d" % [UpgradeShop.kind_of(item), item.display_name, _rarity_name(item), item.description, shop.price_of(item)]
+				_shop_button(text, Color("2e9e4f"), _buy.bind(item)).disabled = not shop.can_buy(item)
+				shown += 1
+		if shown == 0:
+			_add_label("Sold out.")
 	_shop_button("Reroll offers ($%d)" % shop.reroll_cost(), Color("d4a017"), _reroll).disabled = not shop.can_reroll()
 	var owned: Array[Resource] = []
 	owned.append_array(run.loadout.pegs)

@@ -67,7 +67,7 @@ static func _effects(number: int) -> Array:
 		16: return [_fx(MULT, 2, "pair", {"duration": RUN, "event_keys": PackedStringArray(["three_of_a_kind"])})]
 		17: return [_fx(POINTS, 10, "any", {"prev_phase_combo": true, "once_per_phase": true})]
 		18: return [_fx(MULT, 3, "any", {"last_event_only": true})]
-		19: return [_fx(MULT, 10, "any", {"once_per_phase": true, "decay_per_match": 1.0})]
+		19: return [_fx(MULT, 6, "any", {"once_per_phase": true, "decay_per_match": 1.0})]
 		20: return [_fx(MULT, 2, "any", {"timing": ScoreEffectData.Timing.ONCE, "scope_filter": "hand", "crib_cond": "other"})]
 		21: return [_fx(POINTS, 0, "flush", {"timing": ScoreEffectData.Timing.ONCE, "min_cards": 4, "next_hand_cards": 1})]
 		22: return [_fx(POINTS, 5, "pair", {"target": ScoreEffectData.Target.SUBSEQUENT, "duration": ScoreEffectData.Duration.TRIGGER})]

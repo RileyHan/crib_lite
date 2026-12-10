@@ -114,11 +114,11 @@ func _initialize() -> void:
 	_check(_phase("PEG-017", [pair], "hand", mismatch), base_pair, "No Surprises: a different combination does not trigger")
 
 	var rise := ScoreState.new()
-	_check(_phase("PEG-019", [fifteen], "pegging", rise), base_fifteen * 11, "Rise and Fall starts at +10")
-	_check(_phase("PEG-019", [fifteen], "hand", rise), base_fifteen * 16, "Rise and Fall adds again next phase (diminished)")
+	_check(_phase("PEG-019", [fifteen], "pegging", rise), base_fifteen * 7, "Rise and Fall starts at +6")
+	_check(_phase("PEG-019", [fifteen], "hand", rise), base_fifteen * 12, "Rise and Fall adds again next phase (diminished)")
 	var decayed := ScoreState.new()
 	decayed.peg_matches["PEG-019"] = 3
-	_check(_phase("PEG-019", [fifteen], "hand", decayed), base_fifteen * 8, "Rise and Fall loses 1 per match")
+	_check(_phase("PEG-019", [fifteen], "hand", decayed), base_fifteen * 4, "Rise and Fall loses 1 per match")
 	decayed = ScoreState.new()
 	decayed.peg_matches["PEG-019"] = 10
 	_check(_phase("PEG-019", [fifteen], "hand", decayed), base_fifteen, "Rise and Fall bottoms out at 0")

@@ -359,10 +359,10 @@
                  {
                      "id":  "PEG-019",
                      "name":  "Rise and Fall",
-                     "effect":  "(+10) mult per phase, but decreases by (-1) after every match",
+                     "effect":  "(+6) mult per phase, but decreases by (-1) after every match",
                      "trigger":  "Phase started; match completed",
                      "conditions":  "None",
-                     "reward":  "(+10) Mult, (-1), (-1), etc.",
+                     "reward":  "(+6) Mult, (-1), (-1), etc.",
                      "permanent":  false,
                      "categories":  "Mult, Risk / Reward",
                      "rarity_label":  "Epic",
