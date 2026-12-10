@@ -7,3 +7,4 @@ script = ExtResource("1_y5faf")
 id = "TOK-007"
 display_name = "Ace Up The Sleeve"
 description = "Grant the player one more hand for this match"
+kind = "ace_sleeve"

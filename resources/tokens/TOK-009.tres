@@ -7,3 +7,4 @@ script = ExtResource("1_ida7i")
 id = "TOK-009"
 display_name = "Mine Now"
 description = "Replace your hand with your opponents"
+kind = "mine_now"

@@ -7,3 +7,4 @@ script = ExtResource("1_0r6y0")
 id = "TOK-004"
 display_name = "Time Reversal"
 description = "Revert gameplay back to the start of the current phase"
+kind = "time_reversal"

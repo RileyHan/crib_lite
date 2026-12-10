@@ -453,23 +453,85 @@ func cut(_rng: RandomNumberGenerator = null, cut_index: int = -1) -> PlayingCard
 	if cut_card == null:
 		cut_card = dealer_deck.draw(1)[0]
 	phase = Phase.PEGGING
+	_start_pegging()
+	for event in Scoring.his_heels(cut_card):
+		_bank(dealer_id, event["points"])
+		show_results.append({"label": "His Heels (dealer)", "owner_id": dealer_id, "result": {"total": event["points"], "events": [event]}})
+	return cut_card
+
+
+var _peg_banked: Dictionary = {PLAYER_ID: 0, OPPONENT_ID: 0}
+var _peg_log: Array[Dictionary] = []
+
+
+func _start_pegging() -> void:
 	pegging = Pegging.new({PLAYER_ID: hands[PLAYER_ID].cards, OPPONENT_ID: hands[OPPONENT_ID].cards}, nondealer_id())
 	pegging.perks = perks
 	pegging.loadout = loadout
 	pegging.deck_id = deck_id
+	_peg_banked = {PLAYER_ID: 0, OPPONENT_ID: 0}
+	_peg_log.clear()
 	if loadout != null:
 		loadout.begin_hand()
 	pegging.points_scored.connect(func(id: String, event: Dictionary) -> void:
 		event_scope = "pegging"
 		events_scored.emit(id, [event])
+		var before := int(scores[id])
+		var log_size := score_log.size()
 		_bank(id, event["points"])
+		_peg_banked[id] += int(scores[id]) - before
+		if score_log.size() > log_size:
+			_peg_log.append(score_log.back())
 		event_scope = "")
 	if winner_id != "":
 		pegging.finished = true
-	for event in Scoring.his_heels(cut_card):
-		_bank(dealer_id, event["points"])
-		show_results.append({"label": "His Heels (dealer)", "owner_id": dealer_id, "result": {"total": event["points"], "events": [event]}})
-	return cut_card
+
+
+# Time Reversal: restarts pegging from its first card with the same hands and cut, undoing the points it scored.
+func time_reverse() -> bool:
+	if phase != Phase.PEGGING or pegging == null or winner_id != "":
+		return false
+	for id in _peg_banked:
+		scores[id] -= int(_peg_banked[id])
+		if loadout != null and id == loadout.owner_id:
+			loadout.encounter_points -= int(_peg_banked[id])
+	for entry in _peg_log:
+		score_log.erase(entry)
+	_start_pegging()
+	return true
+
+
+# The Cheat: swaps one card of the player's hand for a chosen card from the player's deck, before discarding.
+func cheat(card: PlayingCard, replacement: PlayingCard) -> bool:
+	var hand: CardHand = hands[PLAYER_ID]
+	var deck: CardDeck = decks[PLAYER_ID]
+	if phase != Phase.DISCARD or not hand.cards.has(card) or not deck.cards.has(replacement):
+		return false
+	deck.cards.erase(replacement)
+	hand.remove_card(card)
+	hand.add_cards([replacement] as Array[PlayingCard])
+	burned.append(card)
+	manipulated = true
+	return true
+
+
+var hands_swapped := false
+
+
+# Mine Now: the player and opponent trade hands until the hand ends. Only before the show is scored.
+func mine_now() -> bool:
+	if phase != Phase.SHOW or hands_swapped or winner_id != "":
+		return false
+	_swap_hands()
+	return true
+
+
+func _swap_hands() -> void:
+	var mine: Array[PlayingCard] = hands[PLAYER_ID].release_all()
+	var theirs: Array[PlayingCard] = hands[OPPONENT_ID].release_all()
+	hands[PLAYER_ID].add_cards(theirs)
+	hands[OPPONENT_ID].add_cards(mine)
+	hands_swapped = not hands_swapped
 
 
 # Moves on from pegging (points were already banked live as they were scored). If someone reached
@@ -518,6 +580,8 @@ func _score_end_of_hand() -> void:
 
 # Returns every card to its owner's deck.
 func cleanup() -> void:
+	if hands_swapped:
+		_swap_hands()
 	pegging = null
 	for card in temp_cards:
 		card.restore()
@@ -564,6 +628,8 @@ func _add_result(label: String, id: String, result: Dictionary, scope := "", han
 
 
 func _bank(id: String, points: int) -> void:
+	if points > 0 and loadout != null and id != loadout.owner_id and loadout.wall_blocks(event_scope):
+		return
 	scores[id] += points
 	if points > 0:
 		if loadout != null and id == loadout.owner_id:

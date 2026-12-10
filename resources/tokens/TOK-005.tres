@@ -7,3 +7,4 @@ script = ExtResource("1_5gjer")
 id = "TOK-005"
 display_name = "Pocket Change"
 description = "Add this token to any card in your hand - whenever the card is played gain (+$3) currency"
+kind = "pocket_change"

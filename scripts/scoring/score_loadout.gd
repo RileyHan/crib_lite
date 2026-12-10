@@ -77,6 +77,8 @@ func begin_encounter() -> void:
 	armed.clear()
 	bank_amount = 0
 	bank_age = 0
+	bonus_hands = 0
+	pocket_coins = 0
 	next_extra = 0
 	next_dealer = ""
 	state.begin_encounter()
@@ -210,7 +212,7 @@ func remove_relic(id: String) -> void:
 
 
 func has_modifiers() -> bool:
-	return not pegs.is_empty() or not relics.is_empty() or enhanced
+	return not pegs.is_empty() or not relics.is_empty() or enhanced or not powered.is_empty()
 
 # ---- Tokens and card enhancements ------------------------------------------------------------------------------
 const ENHANCE_POINTS := {"reinforcement": 5, "golden_edge": 5, "marked": 10}
@@ -230,9 +232,80 @@ var _triggered: Dictionary = {}
 var enhancement_log: Array[Dictionary] = []
 
 
-func add_token(token: TokenData) -> void:
+const TOKEN_CAPACITY := 2
+# Extra hands granted to the current match (Ace Up The Sleeve) and Pocket Change coins earned this match.
+var bonus_hands := 0
+var pocket_coins := 0
+const POCKET_CHANGE_COINS := 3
+# Powered Up: scoring table key -> permanent +Mult for that combination this run.
+var powered: Dictionary = {}
+
+
+func token_slots_free() -> int:
+	return maxi(0, TOKEN_CAPACITY - tokens.size())
+
+
+# Returns false (and keeps nothing) when the token slots are full.
+func add_token(token: TokenData) -> bool:
+	if tokens.size() >= TOKEN_CAPACITY:
+		return false
 	tokens.append(token)
 	changed.emit()
+	return true
+
+
+# Powered Up: +1 Mult for one combination, for the rest of the run.
+func power_up(key: String) -> void:
+	powered[key] = int(powered.get(key, 0)) + 1
+	changed.emit()
+
+
+func _powered_pegs() -> Array[PegData]:
+	var list: Array[PegData] = []
+	for key in powered:
+		var peg := PegData.new()
+		peg.id = "TOK-006:%s" % key
+		peg.display_name = "Powered Up"
+		var effect := ScoreEffectData.new()
+		effect.kind = ScoreEffectData.Kind.ADD_MULT
+		effect.value = float(powered[key])
+		effect.duration = ScoreEffectData.Duration.TRIGGER
+		effect.event_keys = PackedStringArray([key])
+		effect.label = "Powered Up"
+		peg.effects.append(effect)
+		list.append(peg)
+	return list
+
+
+# Tokens that act on the next scoring phase. The phase doubler rolls once, on the first event of the phase, and
+# lasts until a different phase starts. Returns true when the current event's score should be doubled.
+func _phase_double(scope: String) -> bool:
+	for kind in ["double_points", "double_mult"]:
+		if not armed.has(kind):
+			continue
+		var entry: Dictionary = armed[kind]
+		if entry["scope"] == "":
+			entry["scope"] = scope
+			entry["won"] = rng.randf() < 0.5
+		if entry["scope"] != scope:
+			armed.erase(kind)
+			continue
+		if entry["won"]:
+			return true
+	return false
+
+
+# The Wall: true when the opponent's points in this phase are blocked. Lasts for exactly one phase.
+func wall_blocks(scope: String) -> bool:
+	if not armed.has("wall") or scope == "":
+		return false
+	var entry: Dictionary = armed["wall"]
+	if entry["scope"] == "":
+		entry["scope"] = scope
+	if entry["scope"] != scope:
+		armed.erase("wall")
+		return false
+	return true
 
 
 func has_token(id: String) -> bool:
@@ -308,6 +381,8 @@ func has_hook(hook: String) -> bool:
 
 # Marks the owner's first played card of the hand (Dealer Relic).
 func note_play(card: PlayingCard) -> void:
+	if card.enhancements.has("pocket_change"):
+		pocket_coins += POCKET_CHANGE_COINS
 	for relic in relics:
 		for effect in relic.effects:
 			if effect.require_mark != "" and not state.marks.has(effect.require_mark):
@@ -324,7 +399,7 @@ func choice_for(item_id: String) -> String:
 
 # Currency earned for winning the encounter that just ended: House Account plus the Accountant's variety bonus.
 func encounter_payout() -> int:
-	var total := hook_amount("win_bonus") + reserve_bank
+	var total := hook_amount("win_bonus") + reserve_bank + pocket_coins
 	if has_hook("compound_interest"):
 		total += mini(encounter_points / 25, hook_amount("compound_interest"))
 	if has_hook("accountant"):
@@ -386,7 +461,7 @@ func evaluate(events: Array, scope: String) -> Dictionary:
 	if coins_provider.is_valid():
 		coins = int(coins_provider.call())
 	var enhanced_events := _apply_enhancements(events) if enhanced else {"events": events, "bonus": 0}
-	var result := ScoringEngine.score(enhanced_events["events"], pegs, relics, {"scope": scope, "coins": coins, "rng": rng, "state": state, "hand_cards": [] if scope == "pegging" else hand_cards, "held_cards": [] if scope == "pegging" else held_cards, "owns_crib": owns_crib})
+	var result := ScoringEngine.score(enhanced_events["events"], pegs + _powered_pegs(), relics, {"scope": scope, "coins": coins, "rng": rng, "state": state, "hand_cards": [] if scope == "pegging" else hand_cards, "held_cards": [] if scope == "pegging" else held_cards, "owns_crib": owns_crib})
 	next_extra += int(result["next_hand_cards"])
 	result["enhance_bonus"] = enhanced_events["bonus"]
 	return result
@@ -420,16 +495,24 @@ func bonus_event(events: Array, scope: String) -> Dictionary:
 			scoring.append(event)
 	if scoring.is_empty():
 		return {}
+	var doubled := _phase_double(scope)
 	var result := evaluate(scoring, scope)
-	if not has_modifiers():
+	if not has_modifiers() and not doubled:
 		return {}
-	scored.emit(result, scope)
+	if has_modifiers():
+		scored.emit(result, scope)
 	var table_points: int = result["base_points"] - int(result["enhance_bonus"])
 	var extra: int = result["final_score"] - table_points
-	hand_banked += table_points + maxi(extra, 0)
+	var earned: int = table_points + maxi(extra, 0)
+	hand_banked += earned
+	if doubled:
+		extra = maxi(extra, 0) + earned
+		hand_banked += earned
 	if extra <= 0:
 		return {}
 	var description := "Scoring bonus: %d points over %d events (Multi now %s)" % [extra, result["events"].size(), _format(result["mult"])]
+	if doubled:
+		description += " - 50/50 doubled"
 	return {"type": "chips_mult", "points": extra, "cards": [] as Array[PlayingCard], "description": description, "breakdown": result}
 
 
