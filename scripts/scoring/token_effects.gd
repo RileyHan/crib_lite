@@ -67,7 +67,7 @@ static func _apply(kind: String, loadout: ScoreLoadout, context: Dictionary) -> 
 				return _fail("Only usable before the hands are scored")
 			return _ok("Hands swapped until the hand ends")
 		"reaper":
-			if round_state != null or deck == null or deck.cards.size() - REAPER_CARDS < MIN_DECK_AFTER_REAPER:
+			if round_state != null and round_state.phase != CribbageRound.Phase.DONE or deck == null or deck.cards.size() - REAPER_CARDS < MIN_DECK_AFTER_REAPER:
 				return _fail("Use between hands, and the deck must stay at %d cards or more" % MIN_DECK_AFTER_REAPER)
 			if rng == null:
 				rng = RandomNumberGenerator.new()

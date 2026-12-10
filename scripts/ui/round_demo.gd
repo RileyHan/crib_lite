@@ -47,6 +47,14 @@ var sb_points: Label
 var sb_multi: Label
 var sb_total: Label
 var sb_info: Label
+# Token use: the tray, a token waiting for a card click, and the pre-show window (That's Mine! and Mine Now).
+var token_tray: TokenTray
+var pending_token: TokenData
+var pending_hand_card: PlayingCard
+var offer_card: PlayingCard
+var awaiting_pre_show := false
+
+signal pre_show_done
 # Set by the run before adding the scene so the sidebar can show coins, ante and Run Info.
 var run: RunState
 # Set before adding the scene to the tree to play an encounter owned by a run.
@@ -75,6 +83,7 @@ func _ready() -> void:
 		player_deck = DeckScript.new(CribbageRound.PLAYER_ID)
 		opponent_deck = DeckScript.new(CribbageRound.OPPONENT_ID)
 		encounter = Encounter.new(ENCOUNTER_DATA, player_deck, opponent_deck)
+	_build_token_tray()
 	_start_round()
 
 
@@ -254,6 +263,9 @@ func _on_action_button_pressed() -> void:
 	match round_state.phase:
 		CribbageRound.Phase.DISCARD:
 			_discard_and_cut()
+		CribbageRound.Phase.SHOW:
+			if awaiting_pre_show:
+				pre_show_done.emit()
 		CribbageRound.Phase.DONE:
 			if encounter.is_finished():
 				if embedded:
@@ -331,7 +343,16 @@ func _on_card_clicked(card_ui: CardUI) -> void:
 	if busy:
 		return
 	var card := card_ui.card_data
+	if pending_token != null:
+		await _card_for_token(card)
+		return
 	match round_state.phase:
+		CribbageRound.Phase.SHOW:
+			if awaiting_pre_show and offer_card != null and round_state.thats_mine(card, offer_card):
+				_log("[b]That's Mine![/b] You trade %s for %s." % [Scoring.card_text(card), Scoring.card_text(offer_card)])
+				offer_card = null
+				_refresh_table()
+				_update_status("Traded. Press Score the Show when ready.")
 		CribbageRound.Phase.DISCARD:
 			if cutting:
 				return
@@ -429,6 +450,8 @@ func _continue_pegging() -> void:
 func _finish_round() -> void:
 	busy = true
 	round_state.finish_pegging()
+	if round_state.winner_id == "" and round_state.phase == CribbageRound.Phase.SHOW:
+		await _pre_show()
 	var ended_early := round_state.winner_id != ""
 	var results := round_state.score_show()
 	_refresh_table(true)
@@ -477,6 +500,7 @@ func _refresh_table(reveal := false) -> void:
 		pile = pegging.pile
 	_show_pile(pile, pegging.count if pegging_active else 0)
 	_update_scores()
+	_refresh_tray()
 
 
 # The crib is a single face-down pile beside the dealer's cards until the show.
@@ -498,6 +522,9 @@ func _refresh_crib(reveal: bool) -> void:
 func _show_pile(cards: Array[PlayingCard], count: int) -> void:
 	_fill_row(pile_row, cards, false, false, true)
 	pile_label.text = "Pegging count: %d" % count if round_state.phase == CribbageRound.Phase.PEGGING else ""
+	if offer_card != null:
+		_fill_row(pile_row, [offer_card] as Array[PlayingCard], false, false, true)
+		pile_label.text = "That's Mine! The opponent offers this card"
 
 
 func _update_scores() -> void:
@@ -624,6 +651,135 @@ func _tag(id: String) -> String:
 func _update_status(message: String) -> void:
 	var hand_text := "Sudden death" if encounter.in_sudden_death else "Hand %d/%d" % [mini(encounter.hands_played + 1, encounter.hand_limit()), encounter.hand_limit()]
 	status_label.text = "%s: %s   |   Dealer: %s   |   Target %d\n%s" % [encounter.data.display_name, hand_text, _name(round_state.dealer_id), encounter.target_score(), message]
+
+
+func _build_token_tray() -> void:
+	if encounter.loadout == null:
+		return
+	token_tray = TokenTray.new()
+	token_tray.setup(encounter.loadout)
+	token_tray.token_pressed.connect(_on_token_pressed)
+	var layout := $Root/Margin/Layout
+	layout.add_child(token_tray)
+	layout.move_child(token_tray, $Root/Margin/Layout/PlayerArea.get_index() + 1)
+
+
+# Tokens that make no sense in the current phase are greyed out in the tray.
+func _refresh_tray() -> void:
+	if token_tray == null or round_state == null:
+		return
+	var phase := round_state.phase
+	var blocked := {}
+	var between := phase == CribbageRound.Phase.DONE
+	for kind in TokenCatalog.KINDS:
+		blocked[kind] = ""
+	blocked["reaper"] = "" if between else "Use between hands"
+	for kind in ["double_points", "double_mult", "wall", "pocket_change"]:
+		blocked[kind] = "Not now" if between else ""
+	blocked["time_reversal"] = "" if phase == CribbageRound.Phase.PEGGING else "Only during pegging"
+	blocked["cheat"] = "" if phase == CribbageRound.Phase.DISCARD and not cutting else "Only while discarding"
+	blocked["mine_now"] = "" if phase == CribbageRound.Phase.SHOW or phase == CribbageRound.Phase.PEGGING else "Only before the show"
+	blocked["ace_sleeve"] = "Not now" if encounter.is_finished() else ""
+	blocked["powered_up"] = ""
+	token_tray.set_blocked(blocked)
+
+
+func _on_token_pressed(token: TokenData) -> void:
+	if busy and not awaiting_pre_show:
+		return
+	if pending_token == token:
+		pending_token = null
+		_update_status("Token cancelled.")
+		return
+	match token.kind:
+		"pocket_change", "cheat":
+			pending_token = token
+			pending_hand_card = null
+			if token.kind == "cheat":
+				_update_status("The Cheat: click the card in your hand to give up.")
+			else:
+				_update_status("Pocket Change: click a card in your hand.")
+		_:
+			await _use_token(token, {})
+
+
+func _card_for_token(card: PlayingCard) -> void:
+	var token := pending_token
+	if token.kind == "pocket_change":
+		pending_token = null
+		await _use_token(token, {"card": card})
+		return
+	pending_hand_card = card
+	_pick_deck_card(token)
+
+
+# The Cheat: a scrollable list of the cards still in the player's deck.
+func _pick_deck_card(token: TokenData) -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "The Cheat: pick a card from your deck"
+	dialog.ok_button_text = "Take it"
+	var list := ItemList.new()
+	list.custom_minimum_size = Vector2(320, 360)
+	var options: Array[PlayingCard] = []
+	options.assign(round_state.decks[CribbageRound.PLAYER_ID].cards)
+	for option in options:
+		list.add_item(Scoring.card_text(option))
+	dialog.add_child(list)
+	dialog.confirmed.connect(func() -> void:
+		var picked := list.get_selected_items()
+		if picked.is_empty():
+			_update_status("No card picked; token not used.")
+		else:
+			var context := {"card": pending_hand_card, "replacement": options[picked[0]]}
+			pending_token = null
+			_use_token(token, context)
+		dialog.queue_free())
+	dialog.canceled.connect(func() -> void:
+		pending_token = null
+		_update_status("Token cancelled.")
+		dialog.queue_free())
+	add_child(dialog)
+	dialog.popup_centered()
+
+
+func _use_token(token: TokenData, context: Dictionary) -> void:
+	context["round"] = round_state
+	context["encounter"] = encounter
+	context["deck"] = encounter.player_deck
+	var result := TokenEffects.use(token, encounter.loadout, context)
+	pending_token = null
+	if not result["ok"]:
+		_update_status("%s: %s." % [token.display_name, result["message"]])
+		return
+	_log("[b]Token - %s:[/b] %s" % [token.display_name, result["message"]])
+	_refresh_table(round_state.phase == CribbageRound.Phase.SHOW)
+	_update_status("%s used." % token.display_name)
+	if token.kind == "time_reversal" and round_state.pegging != null:
+		await _continue_pegging()
+
+
+# After pegging: tokens may be used, and That's Mine! offers a random opponent card in trade.
+func _pre_show() -> void:
+	offer_card = round_state.thats_mine_offer()
+	var has_tokens := encounter.loadout != null and not encounter.loadout.tokens.is_empty()
+	if offer_card == null and not has_tokens:
+		return
+	awaiting_pre_show = true
+	_refresh_table()
+	action_button.text = "Score the Show"
+	action_button.disabled = false
+	busy = false
+	if offer_card != null:
+		_log("[b]That's Mine![/b] The opponent offers %s - click one of your cards to trade, or skip." % Scoring.card_text(offer_card))
+		_update_status("That's Mine! Click one of your cards to trade for the offered card, or score the show.")
+	else:
+		_update_status("Use a token, or score the show.")
+	await pre_show_done
+	awaiting_pre_show = false
+	offer_card = null
+	action_button.disabled = true
+	busy = true
+	_refresh_table()
 
 
 func _on_back_button_pressed() -> void:

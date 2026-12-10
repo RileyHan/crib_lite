@@ -515,6 +515,40 @@ func cheat(card: PlayingCard, replacement: PlayingCard) -> bool:
 	return true
 
 
+var thats_mine_used := false
+
+
+# PEG-028 That's Mine!: after pegging, a random opponent card is offered in trade for one of the player's.
+func _has_thats_mine() -> bool:
+	for peg in loadout.pegs:
+		if peg.id == "PEG-028":
+			return true
+	return false
+
+
+func thats_mine_offer(rng: RandomNumberGenerator = null) -> PlayingCard:
+	if phase != Phase.SHOW or thats_mine_used or winner_id != "" or loadout == null or not _has_thats_mine():
+		return null
+	var theirs: Array[PlayingCard] = hands[OPPONENT_ID].cards
+	if theirs.is_empty():
+		return null
+	var picker := rng if rng != null else RandomNumberGenerator.new()
+	return theirs[picker.randi_range(0, theirs.size() - 1)]
+
+
+func thats_mine(own_card: PlayingCard, their_card: PlayingCard) -> bool:
+	if phase != Phase.SHOW or thats_mine_used or winner_id != "" or loadout == null or not _has_thats_mine():
+		return false
+	if not hands[PLAYER_ID].cards.has(own_card) or not hands[OPPONENT_ID].cards.has(their_card):
+		return false
+	hands[PLAYER_ID].remove_card(own_card)
+	hands[OPPONENT_ID].remove_card(their_card)
+	hands[PLAYER_ID].add_cards([their_card] as Array[PlayingCard])
+	hands[OPPONENT_ID].add_cards([own_card] as Array[PlayingCard])
+	thats_mine_used = true
+	return true
+
+
 var hands_swapped := false
 
 
@@ -590,7 +624,8 @@ func cleanup() -> void:
 		decks[card.owner_id].return_cards([card] as Array[PlayingCard])
 	burned.clear()
 	for id in decks:
-		decks[id].return_cards(hands[id].release_all())
+		for card in hands[id].release_all():
+			decks[card.owner_id].return_cards([card] as Array[PlayingCard])
 	for card in crib.release_all():
 		decks[card.owner_id].return_cards([card] as Array[PlayingCard])
 	if cut_card != null:
