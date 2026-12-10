@@ -56,7 +56,7 @@ text = "Play Cribbage Round (Milestone 3)"
 
 [node name="RunDemoButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
-text = "Run Map (Milestone 7)"
+text = "Run Map (choose deck and relic)"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
