@@ -54,12 +54,24 @@ func _initialize() -> void:
 	var shop := run.upgrade_shop
 	_check(shop != null, true, "upgrade shop opens after a boss")
 	_check(run.shop == null, true, "perk shop stays closed")
-	_check(shop.offers.size(), 3, "three offers")
+	var token_offers := shop.offers.filter(func(o: Resource) -> bool: return o is TokenData)
+	_check(token_offers.size(), 2, "every shop stocks two tokens")
+	_check(shop.offers.size(), 5, "three pegs or relics plus two tokens")
 	var seen := {}
 	for item in shop.offers:
 		seen[item.id] = true
 		_check(shop.owns(item), false, "offers exclude owned items")
-	_check(seen.size(), 3, "offers are distinct")
+	_check(seen.size(), 5, "offers are distinct")
+	run.loadout.add_token(token_offers[0])
+	run.loadout.add_token(token_offers[1])
+	_check(shop.can_buy(token_offers[0]), false, "tokens need a free token slot")
+	run.loadout.tokens.clear()
+	var capped := ScoreLoadout.new()
+	capped.slot_limit = func() -> int: return 1
+	var shop_peg: PegData = shop.offers.filter(func(o: Resource) -> bool: return o is PegData)[0]
+	capped.add_peg(PegCatalog.all()[1])
+	var gated := UpgradeShop.new(ShopConfig.new(), [shop_peg] as Array[PegData], [] as Array[RelicData], capped, 1, func() -> int: return 100, func(_a: int) -> bool: return true, func(_a: int) -> void: pass, RandomNumberGenerator.new())
+	_check(gated.can_buy(shop_peg), false, "pegs need a free peg slot")
 
 	var item: Resource = shop.offers[0]
 	for offer in shop.offers:

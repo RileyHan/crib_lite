@@ -4,6 +4,8 @@ extends Resource
 # Data-driven shop balance. Loaded from resources/shop/*.tres.
 
 @export var offer_count := 3
+# Token offers stocked in every shop, in addition to offer_count.
+@export var token_offer_count := 2
 # Relative chance of each rarity appearing in an offer slot, indexed by PerkData.Rarity.
 @export var rarity_weights: Array[int] = [50, 30, 15, 8, 4]
 # Price multiplier per rarity, indexed by PerkData.Rarity.

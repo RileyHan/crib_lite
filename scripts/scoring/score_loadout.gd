@@ -7,6 +7,8 @@ extends RefCounted
 
 signal scored(result: Dictionary, scope: String)
 signal changed
+# A peg, relic or token (by id) just applied an effect; the UI flashes its marker.
+signal item_triggered(item_id: String)
 
 var owner_id := "player"
 var pegs: Array[PegData] = []
@@ -462,6 +464,7 @@ func evaluate(events: Array, scope: String) -> Dictionary:
 		coins = int(coins_provider.call())
 	var enhanced_events := _apply_enhancements(events) if enhanced else {"events": events, "bonus": 0}
 	var result := ScoringEngine.score(enhanced_events["events"], pegs + _powered_pegs(), relics, {"scope": scope, "coins": coins, "rng": rng, "state": state, "hand_cards": [] if scope == "pegging" else hand_cards, "held_cards": [] if scope == "pegging" else held_cards, "owns_crib": owns_crib})
+	_announce_triggers(result)
 	next_extra += int(result["next_hand_cards"])
 	result["enhance_bonus"] = enhanced_events["bonus"]
 	return result
@@ -477,13 +480,26 @@ func end_of_hand_events(earned: int, ran_run: bool) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if owns_peg("PEG-001") and earned <= 0:
 		events.append(_hand_event("0-100", ZERO_TO_HUNDRED_BONUS, "0-100: no points this hand"))
+		item_triggered.emit("PEG-001")
 	if owns_peg("PEG-025"):
 		events.append(_hand_event("Runaway", RUNAWAY_BONUS if ran_run else RUNAWAY_PENALTY, "Runaway: a run scored" if ran_run else "Runaway: no run scored"))
+		item_triggered.emit("PEG-025")
 	return events
 
 
 func _hand_event(source: String, points: int, description: String) -> Dictionary:
 	return {"type": "peg_bonus", "points": points, "cards": [] as Array[PlayingCard], "description": description, "source": source}
+
+
+# Tells listeners (the item bar) which pegs and relics applied an effect in this scoring pass.
+func _announce_triggers(result: Dictionary) -> void:
+	var seen := {}
+	for event_result in result["events"]:
+		for effect in event_result.get("effects", []):
+			var id := String(effect.get("source_id", ""))
+			if id != "" and not seen.has(id):
+				seen[id] = true
+				item_triggered.emit(id)
 
 
 # Extra scoring event for the given events, or {} when the upgrades add nothing.

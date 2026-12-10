@@ -15,6 +15,7 @@ static func use(token: TokenData, loadout: ScoreLoadout, context: Dictionary) ->
 		return _fail("You do not own that token")
 	var result := _apply(token.kind, loadout, context)
 	if result["ok"]:
+		loadout.item_triggered.emit(token.id)
 		loadout.remove_token(token)
 	return result
 

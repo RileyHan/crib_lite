@@ -49,6 +49,7 @@ var sb_total: Label
 var sb_info: Label
 # Token use: the tray, a token waiting for a card click, and the pre-show window (That's Mine! and Mine Now).
 var token_tray: TokenTray
+var item_bar: ItemBar
 var pending_token: TokenData
 var pending_hand_card: PlayingCard
 var offer_card: PlayingCard
@@ -662,6 +663,9 @@ func _build_token_tray() -> void:
 	var layout := $Root/Margin/Layout
 	layout.add_child(token_tray)
 	layout.move_child(token_tray, $Root/Margin/Layout/PlayerArea.get_index() + 1)
+	item_bar = ItemBar.new()
+	item_bar.setup(encounter.loadout)
+	$Root.add_child(item_bar)
 
 
 # Tokens that make no sense in the current phase are greyed out in the tray.

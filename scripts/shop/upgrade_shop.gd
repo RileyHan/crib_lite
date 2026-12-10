@@ -74,7 +74,16 @@ func reroll_cost() -> int:
 
 
 func can_buy(item: Resource) -> bool:
-	return offers.has(item) and not owns(item) and int(_funds.call()) >= price_of(item)
+	return offers.has(item) and not owns(item) and has_room_for(item) and int(_funds.call()) >= price_of(item)
+
+
+# Pegs need a free equipment slot (sell one or unlock capacity); tokens need a free token slot.
+func has_room_for(item: Resource) -> bool:
+	if item is PegData:
+		return _loadout.free_slots() > 0 or ScoreLoadout.is_capacity_peg(item.id)
+	if item is TokenData:
+		return _loadout.token_slots_free() > 0
+	return true
 
 
 func buy(item: Resource) -> bool:
@@ -162,10 +171,22 @@ func _candidates() -> Array[Resource]:
 
 func _generate() -> void:
 	var candidates := _candidates()
+	var token_candidates: Array[Resource] = []
+	var other_candidates: Array[Resource] = []
+	for item in candidates:
+		if item is TokenData:
+			token_candidates.append(item)
+		else:
+			other_candidates.append(item)
 	offers.clear()
 	var count := config.offer_count + _loadout.hook_amount("collectors_case")
-	while offers.size() < count and not candidates.is_empty():
-		offers.append(_draw(candidates))
+	while offers.size() < count and not other_candidates.is_empty():
+		offers.append(_draw(other_candidates))
+	# Every shop stocks its own token slots on top of the peg and relic offers.
+	var token_offers := 0
+	while token_offers < config.token_offer_count and not token_candidates.is_empty():
+		offers.append(_draw(token_candidates))
+		token_offers += 1
 	offers_changed.emit()
 
 
