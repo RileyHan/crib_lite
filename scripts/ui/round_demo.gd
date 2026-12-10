@@ -337,6 +337,13 @@ func _complete_cut(index: int) -> void:
 	else:
 		await _pause(1.0)
 	_log("[b]- Pegging -[/b]")
+	if round_state.peek_before_pegging():
+		var cards: Array[String] = []
+		for card in round_state.hands[CribbageRound.OPPONENT_ID].cards:
+			cards.append(Scoring.card_text(card))
+		_log("[b]Peek-a-boo:[/b] opponent holds %s" % ", ".join(cards))
+		_refresh_table()
+		await _show_banner("Peek-a-boo! Opponent: %s" % ", ".join(cards), 2.2)
 	await _continue_pegging()
 
 
@@ -488,7 +495,7 @@ func _refresh_table(reveal := false) -> void:
 	var pegging_active := round_state.phase == CribbageRound.Phase.PEGGING and pegging != null
 	var player_cards: Array[PlayingCard] = pegging.hands[CribbageRound.PLAYER_ID] if pegging_active else round_state.hands[CribbageRound.PLAYER_ID].cards
 	var opponent_cards: Array[PlayingCard] = pegging.hands[CribbageRound.OPPONENT_ID] if pegging_active else round_state.hands[CribbageRound.OPPONENT_ID].cards
-	_fill_row(opponent_row, opponent_cards, not reveal, false)
+	_fill_row(opponent_row, opponent_cards, not (reveal or round_state.opponent_revealed), false)
 	_fill_row(player_row, player_cards, false, true)
 	if pegging != null:
 		for id in hand_pegging:

@@ -143,17 +143,31 @@ func _on_milestone(milestone: Dictionary) -> void:
 	_notice("Career Milestone", ProgressionView.notification_text(milestone))
 
 
+var _pending_notices: Array[Array] = []
+
+
+# Career progression notices are held until the run ends.
 func _notice(title: String, text: String) -> void:
-	var dialog := AcceptDialog.new()
-	dialog.title = title
-	dialog.dialog_text = text
-	dialog.confirmed.connect(dialog.queue_free)
-	dialog.canceled.connect(dialog.queue_free)
-	add_child(dialog)
-	dialog.popup_centered(Vector2i(520, 320))
+	_pending_notices.append([title, text])
+	_flush_notices()
+
+
+func _flush_notices() -> void:
+	if run == null or (run.phase != RunState.Phase.WON and run.phase != RunState.Phase.LOST):
+		return
+	for entry in _pending_notices:
+		var dialog := AcceptDialog.new()
+		dialog.title = entry[0]
+		dialog.dialog_text = entry[1]
+		dialog.confirmed.connect(dialog.queue_free)
+		dialog.canceled.connect(dialog.queue_free)
+		add_child(dialog)
+		dialog.popup_centered(Vector2i(520, 320))
+	_pending_notices.clear()
 
 
 func _refresh() -> void:
+	_flush_notices()
 	header.text = "Round %d of %d   |   Winnings: $%d" % [mini(run.stage_number(), CONFIG.stage_count), CONFIG.stage_count, run.currency]
 	sidebar_coins.text = "$%d" % run.currency
 	sidebar_ante.text = "%d / %d" % [mini(run.stage_number(), CONFIG.stage_count), CONFIG.stage_count]

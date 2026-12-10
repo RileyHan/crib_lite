@@ -81,7 +81,7 @@ func deal(rng: RandomNumberGenerator = null) -> void:
 		decks[id].shuffle(rng)
 		decks[id].deal_to(hands[id], deal_size(id))
 	revealed_card = null
-	opponent_revealed = loadout != null and loadout.has_hook("peeping_tom")
+	opponent_revealed = false
 	if loadout != null and loadout.has_hook("scholars_eye"):
 		var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
 		if not pile.is_empty():
@@ -99,10 +99,23 @@ func deal_size(id: String) -> int:
 	return DEAL_SIZE
 
 
-# How many cards a seat must discard: two go to the crib, any extra (Open Table) leave play for the hand.
-# Cards from Extra/Deep Pocket stay in the player's hand.
+# Only two cards ever go to the crib; cards gained from relics or tokens stay in the player's hand.
 func discard_count(id: String) -> int:
-	return hands[id].size() - KEEP_SIZE - (retained_extra if id == PLAYER_ID else 0)
+	return hands[id].size() - KEEP_SIZE - (extra_cards(id))
+
+
+func extra_cards(id: String) -> int:
+	if id != PLAYER_ID or loadout == null:
+		return retained_extra if id == PLAYER_ID else 0
+	return loadout.hook_amount("extra_card") + retained_extra
+
+
+# Peek-a-boo: shows the opponent's hand before pegging begins. Returns true when it triggered.
+func peek_before_pegging() -> bool:
+	if loadout == null or not loadout.has_hook("peeping_tom") or phase != Phase.PEGGING:
+		return false
+	opponent_revealed = true
+	return true
 
 
 # The first two discards form the crib contribution; any further discards are burned and return to the deck after the hand.

@@ -163,7 +163,7 @@ static func compendium_rows(career: CareerProgression, category: String) -> Arra
 			"unlocked": unlocked,
 			"unlock_points": points,
 			"unlock_text": "Unlocked" if unlocked else ("Unlocks at %s Career Points" % format_points(points) if points >= 0 else "Locked"),
-			"price_text": "" if price == null else "$%s" % str(price),
+			"price_text": "" if price == null else "$%d" % int(float(str(price))),
 			"details": details,
 		})
 	return rows

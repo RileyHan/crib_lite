@@ -91,5 +91,30 @@ func _initialize() -> void:
 	none.finish_encounter()
 	_check(none.current_encounter == null or none.current_encounter.attempts == 1, true, "no relic, no replay")
 
+	var open := CribbageRound.new(DeckScript.new("player"), DeckScript.new("opponent"), "player")
+	var open_loadout := ScoreLoadout.new()
+	open_loadout.add_relic(_relic("REL-003"))
+	open.loadout = open_loadout
+	open.deal()
+	_check(open.hands["player"].size(), 7, "extra card relic deals a 7th card")
+	_check(open.discard_count("player"), 2, "only two cards go to the crib")
+	var picks: Array[PlayingCard] = [open.hands["player"].cards[0], open.hands["player"].cards[1]]
+	_check(open.discard("player", picks), true, "two-card discard accepted")
+	_check(open.hands["player"].size(), 5, "extra card stays in the hand")
+	open.cut()
+	var peek := CribbageRound.new(DeckScript.new("player"), DeckScript.new("opponent"), "player")
+	var peek_loadout := ScoreLoadout.new()
+	peek_loadout.add_relic(_relic("REL-002"))
+	peek.loadout = peek_loadout
+	peek.deal()
+	var peek_picks: Array[PlayingCard] = [peek.hands["player"].cards[0], peek.hands["player"].cards[1]]
+	peek.discard("player", peek_picks)
+	var opp_picks: Array[PlayingCard] = [peek.hands["opponent"].cards[0], peek.hands["opponent"].cards[1]]
+	peek.discard("opponent", opp_picks)
+	peek.cut()
+	_check(peek.opponent_revealed, false, "opponent hidden before pegging")
+	_check(peek.peek_before_pegging(), true, "Peek-a-boo triggers before pegging")
+	_check(peek.opponent_revealed, true, "opponent hand revealed")
+
 	print("test_relic_effects: ", "all passed" if failures == 0 else "%d FAILED" % failures)
 	quit(1 if failures > 0 else 0)
