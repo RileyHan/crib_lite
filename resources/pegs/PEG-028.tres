@@ -8,4 +8,5 @@ script = ExtResource("2_rdjwf")
 id = "PEG-028"
 display_name = "That's Mine!"
 description = "After the pegging phase you can choose a random card from your opponent and swap with one of your choosing"
-base_price = 4
+rarity = 3
+base_price = 12

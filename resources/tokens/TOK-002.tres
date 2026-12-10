@@ -7,4 +7,6 @@ script = ExtResource("1_uiw6i")
 id = "TOK-002"
 display_name = "50/50+"
 description = "50/50 chance to double the total mult of the current phase"
+rarity = 2
+base_price = 10
 kind = "double_mult"

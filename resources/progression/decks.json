@@ -6,6 +6,7 @@
                       "effect":  "No special modifiers",
                       "composition":  "Standard 52 card deck",
                       "unlock":  "Available at career start",
+                      "rarity_label":  "Starter",
                       "status":  "*DRAFT*"
                   },
                   {
@@ -14,6 +15,7 @@
                       "effect":  "Standard deck with jokers included - jokers are wild",
                       "composition":  "Standard 52 card deck plus two jokers - jokers can be played as any card when scoring",
                       "unlock":  "Career point progression",
+                      "rarity_label":  "Rare",
                       "status":  "*DRAFT*"
                   },
                   {
@@ -22,6 +24,7 @@
                       "effect":  "Removes all Club and Spade suited cards - remaining cards have one duplicate to make 52 cards",
                       "composition":  "26 original hearts and diamond cards - each card has a duplicate making 52 cards",
                       "unlock":  "Career point progression",
+                      "rarity_label":  "Uncommon",
                       "status":  "*DRAFT*"
                   },
                   {
@@ -30,6 +33,7 @@
                       "effect":  "Grant the player(+2) peg slots but cannot use tokens",
                       "composition":  "Standard 52 card deck - player is granted (+2) peg slots but gives up the use of tokens for the run",
                       "unlock":  "Career point progression",
+                      "rarity_label":  "Epic",
                       "status":  "*DRAFT*"
                   },
                   {
@@ -38,6 +42,7 @@
                       "effect":  "52 randomized cards - cards may be missing or duplicated - randomized every run",
                       "composition":  "Generate a deck of 52 cards at the beginning of every run - individual cards can appear multiple times or be completely absent",
                       "unlock":  "Career point progression",
+                      "rarity_label":  "Legendary",
                       "status":  "*DRAFT*"
                   }
               ]

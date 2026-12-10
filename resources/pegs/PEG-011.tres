@@ -16,5 +16,6 @@ script = ExtResource("2_lsi08")
 id = "PEG-011"
 display_name = "Perfect 15"
 description = "When a 15 is scored using exactly two cards grant +10 points to the overall phase score"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_36p7c")]([SubResource("Resource_x1n8m")])

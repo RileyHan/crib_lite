@@ -7,7 +7,7 @@
 script = ExtResource("2_pqq0e")
 id = "REL-002"
 display_name = "Peek-a-boo"
-description = "Before the pegging phase begins take a look at your opponents hand"
+description = "Before the pegging phase begins take a look at your opponent's hand"
 rarity = 0
 base_price = 5
 hook = "peeping_tom"

@@ -7,4 +7,6 @@ script = ExtResource("1_frwjh")
 id = "TOK-003"
 display_name = "The Wall"
 description = "Block the opponent from scoring at all this phase"
+rarity = 3
+base_price = 14
 kind = "wall"

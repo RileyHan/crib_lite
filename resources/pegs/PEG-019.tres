@@ -15,5 +15,6 @@ script = ExtResource("2_syabv")
 id = "PEG-019"
 display_name = "Rise and Fall"
 description = "(+10) mult per phase, but decreases by (-1) after every match"
-base_price = 4
+rarity = 3
+base_price = 12
 effects = Array[ExtResource("1_kkqus")]([SubResource("Resource_rvu2i")])

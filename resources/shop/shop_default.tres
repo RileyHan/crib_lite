@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_shop")
 offer_count = 3
-rarity_weights = Array[int]([50, 30, 15, 6])
-rarity_price_scale = Array[float]([1.0, 1.5, 2.0, 3.0])
+rarity_weights = Array[int]([50, 30, 15, 8, 4])
+rarity_price_scale = Array[float]([1.0, 1.5, 2.0, 2.5, 3.0])
 stage_price_growth = 0.1
 reroll_base_cost = 2
 reroll_cost_growth = 1

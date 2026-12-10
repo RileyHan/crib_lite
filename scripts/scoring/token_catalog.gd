@@ -3,7 +3,7 @@ extends RefCounted
 
 # The 10 tokens of docs/Skunked Item Tracker.xlsx (TOK-001..010), written to resources/tokens by tools/generate_items.gd.
 # Names and effect text come from ItemDefinitions.
-# Rarity and price are TBD in the tracker, so the defaults apply.
+# Rarity and shop price come from the tracker; DEFAULT_PRICE is only a fallback.
 
 const COUNT := 10
 const DEFAULT_PRICE := 5

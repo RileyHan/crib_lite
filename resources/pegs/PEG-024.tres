@@ -15,5 +15,6 @@ script = ExtResource("2_urr62")
 id = "PEG-024"
 display_name = "Matching Set"
 description = "(+10) points whenever a pair is scored"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_sd2aq")]([SubResource("Resource_ohgow")])

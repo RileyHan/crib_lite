@@ -16,5 +16,6 @@ script = ExtResource("2_bsg6v")
 id = "PEG-026"
 display_name = "One of Each"
 description = "Double the hand or crib score if the hand or crib consists of exactly one card from each suit"
-base_price = 4
+rarity = 2
+base_price = 9
 effects = Array[ExtResource("1_ftsxn")]([SubResource("Resource_5qhsu")])

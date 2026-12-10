@@ -14,5 +14,6 @@ script = ExtResource("2_jpe4u")
 id = "PEG-010"
 display_name = "Gold Run"
 description = "(+1) permanent mult whenever a run is scored"
-base_price = 4
+rarity = 2
+base_price = 9
 effects = Array[ExtResource("1_hatnu")]([SubResource("Resource_2fuh3")])

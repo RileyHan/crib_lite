@@ -13,5 +13,6 @@ script = ExtResource("2_06hll")
 id = "PEG-007"
 display_name = "Silver Run"
 description = "(+1) mult whenever a run is scored"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_mgxvf")]([SubResource("Resource_ga6hl")])

@@ -14,5 +14,6 @@ script = ExtResource("2_87fsi")
 id = "PEG-015"
 display_name = "Strong Start"
 description = "The first scoring combination in a phase receives (+2) mult"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_100jb")]([SubResource("Resource_v7iyg")])

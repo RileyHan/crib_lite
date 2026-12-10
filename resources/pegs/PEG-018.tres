@@ -14,5 +14,6 @@ script = ExtResource("2_q0j0s")
 id = "PEG-018"
 display_name = "Last Laugh"
 description = "(+3) mult to the last scoring combination in a phase"
-base_price = 4
+rarity = 2
+base_price = 8
 effects = Array[ExtResource("1_ms627")]([SubResource("Resource_vvvpg")])

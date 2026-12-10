@@ -14,5 +14,6 @@ script = ExtResource("2_xfnki")
 id = "PEG-009"
 display_name = "Gold Pair"
 description = "(+1) permanent mult whenever a pair is scored"
-base_price = 4
+rarity = 2
+base_price = 9
 effects = Array[ExtResource("1_iaqlp")]([SubResource("Resource_ltlyv")])

@@ -7,8 +7,8 @@
 script = ExtResource("2_v5c1k")
 id = "REL-006"
 display_name = "Please Play Again"
-description = "The first item you lose a match - try the match again"
-rarity = 0
-base_price = 5
+description = "The first time you lose a match - try the match again"
+rarity = 3
+base_price = 14
 hook = "replay"
 amount = 1

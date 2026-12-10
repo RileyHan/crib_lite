@@ -4,7 +4,7 @@ extends RefCounted
 # UI-independent view data for the Career, deck/relic selection, Capacity Track and unlock-notification screens.
 # Keeps all wording and row-building testable without any scene.
 
-const RARITY_NAMES := ["Common", "Uncommon", "Rare", "Legendary"]
+const RARITY_NAMES := ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
 const CATEGORY_LABELS := {"relic": "Relic", "peg": "Peg", "token": "Token", "deck": "Deck"}
 
 

@@ -16,5 +16,6 @@ script = ExtResource("2_u0an5")
 id = "PEG-023"
 display_name = "Five Alive"
 description = "(+10) points whenever a 5 is used to score a 15"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_oljsp")]([SubResource("Resource_rf1kb")])

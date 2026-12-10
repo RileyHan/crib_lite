@@ -8,4 +8,5 @@ script = ExtResource("2_fa8rg")
 id = "PEG-027"
 display_name = "Payday!"
 description = "Whenever you win a match with two or less hands be awarded +$15"
-base_price = 4
+rarity = 1
+base_price = 6

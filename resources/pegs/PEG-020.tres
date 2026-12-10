@@ -16,5 +16,6 @@ script = ExtResource("2_25lti")
 id = "PEG-020"
 display_name = "Neener Neener"
 description = "(+2) Mult on your hand if it is not your crib"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_osk11")]([SubResource("Resource_0jido")])

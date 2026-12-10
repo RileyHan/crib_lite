@@ -16,5 +16,6 @@ script = ExtResource("2_mgtvl")
 id = "PEG-014"
 display_name = "Long Road"
 description = "(+5) points for every card in a run beyond 3"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_iir33")]([SubResource("Resource_x5c2d")])

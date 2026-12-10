@@ -13,5 +13,6 @@ script = ExtResource("2_75twr")
 id = "PEG-006"
 display_name = "Silver Pair"
 description = "(+1) mult whenever a pair is scored"
-base_price = 4
+rarity = 1
+base_price = 6
 effects = Array[ExtResource("1_i078v")]([SubResource("Resource_p0on5")])

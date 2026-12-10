@@ -7,4 +7,6 @@ script = ExtResource("1_qie31")
 id = "TOK-010"
 display_name = "The Reaper"
 description = "Permanently remove 4 cards from your deck at random"
+rarity = 4
+base_price = 18
 kind = "reaper"

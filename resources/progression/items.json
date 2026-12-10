@@ -7,16 +7,20 @@
                        "selection":  "Available at 0 career points as the starting relic option",
                        "timing":  "Activates throughout the run - grants one additional hand every match",
                        "category":  "Survival",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Uncommon",
+                       "status":  "*DRAFT*",
+                       "rarity":  1
                    },
                    {
                        "id":  "REL-002",
                        "name":  "Peek-a-boo",
-                       "effect":  "Before the pegging phase begins take a look at your opponents hand",
+                       "effect":  "Before the pegging phase begins take a look at your opponent\u0027s hand",
                        "selection":  "Unlocked through career progression - available in the relic selection pool",
                        "timing":  "Activates before every pegging phase",
                        "category":  "Card Manipulation",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Common",
+                       "status":  "*DRAFT*",
+                       "rarity":  0
                    },
                    {
                        "id":  "REL-003",
@@ -25,7 +29,9 @@
                        "selection":  "Unlocked through career progression - available in the relic selection pool",
                        "timing":  "Activates when drawing cards for a new hand - extra card applies to every hand during the run",
                        "category":  "Card Manipulation",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Rare",
+                       "status":  "*DRAFT*",
+                       "rarity":  2
                    },
                    {
                        "id":  "REL-004",
@@ -34,7 +40,9 @@
                        "selection":  "Unlocked through career progression - available in the relic selection pool",
                        "timing":  "Activates whenever match rewards are calculated - active throughout the run",
                        "category":  "Economy",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Rare",
+                       "status":  "*DRAFT*",
+                       "rarity":  2
                    },
                    {
                        "id":  "REL-005",
@@ -43,16 +51,20 @@
                        "selection":  "Unlocked through career progression - available in the relic selection pool",
                        "timing":  "Activates whenever the player enters the shop - one additional item and re-roll per visit",
                        "category":  "Economy",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Uncommon",
+                       "status":  "*DRAFT*",
+                       "rarity":  1
                    },
                    {
                        "id":  "REL-006",
                        "name":  "Please Play Again",
-                       "effect":  "The first item you lose a match - try the match again",
+                       "effect":  "The first time you lose a match - try the match again",
                        "selection":  "Unlocked through career progression - available in the relic selection pool",
                        "timing":  "Activates on first match loss - single use per run",
                        "category":  "Survival",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Epic",
+                       "status":  "*DRAFT*",
+                       "rarity":  3
                    }
                ],
     "pegs":  [
@@ -65,7 +77,12 @@
                      "reward":  "(+100) Points",
                      "permanent":  false,
                      "categories":  "Points, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "Hand",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-002",
@@ -76,7 +93,12 @@
                      "reward":  "(+5) Points",
                      "permanent":  false,
                      "categories":  "Points",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Common",
+                     "price_label":  "4",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  0,
+                     "price":  4
                  },
                  {
                      "id":  "PEG-003",
@@ -87,7 +109,12 @@
                      "reward":  "(+5) Points",
                      "permanent":  false,
                      "categories":  "Points",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Common",
+                     "price_label":  "4",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  0,
+                     "price":  4
                  },
                  {
                      "id":  "PEG-004",
@@ -98,7 +125,12 @@
                      "reward":  "(+7) Points",
                      "permanent":  false,
                      "categories":  "Points",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Common",
+                     "price_label":  "4",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  0,
+                     "price":  4
                  },
                  {
                      "id":  "PEG-005",
@@ -109,7 +141,12 @@
                      "reward":  "(+1) Mult",
                      "permanent":  false,
                      "categories":  "Mult",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-006",
@@ -120,7 +157,12 @@
                      "reward":  "(+1) Mult",
                      "permanent":  false,
                      "categories":  "Mult",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-007",
@@ -131,7 +173,12 @@
                      "reward":  "(+1) Mult",
                      "permanent":  false,
                      "categories":  "Mult",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-008",
@@ -142,7 +189,12 @@
                      "reward":  "(+1) Mult",
                      "permanent":  true,
                      "categories":  "Mult, Permanent Scaling",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "Run",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-009",
@@ -153,7 +205,12 @@
                      "reward":  "(+1) Mult",
                      "permanent":  true,
                      "categories":  "Mult, Permanent Scaling",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "Run",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-010",
@@ -164,7 +221,12 @@
                      "reward":  "(+1) Mult",
                      "permanent":  true,
                      "categories":  "Mult, Permanent Scaling",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "Run",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-011",
@@ -175,7 +237,12 @@
                      "reward":  "(+10) Points",
                      "permanent":  false,
                      "categories":  "Points, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-012",
@@ -186,7 +253,12 @@
                      "reward":  "(x2) Points",
                      "permanent":  false,
                      "categories":  "Score Modifier",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-013",
@@ -197,7 +269,12 @@
                      "reward":  "(+10) Mult",
                      "permanent":  false,
                      "categories":  "Mult, Combo",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "Scoring Phase",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-014",
@@ -208,7 +285,12 @@
                      "reward":  "(+5) Points",
                      "permanent":  false,
                      "categories":  "Points, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-015",
@@ -219,7 +301,12 @@
                      "reward":  "(+2) Mult",
                      "permanent":  false,
                      "categories":  "Mult, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "Scoring Phase",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-016",
@@ -230,7 +317,12 @@
                      "reward":  "(+2) Mult",
                      "permanent":  true,
                      "categories":  "Mult, Permanent Scaling",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Epic",
+                     "price_label":  "12",
+                     "phase_scope":  "Run",
+                     "status":  "*DRAFT*",
+                     "rarity":  3,
+                     "price":  12
                  },
                  {
                      "id":  "PEG-017",
@@ -241,7 +333,12 @@
                      "reward":  "(+10) Points",
                      "permanent":  false,
                      "categories":  "Points, Combo",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "Consecutive Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-018",
@@ -252,7 +349,12 @@
                      "reward":  "(+3) Mult",
                      "permanent":  false,
                      "categories":  "Mult, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "8",
+                     "phase_scope":  "Scoring Phase",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  8
                  },
                  {
                      "id":  "PEG-019",
@@ -263,7 +365,12 @@
                      "reward":  "(+10) Mult, (-1), (-1), etc.",
                      "permanent":  false,
                      "categories":  "Mult, Risk / Reward",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Epic",
+                     "price_label":  "12",
+                     "phase_scope":  "Run",
+                     "status":  "*DRAFT*",
+                     "rarity":  3,
+                     "price":  12
                  },
                  {
                      "id":  "PEG-020",
@@ -274,7 +381,12 @@
                      "reward":  "(+2) Mult",
                      "permanent":  false,
                      "categories":  "Mult, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "Hand",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-021",
@@ -282,10 +394,15 @@
                      "effect":  "If scoring a 4 or more card flush - draw and keep an extra card next hand",
                      "trigger":  "A flush is scored",
                      "conditions":  "The flush must contain at least four cards.",
-                     "reward":  "(+1) Handsize for next hand",
+                     "reward":  "(+1) Hand size for next hand",
                      "permanent":  false,
                      "categories":  "Hand Management, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "8",
+                     "phase_scope":  "Hand",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  8
                  },
                  {
                      "id":  "PEG-022",
@@ -296,7 +413,12 @@
                      "reward":  "(+5) Points",
                      "permanent":  false,
                      "categories":  "Points, Combo",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "Scoring Phase",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-023",
@@ -307,7 +429,12 @@
                      "reward":  "(+10) Points",
                      "permanent":  false,
                      "categories":  "Points, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-024",
@@ -318,7 +445,12 @@
                      "reward":  "(+10) Points",
                      "permanent":  false,
                      "categories":  "Points",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-025",
@@ -329,18 +461,28 @@
                      "reward":  "(+100) or (-10) Points",
                      "permanent":  false,
                      "categories":  "Points, Risk / Reward",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "Hand",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-026",
                      "name":  "One of Each",
                      "effect":  "Double the hand or crib score if the hand or crib consists of exactly one card from each suit",
                      "trigger":  "Hand or crib counting completed",
-                     "conditions":  "The hand or crib must contain exactly one card from each suit.",
+                     "conditions":  "The hand or crib must contain exactly one card from each suit - cut card does not count",
                      "reward":  "(x2) Points",
                      "permanent":  false,
                      "categories":  "Score Modifier, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Rare",
+                     "price_label":  "9",
+                     "phase_scope":  "Hand / Crib",
+                     "status":  "*DRAFT*",
+                     "rarity":  2,
+                     "price":  9
                  },
                  {
                      "id":  "PEG-027",
@@ -351,7 +493,12 @@
                      "reward":  "(+$15)",
                      "permanent":  false,
                      "categories":  "Economy, Conditional",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Uncommon",
+                     "price_label":  "6",
+                     "phase_scope":  "Match",
+                     "status":  "*DRAFT*",
+                     "rarity":  1,
+                     "price":  6
                  },
                  {
                      "id":  "PEG-028",
@@ -362,7 +509,12 @@
                      "reward":  "Deck Manipulation",
                      "permanent":  false,
                      "categories":  "Deck Manipulation",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Epic",
+                     "price_label":  "12",
+                     "phase_scope":  "Pegging",
+                     "status":  "*DRAFT*",
+                     "rarity":  3,
+                     "price":  12
                  },
                  {
                      "id":  "PEG-029",
@@ -373,7 +525,12 @@
                      "reward":  "(x2) Points",
                      "permanent":  false,
                      "categories":  "Score Modifier, Risk / Reward",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Epic",
+                     "price_label":  "12",
+                     "phase_scope":  "All Scoring Phases",
+                     "status":  "*DRAFT*",
+                     "rarity":  3,
+                     "price":  12
                  },
                  {
                      "id":  "PEG-030",
@@ -384,7 +541,12 @@
                      "reward":  "(+2) Mult",
                      "permanent":  true,
                      "categories":  "Mult, Permanent Scaling",
-                     "status":  "*DRAFT*"
+                     "rarity_label":  "Legendary",
+                     "price_label":  "15",
+                     "phase_scope":  "Run",
+                     "status":  "*DRAFT*",
+                     "rarity":  4,
+                     "price":  15
                  }
              ],
     "tokens":  [
@@ -396,7 +558,11 @@
                        "effect_type":  "Random/Scoring",
                        "requirements":  "Use before the current phase\u0027s scoring is finalized",
                        "duration":  "Immediate",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Uncommon",
+                       "price_label":  "7",
+                       "status":  "*DRAFT*",
+                       "rarity":  1,
+                       "price":  7
                    },
                    {
                        "id":  "TOK-002",
@@ -406,7 +572,11 @@
                        "effect_type":  "Random/Mult",
                        "requirements":  "Use before the current phase\u0027s scoring is finalized",
                        "duration":  "Immediate",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Rare",
+                       "price_label":  "10",
+                       "status":  "*DRAFT*",
+                       "rarity":  2,
+                       "price":  10
                    },
                    {
                        "id":  "TOK-003",
@@ -416,17 +586,25 @@
                        "effect_type":  "Defensive/Disruption",
                        "requirements":  "Use before the opponent begins their scoring phase",
                        "duration":  "Current phase",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Epic",
+                       "price_label":  "14",
+                       "status":  "*DRAFT*",
+                       "rarity":  3,
+                       "price":  14
                    },
                    {
                        "id":  "TOK-004",
                        "name":  "Time Reversal",
-                       "effect":  "Revert gameplay back to the start of the current phase",
+                       "effect":  "Revert gameplay back to the start of the pegging phase",
                        "target":  "Current phase",
                        "effect_type":  "Reset/Recovery",
                        "requirements":  "Use during an active phase before the match ends",
                        "duration":  "Until phase is replayed",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Legendary",
+                       "price_label":  "18",
+                       "status":  "*DRAFT*",
+                       "rarity":  4,
+                       "price":  18
                    },
                    {
                        "id":  "TOK-005",
@@ -436,7 +614,11 @@
                        "effect_type":  "Economy/Card Enhancement",
                        "requirements":  "Must have a card in the hand to attach token to",
                        "duration":  "Until card is removed from the deck",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Common",
+                       "price_label":  "5",
+                       "status":  "*DRAFT*",
+                       "rarity":  0,
+                       "price":  5
                    },
                    {
                        "id":  "TOK-006",
@@ -446,7 +628,11 @@
                        "effect_type":  "Permanent Upgrade",
                        "requirements":  "Use when the token is available",
                        "duration":  "Permanent",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Rare",
+                       "price_label":  "10",
+                       "status":  "*DRAFT*",
+                       "rarity":  2,
+                       "price":  10
                    },
                    {
                        "id":  "TOK-007",
@@ -456,7 +642,11 @@
                        "effect_type":  "Extra Opportunity",
                        "requirements":  "Use before the match ends",
                        "duration":  "Current match",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Rare",
+                       "price_label":  "10",
+                       "status":  "*DRAFT*",
+                       "rarity":  2,
+                       "price":  10
                    },
                    {
                        "id":  "TOK-008",
@@ -466,7 +656,11 @@
                        "effect_type":  "Card Manipulation",
                        "requirements":  "Must have a card in the hand to replace and an eligible card in the deck",
                        "duration":  "Immediate",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Uncommon",
+                       "price_label":  "7",
+                       "status":  "*DRAFT*",
+                       "rarity":  1,
+                       "price":  7
                    },
                    {
                        "id":  "TOK-009",
@@ -476,7 +670,11 @@
                        "effect_type":  "Card Manipulation/Disruption",
                        "requirements":  "Use before the hands are committed to scoring",
                        "duration":  "Until the hand ends",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Epic",
+                       "price_label":  "14",
+                       "status":  "*DRAFT*",
+                       "rarity":  3,
+                       "price":  14
                    },
                    {
                        "id":  "TOK-010",
@@ -484,9 +682,13 @@
                        "effect":  "Permanently remove 4 cards from your deck at random",
                        "target":  "Player\u0027s deck",
                        "effect_type":  "Deck Manipulation/Permanent Upgrade",
-                       "requirements":  "Deck must contain at least four removable cards",
+                       "requirements":  "Deck must contain at least 24 removable cards",
                        "duration":  "Permanent",
-                       "status":  "*DRAFT*"
+                       "rarity_label":  "Legendary",
+                       "price_label":  "18",
+                       "status":  "*DRAFT*",
+                       "rarity":  4,
+                       "price":  18
                    }
                ],
     "named_hands":  [
@@ -543,7 +745,7 @@
                         {
                             "id":  "NH-006",
                             "name":  "Gut Punch",
-                            "effect":  "Cribbage hand containing two pairs that are one card apart brought together by the cut card (eg. 8-8-10-10 in the hand and cut a 9)",
+                            "effect":  "Cribbage hand containing two pairs that are one card apart brought together by the cut card (e.g. 8-8-10-10 in the hand and cut a 9)",
                             "base_points":  40,
                             "points_increment":  15,
                             "base_mult":  2,

@@ -8,4 +8,5 @@ script = ExtResource("2_5op36")
 id = "PEG-001"
 display_name = "0-100"
 description = "If no points are earned this hand - add 100 points"
-base_price = 4
+rarity = 1
+base_price = 6

@@ -16,5 +16,6 @@ script = ExtResource("2_v8lys")
 id = "PEG-013"
 display_name = "Jackpot"
 description = "If three different scoring combinations are scored during a phase +10 mult"
-base_price = 4
+rarity = 2
+base_price = 9
 effects = Array[ExtResource("1_d7nsl")]([SubResource("Resource_35p81")])

@@ -3,7 +3,7 @@ extends Resource
 
 # A passive scoring modifier that bends the overall rules. Loaded from resources/relics/*.tres.
 
-enum Rarity { COMMON, UNCOMMON, RARE, LEGENDARY }
+enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
 @export var id := "relic"
 @export var display_name := "Relic"

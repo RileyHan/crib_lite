@@ -7,4 +7,6 @@ script = ExtResource("1_3duf0")
 id = "TOK-006"
 display_name = "Powered Up"
 description = "Permanently add (+1) mult to a random scoring combination"
+rarity = 2
+base_price = 10
 kind = "powered_up"

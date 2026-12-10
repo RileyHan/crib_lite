@@ -3,9 +3,9 @@ extends RefCounted
 
 # The 30 pegs of docs/Skunked Item Tracker.xlsx (PEG-001..030), written to resources/pegs by tools/generate_items.gd.
 # Names and effect text come from ItemDefinitions. Effects are data-driven ScoreEffectData built in _effects().
-# Rarity and price are TBD in the tracker, so the defaults below apply.
+# Rarity and shop price come from the tracker; PRICES is only the fallback per rarity.
 
-const PRICES := [4, 7, 11, 16]
+const PRICES := [4, 6, 9, 12, 15]
 const COUNT := 30
 
 

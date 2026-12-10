@@ -60,7 +60,8 @@ func price_of(item: Resource) -> int:
 
 
 func _raw_price(item: Resource) -> int:
-	var scale := config.price_scale_for(int(item.rarity)) * (1.0 + config.stage_price_growth * float(stage_number - 1))
+	# Tracker items carry an explicit shop price, so only stage growth applies.
+	var scale := 1.0 + config.stage_price_growth * float(stage_number - 1)
 	return maxi(roundi(float(item.base_price) * scale), 1)
 
 

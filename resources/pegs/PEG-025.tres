@@ -8,4 +8,5 @@ script = ExtResource("2_w0deq")
 id = "PEG-025"
 display_name = "Runaway"
 description = "If a run was scored during any phase - award (+100) points at the very end of the hand - if no run scored (-10) points"
-base_price = 4
+rarity = 2
+base_price = 9

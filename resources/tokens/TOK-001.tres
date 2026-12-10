@@ -7,4 +7,6 @@ script = ExtResource("1_165d8")
 id = "TOK-001"
 display_name = "50/50"
 description = "50/50 chance to double the total points of the current phase"
+rarity = 1
+base_price = 7
 kind = "double_points"

@@ -7,4 +7,6 @@ script = ExtResource("1_fdvj2")
 id = "TOK-008"
 display_name = "The Cheat"
 description = "Replace one card from your hand with a selected card from your deck"
+rarity = 1
+base_price = 7
 kind = "cheat"
