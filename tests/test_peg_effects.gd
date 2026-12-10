@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Peg effects that run through the ScoringEngine (PEG-002..016, 018, 022..024, 029, 030) plus Payday (PEG-027).
+# Peg effects that run through the ScoringEngine (PEG-002..026 except 025, plus 029 and 030), Payday (PEG-027) and the end-of-hand pegs.
 
 var failures := 0
 
@@ -36,6 +36,25 @@ func _score(id: String, events: Array, state: ScoreState = null) -> int:
 	rng.seed = 1
 	var result := ScoringEngine.score(events, [_peg(id)], [], {"scope": "hand", "state": state if state != null else ScoreState.new(), "rng": rng})
 	return int(result["final_score"])
+
+
+func _result(id: String, events: Array, scope: String, state: ScoreState, extra := {}) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var context := {"scope": scope, "state": state, "rng": rng}
+	context.merge(extra, true)
+	return ScoringEngine.score(events, [_peg(id)], [], context)
+
+
+func _phase(id: String, events: Array, scope: String, state: ScoreState, extra := {}) -> int:
+	return int(_result(id, events, scope, state, extra)["final_score"])
+
+
+func _suited(suits: Array) -> Array:
+	var cards: Array = []
+	for suit in suits:
+		cards.append(PlayingCard.new(5, suit, "player"))
+	return cards
 
 
 func _initialize() -> void:
@@ -84,6 +103,52 @@ func _initialize() -> void:
 	var shared := ScoreState.new()
 	_score("PEG-030", [_event("four_of_a_kind", [4, 4, 4, 4])], shared)
 	_check(_score("PEG-030", [_event("four_of_a_kind", [4, 4, 4, 4])], shared), ScoreTable.points("four_of_a_kind") * 5, "Can You Share? mult is permanent")
+
+	# Phase-aware pegs: 017 No Surprises, 019 Rise and Fall, 020 Neener Neener.
+	var phases := ScoreState.new()
+	_check(_phase("PEG-017", [fifteen], "pegging", phases), base_fifteen, "No Surprises: nothing before a previous phase")
+	_check(_phase("PEG-017", [fifteen], "hand", phases), base_fifteen + 10, "No Surprises: same combination across phases")
+	_check(_phase("PEG-017", [fifteen, fifteen], "hand", phases), base_fifteen * 2, "No Surprises: only once per phase")
+	var mismatch := ScoreState.new()
+	_phase("PEG-017", [fifteen], "pegging", mismatch)
+	_check(_phase("PEG-017", [pair], "hand", mismatch), base_pair, "No Surprises: a different combination does not trigger")
+
+	var rise := ScoreState.new()
+	_check(_phase("PEG-019", [fifteen], "pegging", rise), base_fifteen * 11, "Rise and Fall starts at +10")
+	_check(_phase("PEG-019", [fifteen], "hand", rise), base_fifteen * 16, "Rise and Fall adds again next phase (diminished)")
+	var decayed := ScoreState.new()
+	decayed.peg_matches["PEG-019"] = 3
+	_check(_phase("PEG-019", [fifteen], "hand", decayed), base_fifteen * 8, "Rise and Fall loses 1 per match")
+	decayed = ScoreState.new()
+	decayed.peg_matches["PEG-019"] = 10
+	_check(_phase("PEG-019", [fifteen], "hand", decayed), base_fifteen, "Rise and Fall bottoms out at 0")
+
+	_check(_phase("PEG-020", [fifteen], "hand", ScoreState.new(), {"owns_crib": false}), base_fifteen * 3, "Neener Neener without the crib")
+	_check(_phase("PEG-020", [fifteen], "hand", ScoreState.new(), {"owns_crib": true}), base_fifteen, "Neener Neener needs the opponent's crib")
+	_check(_phase("PEG-020", [fifteen], "crib", ScoreState.new(), {"owns_crib": false}), base_fifteen, "Neener Neener only counts the hand")
+
+	var flush4 := _event("flush", [2, 3, 4, 5], "four_flush")
+	var flush3 := _event("flush", [2, 3, 4], "five_flush")
+	flush3["cards"] = _cards([2, 3, 4])
+	var plush := _result("PEG-021", [flush4], "hand", ScoreState.new())
+	_check(int(plush["next_hand_cards"]), 1, "Plush Flush grants an extra card for a 4-card flush")
+	_check(int(_result("PEG-021", [flush3], "hand", ScoreState.new())["next_hand_cards"]), 0, "Plush Flush ignores short flushes")
+
+	var four_suits := _suited([PlayingCard.Suit.HEARTS, PlayingCard.Suit.SPADES, PlayingCard.Suit.CLUBS, PlayingCard.Suit.DIAMONDS])
+	var three_suits := _suited([PlayingCard.Suit.HEARTS, PlayingCard.Suit.HEARTS, PlayingCard.Suit.CLUBS, PlayingCard.Suit.DIAMONDS])
+	_check(_phase("PEG-026", [fifteen, pair], "hand", ScoreState.new(), {"held_cards": four_suits}), (base_fifteen + base_pair) * 2, "One of Each doubles the hand")
+	_check(_phase("PEG-026", [fifteen, pair], "hand", ScoreState.new(), {"held_cards": three_suits}), base_fifteen + base_pair, "One of Each needs all four suits")
+	_check(_phase("PEG-026", [fifteen], "hand", ScoreState.new(), {"held_cards": four_suits + [four_suits[0]]}), base_fifteen, "One of Each needs exactly four held cards")
+
+	# End-of-hand pegs: 001 and 025.
+	var ender := ScoreLoadout.new()
+	ender.pegs.append(_peg("PEG-001"))
+	ender.pegs.append(_peg("PEG-025"))
+	var empty_hand := ender.end_of_hand_events(0, false)
+	_check([empty_hand[0]["points"], empty_hand[1]["points"]], [100, -10], "0-100 pays on a scoreless hand, Runaway penalizes no run")
+	var good_hand := ender.end_of_hand_events(12, true)
+	_check(good_hand.size(), 1, "0-100 stays quiet after scoring")
+	_check(good_hand[0]["points"], 100, "Runaway pays when a run scored")
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2

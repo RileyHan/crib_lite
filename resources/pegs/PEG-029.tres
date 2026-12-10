@@ -13,6 +13,7 @@ event_keys = PackedStringArray()
 script = ExtResource("1_rb2le")
 kind = 2
 value = 0.5
+duration = 1
 event_keys = PackedStringArray()
 
 [resource]

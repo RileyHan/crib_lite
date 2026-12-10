@@ -47,7 +47,7 @@ static func _fx(kind: int, value: float, category: String, extra := {}) -> Score
 
 
 # Effects per peg. Points bonuses join the event's points (so the event's Mult applies to them).
-# Pegs not listed here (001, 017, 019..021, 025..028) need rules that do not exist yet.
+# Pegs not listed here need round-level rules (001 and 025 live in ScoreLoadout.end_of_hand_events) or a UI (028).
 static func _effects(number: int) -> Array:
 	match number:
 		2: return [_fx(POINTS, 5, "fifteen")]
@@ -65,10 +65,15 @@ static func _effects(number: int) -> Array:
 		14: return [_fx(POINTS, 5, "run", {"per": ScoreEffectData.Per.EXTRA_RUN_CARDS})]
 		15: return [_fx(MULT, 2, "any", {"timing": ScoreEffectData.Timing.ONCE})]
 		16: return [_fx(MULT, 2, "pair", {"duration": RUN, "event_keys": PackedStringArray(["three_of_a_kind"])})]
+		17: return [_fx(POINTS, 10, "any", {"prev_phase_combo": true, "once_per_phase": true})]
 		18: return [_fx(MULT, 3, "any", {"last_event_only": true})]
+		19: return [_fx(MULT, 10, "any", {"once_per_phase": true, "decay_per_match": 1.0})]
+		20: return [_fx(MULT, 2, "any", {"timing": ScoreEffectData.Timing.ONCE, "scope_filter": "hand", "crib_cond": "other"})]
+		21: return [_fx(POINTS, 0, "flush", {"timing": ScoreEffectData.Timing.ONCE, "min_cards": 4, "next_hand_cards": 1})]
 		22: return [_fx(POINTS, 5, "pair", {"target": ScoreEffectData.Target.SUBSEQUENT, "duration": ScoreEffectData.Duration.TRIGGER})]
 		23: return [_fx(POINTS, 10, "fifteen", {"require_rank": 5})]
 		24: return [_fx(POINTS, 10, "pair")]
-		29: return [_fx(POINTS, 1, "any", {"scale_by_points": true}), _fx(TIMES, 0.5, "any")]
+		26: return [_fx(TIMES, 2, "any", {"hand_cond": "one_each", "duration": ScoreEffectData.Duration.TRIGGER})]
+		29: return [_fx(POINTS, 1, "any", {"scale_by_points": true}), _fx(TIMES, 0.5, "any", {"duration": ScoreEffectData.Duration.TRIGGER})]
 		30: return [_fx(MULT, 2, "pair", {"duration": RUN, "event_keys": PackedStringArray(["four_of_a_kind"])})]
 	return []

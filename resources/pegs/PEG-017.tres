@@ -3,9 +3,18 @@
 [ext_resource type="Script" path="res://scripts/scoring/score_effect_data.gd" id="1_c0kfa"]
 [ext_resource type="Script" path="res://scripts/scoring/peg_data.gd" id="2_e82mc"]
 
+[sub_resource type="Resource" id="Resource_4ge48"]
+script = ExtResource("1_c0kfa")
+kind = 0
+value = 10.0
+event_keys = PackedStringArray()
+once_per_phase = true
+prev_phase_combo = true
+
 [resource]
 script = ExtResource("2_e82mc")
 id = "PEG-017"
 display_name = "No Surprises"
 description = "(+10) points whenever the same combination is scored consecutively across all phases"
 base_price = 4
+effects = Array[ExtResource("1_c0kfa")]([SubResource("Resource_4ge48")])

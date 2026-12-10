@@ -51,6 +51,7 @@ static func score(events: Array, pegs: Array, relics: Array, context: Dictionary
 		"rng": rng,
 		"counts": {},
 		"once_done": {},
+		"next_cards": 0,
 		"base_points": base_points,
 		"last_event": events.back() if not events.is_empty() else null,
 		"facts": _facts(events, context, base_points),
@@ -59,6 +60,7 @@ static func score(events: Array, pegs: Array, relics: Array, context: Dictionary
 	}
 	var sources: Array = _sources(pegs, false)
 	sources.append_array(_sources(relics, true))
+	state.enter_phase(String(context.get("scope", "hand")))
 	var start_mult := state.ledger_mult()
 	var results: Array[Dictionary] = []
 	var final_total := 0
@@ -77,6 +79,7 @@ static func score(events: Array, pegs: Array, relics: Array, context: Dictionary
 		"steps": run["steps"],
 		"events": results,
 		"facts": run["facts"],
+		"next_hand_cards": run["next_cards"],
 	}
 
 
@@ -136,6 +139,11 @@ static func _facts(events: Array, context: Dictionary, base_points: int) -> Dict
 			if card.suit != hand_cards[0].suit:
 				same_suit = false
 	var scope: String = context.get("scope", "hand")
+	var held: Array = context.get("held_cards", [])
+	var suits: Dictionary = {}
+	for card in held:
+		suits[card.suit] = true
+	var one_each := held.size() == 4 and suits.size() == 4
 	var hand_size: int = int(context.get("hand_size", hand_cards.size() if not hand_cards.is_empty() else 5))
 	var all_contribute := scope != "pegging" and uses.size() >= hand_size
 	return {
@@ -146,6 +154,7 @@ static func _facts(events: Array, context: Dictionary, base_points: int) -> Dict
 		"run_length": run_length,
 		"base_points": base_points,
 		"same_suit": same_suit,
+		"one_each": one_each,
 		"all_contribute": all_contribute,
 		"perfect": all_contribute and multi >= 1,
 		"multi_cards": multi,
@@ -176,7 +185,7 @@ static func _hand_ok(effect: ScoreEffectData, facts: Dictionary) -> bool:
 	match effect.hand_cond:
 		"":
 			return true
-		"same_suit", "all_contribute", "perfect":
+		"same_suit", "all_contribute", "perfect", "one_each":
 			return bool(facts[effect.hand_cond])
 	return int(facts.get(effect.hand_cond, 0)) >= effect.hand_min
 
@@ -195,6 +204,10 @@ static func _event_ok(source: Dictionary, event: Dictionary, state: ScoreState, 
 	if not _hand_ok(effect, facts):
 		return false
 	if effect.requires_flag != "" and not state.active_flags.has(effect.requires_flag):
+		return false
+	if effect.prev_phase_combo and not state.prev_families.has(ScoreTable.family(event["type"])):
+		return false
+	if effect.crib_cond != "" and bool(run["context"].get("owns_crib", false)) != (effect.crib_cond == "own"):
 		return false
 	var cards: Array = event.get("cards", [])
 	if effect.exact_cards > 0 and cards.size() != effect.exact_cards:
@@ -284,6 +297,10 @@ static func _score_event(event: Dictionary, sources: Array, state: ScoreState, r
 				if once_done.has(source["key"]):
 					continue
 				once_done[source["key"]] = true
+			if effect.once_per_phase:
+				if state.phase_fired.has(source["key"]):
+					continue
+				state.phase_fired[source["key"]] = true
 			_fire(source, event, base, state, run, current, pending, applied)
 	var points_after := base + state.ledger_chips() + float(current["chips"])
 	var mult_after := state.mult_with(current["add"], current["times"])
@@ -293,6 +310,7 @@ static func _score_event(event: Dictionary, sources: Array, state: ScoreState, r
 		state.add_entry(item["entry"], item["stacks"], item["max_total"])
 	var family := ScoreTable.family(event["type"])
 	state.types_seen[family] = true
+	state.cur_families[family] = true
 	if run["context"].get("scope", "hand") != "pegging":
 		state.hand_hits[family] = true
 	state.event_number += 1
@@ -331,6 +349,9 @@ static func _fire(source: Dictionary, event: Dictionary, base: float, state: Sco
 	if effect.arms_flag != "":
 		state.pending_flags[effect.arms_flag] = true
 		return
+	if effect.next_hand_cards > 0:
+		run["next_cards"] = int(run["next_cards"]) + effect.next_hand_cards
+		return
 	var coin_factor := 1.0
 	if effect.per_coins > 0:
 		coin_factor = float(int(context.get("coins", 0)) / effect.per_coins)
@@ -363,6 +384,10 @@ static func _fire(source: Dictionary, event: Dictionary, base: float, state: Sco
 		if effect.chance < 1.0 and rng.randf() >= effect.chance:
 			continue
 		var amount := (effect.value + effect.growth * used + effect.streak_step * streak) * coin_factor * factor
+		if effect.decay_per_match > 0.0:
+			amount = maxf(amount - effect.decay_per_match * int(state.peg_matches.get(source["id"], 0)), 0.0)
+			if amount <= 0.0:
+				return
 		if effect.scale_by_points:
 			amount *= base
 		if effect.double_chance > 0.0 and rng.randf() < effect.double_chance:

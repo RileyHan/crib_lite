@@ -47,6 +47,7 @@ static func snapshot(run: RunState) -> Dictionary:
 			"scavenger": loadout.scavenger_active,
 			"protection_used": loadout.protection_used,
 			"replay_used": loadout.replay_used,
+			"peg_matches": loadout.state.peg_matches,
 			"enhanced": loadout.enhanced,
 		}
 	if run.capacity_track() != null:
@@ -101,6 +102,7 @@ static func restore(data: Dictionary, config: RunConfig, career: CareerProgressi
 		loadout.scavenger_active = bool(saved.get("scavenger", false))
 		loadout.protection_used = bool(saved.get("protection_used", false))
 		loadout.replay_used = bool(saved.get("replay_used", false))
+		loadout.state.peg_matches = (saved.get("peg_matches", {}) as Dictionary).duplicate()
 		loadout.enhanced = bool(saved.get("enhanced", false))
 	if run.capacity_track() != null:
 		run.capacity_track().from_dict(data.get("capacity", {}))

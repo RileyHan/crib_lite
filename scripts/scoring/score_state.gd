@@ -34,6 +34,14 @@ var active_flags: Dictionary = {}
 var choices: Dictionary = {}
 # Distinct combination families scored this encounter (Accountant Relic).
 var types_seen: Dictionary = {}
+# Scoring phases of the current hand: the scope being scored, the combination families of this and the previous phase,
+# and the effects that already fired in this phase.
+var phase_scope := ""
+var cur_families: Dictionary = {}
+var prev_families: Dictionary = {}
+var phase_fired: Dictionary = {}
+# Matches (encounters) completed while each peg was owned; drives effects that decay per match.
+var peg_matches: Dictionary = {}
 var event_number := 0
 var hand_number := 0
 var round_number := 0
@@ -88,6 +96,20 @@ func _clear_hand() -> void:
 	banks.clear()
 	marks.clear()
 	peg_mult_raw = 0.0
+	phase_scope = ""
+	cur_families.clear()
+	prev_families.clear()
+	phase_fired.clear()
+
+
+# Called whenever a scoring phase starts being scored; a new scope closes the previous phase.
+func enter_phase(scope: String) -> void:
+	if scope == phase_scope:
+		return
+	prev_families = cur_families
+	cur_families = {}
+	phase_fired.clear()
+	phase_scope = scope
 
 
 func end_round() -> void:

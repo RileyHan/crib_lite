@@ -20,6 +20,9 @@ var coins_provider: Callable
 var rng: RandomNumberGenerator
 # Cards of the hand being counted (including the starter); set by the round before counting so suit and "every card" conditions work.
 var hand_cards: Array = []
+# The same cards without the starter, and whether the owner holds the crib; set with hand_cards.
+var held_cards: Array = []
+var owns_crib := false
 # Persistent scoring state: active Points / Mult modifiers, lifecycle, and the scoring event log.
 # Multi carries through the current hand (pegging, the hand, then the crib) while it is hand-scoped.
 var state := ScoreState.new()
@@ -80,6 +83,8 @@ func begin_encounter() -> void:
 
 
 func end_encounter() -> void:
+	for peg in owned_pegs():
+		state.peg_matches[peg.id] = int(state.peg_matches.get(peg.id, 0)) + 1
 	state.end_encounter()
 
 
@@ -381,13 +386,34 @@ func evaluate(events: Array, scope: String) -> Dictionary:
 	if coins_provider.is_valid():
 		coins = int(coins_provider.call())
 	var enhanced_events := _apply_enhancements(events) if enhanced else {"events": events, "bonus": 0}
-	var result := ScoringEngine.score(enhanced_events["events"], pegs, relics, {"scope": scope, "coins": coins, "rng": rng, "state": state, "hand_cards": [] if scope == "pegging" else hand_cards})
+	var result := ScoringEngine.score(enhanced_events["events"], pegs, relics, {"scope": scope, "coins": coins, "rng": rng, "state": state, "hand_cards": [] if scope == "pegging" else hand_cards, "held_cards": [] if scope == "pegging" else held_cards, "owns_crib": owns_crib})
+	next_extra += int(result["next_hand_cards"])
 	result["enhance_bonus"] = enhanced_events["bonus"]
 	return result
 
 
+const ZERO_TO_HUNDRED_BONUS := 100
+const RUNAWAY_BONUS := 100
+const RUNAWAY_PENALTY := -10
+
+
+# Scoring events paid once the whole hand is finished (0-100 and Runaway). `earned` is everything the owner scored this hand.
+func end_of_hand_events(earned: int, ran_run: bool) -> Array[Dictionary]:
+	var events: Array[Dictionary] = []
+	if owns_peg("PEG-001") and earned <= 0:
+		events.append(_hand_event("0-100", ZERO_TO_HUNDRED_BONUS, "0-100: no points this hand"))
+	if owns_peg("PEG-025"):
+		events.append(_hand_event("Runaway", RUNAWAY_BONUS if ran_run else RUNAWAY_PENALTY, "Runaway: a run scored" if ran_run else "Runaway: no run scored"))
+	return events
+
+
+func _hand_event(source: String, points: int, description: String) -> Dictionary:
+	return {"type": "peg_bonus", "points": points, "cards": [] as Array[PlayingCard], "description": description, "source": source}
+
+
 # Extra scoring event for the given events, or {} when the upgrades add nothing.
 func bonus_event(events: Array, scope: String) -> Dictionary:
+	state.enter_phase(scope)
 	var scoring: Array[Dictionary] = []
 	for event in events:
 		if event["points"] > 0 and event["type"] != "chips_mult":

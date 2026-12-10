@@ -494,8 +494,26 @@ func score_show() -> Array[Dictionary]:
 		_add_result("%s hand" % id.capitalize(), id, Scoring.score_hand(hands[id].cards, cut_card), "hand", hands[id].cards + [cut_card])
 	if winner_id == "":
 		_add_result("Crib (%s)" % dealer_id, dealer_id, Scoring.score_hand(crib.cards, cut_card, true), "crib", crib.cards + [cut_card])
+	if winner_id == "":
+		_score_end_of_hand()
 	phase = Phase.DONE
 	return show_results
+
+
+# Pegs that pay out once the whole hand is finished.
+func _score_end_of_hand() -> void:
+	if loadout == null:
+		return
+	var id := loadout.owner_id
+	var ran_run := false
+	var scored: Array = show_events[id]["hand"] + show_events[id]["crib"] + (pegging.events_for(id) if pegging != null else [])
+	for event in scored:
+		if int(event.get("points", 0)) > 0 and ScoreTable.family(str(event.get("type", ""))) == "run":
+			ran_run = true
+	var earned := int(scores[id])
+	for event in loadout.end_of_hand_events(earned, ran_run):
+		_bank(id, event["points"])
+		show_results.append({"label": event["description"], "owner_id": id, "result": {"total": event["points"], "events": [event]}})
 
 
 # Returns every card to its owner's deck.
@@ -530,6 +548,8 @@ func _add_result(label: String, id: String, result: Dictionary, scope := "", han
 	if loadout != null and id == loadout.owner_id and scope != "":
 		show_events[id][scope].append_array(result["events"])
 		loadout.hand_cards = hand_cards
+		loadout.held_cards = hand_cards.slice(0, maxi(hand_cards.size() - 1, 0))
+		loadout.owns_crib = dealer_id == loadout.owner_id
 		var bonus := loadout.bonus_event(result["events"], scope)
 		if not bonus.is_empty():
 			result["events"].append(bonus)
