@@ -25,6 +25,7 @@ func set_blocked(reasons: Dictionary) -> void:
 
 func refresh() -> void:
 	for child in get_children():
+		remove_child(child)
 		child.queue_free()
 	if loadout == null:
 		return

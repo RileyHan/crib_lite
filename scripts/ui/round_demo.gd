@@ -678,7 +678,7 @@ func _refresh_tray() -> void:
 		blocked[kind] = "Not now" if between else ""
 	blocked["time_reversal"] = "" if phase == CribbageRound.Phase.PEGGING else "Only during pegging"
 	blocked["cheat"] = "" if phase == CribbageRound.Phase.DISCARD and not cutting else "Only while discarding"
-	blocked["mine_now"] = "" if phase == CribbageRound.Phase.SHOW or phase == CribbageRound.Phase.PEGGING else "Only before the show"
+	blocked["mine_now"] = "" if phase == CribbageRound.Phase.SHOW else "Only before the show"
 	blocked["ace_sleeve"] = "Not now" if encounter.is_finished() else ""
 	blocked["powered_up"] = ""
 	token_tray.set_blocked(blocked)
