@@ -47,7 +47,17 @@ func _ready() -> void:
 func _entry(row: Dictionary) -> Control:
 	var panel := PanelContainer.new()
 	var box := VBoxContainer.new()
-	panel.add_child(box)
+	var icon := ItemIcons.make_rect(row["id"], 1.5)
+	if icon != null:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 12)
+		icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		line.add_child(icon)
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(box)
+		panel.add_child(line)
+	else:
+		panel.add_child(box)
 	var head := Label.new()
 	var price: String = row["price_text"]
 	head.text = "%s  [%s]  %s%s" % [row["name"], row["rarity"], row["unlock_text"], "" if price == "" else "  -  " + price]

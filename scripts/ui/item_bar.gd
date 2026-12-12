@@ -1,11 +1,10 @@
 class_name ItemBar
 extends VBoxContainer
 
-# Thin bar of markers for the player's equipped items: a dot per peg on top, a square per token below.
+# Thin bar of item art for the player's equipped items: pegs on top, tokens below.
 # Markers flash when the loadout reports that item triggered. Hollow markers are free slots.
 
 const RARITY_COLORS := [Color("c8c8c8"), Color("5fd16f"), Color("5c9ee0"), Color("b36ae0"), Color("f0b429")]
-const MARKER_SIZE := 14.0
 const MAX_SLOT_OUTLINES := 12
 
 var loadout: ScoreLoadout
@@ -19,30 +18,30 @@ class Marker extends Control:
 	var color := Color.WHITE
 	var filled := true
 	var flash := 0.0
+	var texture: Texture2D
 
-	func _init(square: bool, marker_color: Color, is_filled: bool) -> void:
+	func _init(square: bool, marker_color: Color, is_filled: bool, art: Texture2D = null) -> void:
 		is_square = square
 		color = marker_color
 		filled = is_filled
-		custom_minimum_size = Vector2(ItemBar.MARKER_SIZE + 4, ItemBar.MARKER_SIZE + 4)
+		texture = art
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if art != null:
+			custom_minimum_size = art.get_size()
+		else:
+			custom_minimum_size = Vector2(32, 32) if square else Vector2(32, 64)
 		mouse_filter = Control.MOUSE_FILTER_PASS
 
 	func _draw() -> void:
-		var center := size / 2.0
-		var half := ItemBar.MARKER_SIZE / 2.0 * (1.0 + 0.5 * flash)
-		var draw_color := color.lerp(Color.WHITE, flash)
 		if not filled:
-			draw_color.a = 0.45
-		if is_square:
-			var rect := Rect2(center - Vector2(half, half), Vector2(half, half) * 2.0)
-			if filled:
-				draw_rect(rect, draw_color)
-			else:
-				draw_rect(rect, draw_color, false, 1.5)
-		elif filled:
-			draw_circle(center, half, draw_color)
-		else:
-			draw_arc(center, half, 0.0, TAU, 24, draw_color, 1.5)
+			draw_rect(Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color(color, 0.45), false, 1.5)
+			return
+		if texture == null:
+			draw_rect(Rect2(Vector2.ZERO, size), color.lerp(Color.WHITE, flash))
+			return
+		var grow := 4.0 * flash
+		var rect := Rect2(Vector2(-grow, -grow), size + Vector2(grow, grow) * 2.0)
+		draw_texture_rect(texture, rect, false, Color.WHITE.lerp(Color(2, 2, 2), flash))
 
 	func pulse(then_free := false) -> void:
 		flash = 1.0
@@ -54,10 +53,9 @@ class Marker extends Control:
 		if then_free:
 			tween.tween_callback(queue_free)
 
-
 func setup(score_loadout: ScoreLoadout) -> void:
 	loadout = score_loadout
-	custom_minimum_size = Vector2(26, 0)
+	custom_minimum_size = Vector2(34, 0)
 	add_theme_constant_override("separation", 10)
 	_pegs_box = _make_box()
 	_tokens_box = _make_box()
@@ -109,7 +107,7 @@ func _rebuild_slots(box: VBoxContainer, items: Array, capacity: int, square: boo
 			child.queue_free()
 	for item in items:
 		if not _markers.has(item) or not is_instance_valid(_markers[item]):
-			var marker := Marker.new(square, _color_for(item), true)
+			var marker := Marker.new(square, _color_for(item), true, ItemIcons.texture_for(item.id))
 			marker.tooltip_text = "%s\n%s" % [item.display_name, item.description]
 			box.add_child(marker)
 			_markers[item] = marker
