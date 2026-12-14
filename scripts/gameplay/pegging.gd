@@ -142,7 +142,10 @@ static func score_play(sequence: Array[PlayingCard], total: int) -> Array[Dictio
 		var tail := _tail(sequence, length)
 		if Scoring.is_run(tail):
 			var run_event := _event("run", ScoreTable.run_points(length), tail, "Run of %d" % length)
-			run_event["key"] = "run_%d" % length if length <= 5 else "run_5"
+			run_event["key"] = ScoreTable.run_key(length)
+			run_event["length"] = length
+			run_event["multiplicity"] = 1
+			run_event["base_points"] = run_event["points"]
 			events.append(run_event)
 			break
 	return events

@@ -23,6 +23,9 @@ static func score_hand(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool
 # Scores the cards exactly as they currently read, without resolving jokers.
 static func score_plain(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool = false) -> Dictionary:
 	var events: Array[Dictionary] = []
+	if _with_cut(hand, cut).size() > ScoreTable.MAX_SCORING_CARDS:
+		push_warning("Cannot score more than %d cards." % ScoreTable.MAX_SCORING_CARDS)
+		return {"total": 0, "events": events, "error": "too_many_cards"}
 	for scorer in scorers():
 		events.append_array(scorer.call(hand, cut, is_crib))
 	var total := 0
@@ -51,33 +54,32 @@ static func fifteens(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool 
 
 static func pairs(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool = false) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	var cards := _with_cut(hand, cut)
-	var in_run: Array = _run_info(cards).get("ranks", [])
 	var by_rank: Dictionary = {}
-	for card in cards:
+	for card in _with_cut(hand, cut):
 		if not by_rank.has(card.rank):
 			by_rank[card.rank] = []
 		by_rank[card.rank].append(card)
+	var ranks: Array = by_rank.keys()
+	ranks.sort()
 	var pair_groups: Array = []
-	var triple: Array = []
-	for rank in by_rank:
-		if in_run.has(rank) and by_rank[rank].size() > 1:
-			continue
+	var triples: Array = []
+	for rank in ranks:
 		var group: Array = by_rank[rank]
 		match group.size():
 			2:
 				pair_groups.append(group)
 			3:
-				triple = group
+				triples.append(group)
 			4:
 				events.append(_table_event("four_of_a_kind", "four_of_a_kind", group))
-	if not triple.is_empty() and pair_groups.size() == 1:
-		var house: Array = triple.duplicate()
-		house.append_array(pair_groups[0])
+	# Pairs are scored on their own, independently of any run the same cards also form.
+	if not triples.is_empty() and triples.size() + pair_groups.size() > 1:
+		var house: Array = (triples.pop_back() as Array).duplicate()
+		house.append_array(pair_groups.pop_back() if not pair_groups.is_empty() else triples.pop_back())
 		events.append(_table_event("full_house", "full_house", house))
-	elif not triple.is_empty():
-		events.append(_table_event("three_of_a_kind", "three_of_a_kind", triple))
-	elif pair_groups.size() == 1:
+	for group in triples:
+		events.append(_table_event("three_of_a_kind", "three_of_a_kind", group))
+	if pair_groups.size() == 1:
 		events.append(_table_event("pair", "pair", pair_groups[0]))
 	elif pair_groups.size() >= 2:
 		var all_cards: Array = []
@@ -87,18 +89,29 @@ static func pairs(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool = f
 	return events
 
 
-# Runs score as one event: the table value covers the duplicated cards of a double or triple run.
+# Every maximal sequence of three or more consecutive ranks is one event. Its Points are the run length's table value
+# times its multiplicity (the product of how many cards share each rank). "multiplicity" is kept separate from the
+# base Mult; "base_points" is the table value before multiplicity.
 static func runs(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool = false) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	var info := _run_info(_with_cut(hand, cut))
-	if info.is_empty():
-		return events
-	var length: int = info["length"]
-	var multiplicity: int = info["multiplicity"]
-	events.append(_table_event("run", ScoreTable.run_key(length, multiplicity), info["cards"]))
+	for info in run_groups(_with_cut(hand, cut)):
+		var key := ScoreTable.run_key(info["length"])
+		var multiplicity: int = info["multiplicity"]
+		var event := _table_event("run", key, info["cards"])
+		event["length"] = info["length"]
+		event["multiplicity"] = multiplicity
+		event["base_points"] = event["points"]
+		event["points"] = int(event["points"]) * multiplicity
+		if multiplicity > 1:
+			event["description"] = "%s x%d" % [event["description"], multiplicity]
+		if multiplicity > 4:
+			event["high_multiplicity"] = true
+			push_warning("Run multiplicity x%d is above the documented x4; review balance." % multiplicity)
+		events.append(event)
 	return events
 
 
+# A flush needs every held card in one suit; the cut joins it when it matches. Its size picks the table entry (4-7).
 static func flush(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool = false) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if hand.size() < 4:
@@ -118,9 +131,9 @@ static func flush(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool = fa
 			if cut.suits().has(s):
 				cut_matches = true
 	if cut_matches:
-		events.append(_table_event("flush", "five_flush", _with_cut(hand, cut)))
+		events.append(_table_event("flush", ScoreTable.flush_key(hand.size() + 1), _with_cut(hand, cut)))
 	elif not is_crib:
-		events.append(_table_event("flush", "four_flush", hand))
+		events.append(_table_event("flush", ScoreTable.flush_key(hand.size()), hand))
 	return events
 
 
@@ -134,28 +147,29 @@ static func nobs(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool = fa
 	return events
 
 
-# Longest run among the cards: {length, ranks, multiplicity, cards}; empty when there is none.
-static func _run_info(cards: Array[PlayingCard]) -> Dictionary:
+# Maximal runs among the cards, lowest first: [{length, ranks, multiplicity, cards}].
+static func run_groups(cards: Array[PlayingCard]) -> Array[Dictionary]:
 	var counts: Dictionary = {}
 	for card in cards:
 		counts[card.rank] = int(counts.get(card.rank, 0)) + 1
-	for length in range(5, 2, -1):
-		for start in range(1, 14 - length + 1):
-			var ranks: Array = []
+	var groups: Array[Dictionary] = []
+	var ranks: Array = []
+	for rank in range(1, 15):
+		if counts.has(rank):
+			ranks.append(rank)
+			continue
+		if ranks.size() >= ScoreTable.MIN_RUN:
 			var multiplicity := 1
-			for rank in range(start, start + length):
-				if not counts.has(rank):
-					multiplicity = 0
-					break
-				ranks.append(rank)
-				multiplicity *= int(counts[rank])
-			if multiplicity > 0:
-				var run_cards: Array[PlayingCard] = []
-				for card in cards:
-					if ranks.has(card.rank):
-						run_cards.append(card)
-				return {"length": length, "ranks": ranks, "multiplicity": multiplicity, "cards": run_cards}
-	return {}
+			var run_cards: Array[PlayingCard] = []
+			for run_rank in ranks:
+				multiplicity *= int(counts[run_rank])
+			for card in cards:
+				if ranks.has(card.rank):
+					run_cards.append(card)
+			groups.append({"length": ranks.size(), "ranks": ranks.duplicate(), "multiplicity": multiplicity, "cards": run_cards})
+		ranks.clear()
+	return groups
+
 
 static func is_run(cards: Array[PlayingCard]) -> bool:
 	if cards.size() < 3:

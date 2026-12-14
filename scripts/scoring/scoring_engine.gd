@@ -114,7 +114,7 @@ static func _facts(events: Array, context: Dictionary, base_points: int) -> Dict
 			"run":
 				runs += ScoreTable.units(key)
 				run_length = maxi(run_length, _distinct_ranks(event.get("cards", [])))
-		if key == "five_flush":
+		if key in ["five_flush", "six_flush", "seven_flush"]:
 			has_five_flush = true
 		var seen: Dictionary = {}
 		for card in event.get("cards", []):
@@ -335,6 +335,10 @@ static func _score_event(event: Dictionary, sources: Array, state: ScoreState, r
 		"final_score": final_score,
 		"encounter_score": state.encounter_score,
 	}
+	if event.has("multiplicity"):
+		entry["run_length"] = event.get("length", 0)
+		entry["multiplicity"] = event["multiplicity"]
+		entry["run_base_points"] = event.get("base_points", event["points"])
 	state.log.append(entry)
 	return entry
 

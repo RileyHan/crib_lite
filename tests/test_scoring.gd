@@ -50,7 +50,7 @@ func _initialize() -> void:
 	_check(_score([[3, C], [4, D], [5, H], [9, S]], [13, C]), 30, "run of three plus fifteen")
 	_check(_score([[3, C], [4, D], [5, H], [6, S]], [13, C]), 55 + 10 + 10, "run of four plus fifteens")
 	_check(_score([[2, C], [3, D], [4, H], [5, S]], [6, C]), 105, "run of five plus fifteens")
-	_check(_score([[3, C], [3, D], [4, H], [5, S]], [13, C]), 25 + 10 + 10, "double run")
+	_check(_score([[3, C], [3, D], [4, H], [5, S]], [13, C]), 40 + 15 + 10 + 10, "double run (x2) plus its own pair and fifteens")
 	_check(_score([[2, C], [4, C], [6, C], [8, C]], [13, D]), 30, "four-card flush plus fifteens")
 	_check(_score([[2, C], [4, C], [6, C], [8, C]], [13, C]), 70, "five-card flush")
 	_check(_score([[2, C], [4, C], [6, C], [8, C]], [13, D], true), 0, "crib needs five-card flush")

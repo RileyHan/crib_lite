@@ -50,33 +50,26 @@ func _initialize() -> void:
 
 
 func _test_table() -> void:
-	var expected := {"fifteen": 10, "pair": 15, "run_3": 20, "double_run_3": 25, "nobs": 20, "two_pairs": 25, "four_flush": 30, "three_of_a_kind": 45, "run_4": 55, "double_run_4": 60, "double_double_run": 65, "five_flush": 70, "run_5": 85, "full_house": 95, "triple_run_3": 110, "four_of_a_kind": 175}
+	var expected := {"fifteen": 10, "pair": 15, "run_3": 20, "nobs": 20, "two_pairs": 25, "four_flush": 30, "three_of_a_kind": 45, "run_4": 55, "five_flush": 70, "run_5": 85, "full_house": 95, "run_6": 130, "six_flush": 140, "four_of_a_kind": 175, "run_7": 200, "seven_flush": 300}
 	for key in expected:
 		_check(ScoreTable.points(key), expected[key], "base points %s" % key)
 	_check(ScoreTable.TABLE.size(), 16, "sixteen combinations")
 	_check(ScoreTable.is_valid_in("nobs", "pegging"), false, "nobs is counting only")
 	_check(ScoreTable.is_valid_in("five_flush", "pegging"), false, "flushes are counting only")
 	_check(ScoreTable.is_valid_in("fifteen", "pegging"), true, "fifteens score while pegging")
-	_check(ScoreTable.run_key(3, 2), "double_run_3", "double run key")
-	_check(ScoreTable.run_points(7), 85 + 20, "pegging run longer than five")
-	# Hands produce table points and keys.
+	_check(ScoreTable.run_points(7), 200, "pegging run of seven")
+	# Hands produce table points and keys; a double run is the run of 3 value times its multiplicity.
 	var cards: Array[PlayingCard] = []
 	for spec in [[3, PlayingCard.Suit.CLUBS], [3, PlayingCard.Suit.DIAMONDS], [4, PlayingCard.Suit.HEARTS], [5, PlayingCard.Suit.SPADES]]:
 		cards.append(PlayingCard.new(spec[0], spec[1], "p"))
 	var cut := PlayingCard.new(13, PlayingCard.Suit.CLUBS, "p")
-	var keys: Array[String] = []
+	var run_event := {}
 	for event in Scoring.score_hand(cards, cut)["events"]:
-		keys.append(event["key"])
-	_check(keys.has("double_run_3"), true, "double run uses table key")
-	var triple: Array[PlayingCard] = []
-	for spec in [[3, PlayingCard.Suit.CLUBS], [3, PlayingCard.Suit.DIAMONDS], [3, PlayingCard.Suit.HEARTS], [4, PlayingCard.Suit.SPADES]]:
-		triple.append(PlayingCard.new(spec[0], spec[1], "p"))
-	var events: Array = Scoring.score_hand(triple, PlayingCard.new(5, PlayingCard.Suit.CLUBS, "p"))["events"]
-	var run_points := 0
-	for event in events:
 		if event["type"] == "run":
-			run_points = event["points"]
-	_check(run_points, 110, "triple run of 3 scores 110")
+			run_event = event
+	_check(run_event["key"], "run_3", "double run keeps the run of 3 key")
+	_check(run_event["points"], 40, "double run of 3 scores 40")
+	_check(run_event["multiplicity"], 2, "double run multiplicity")
 
 
 func _test_current_vs_subsequent() -> void:
