@@ -2,27 +2,27 @@ class_name ScoreTable
 extends RefCounted
 
 # Centralized, authoritative base scoring table. Every base Points value and combination rarity lives
-# here; nothing else in the game hardcodes them. "chance" is the developer's design estimate (informational).
+# here; nothing else in the game hardcodes them. "prob" is the tracker's chance of the combination with 5, 6 and 7 scoring cards (-1.0 = not possible); it is reference data only and never used to score.
 # Combination rarity is separate from Peg rarity.
 # phases: "pegging" and/or "counting" - a combination is only valid in the phases listed.
 
 const TABLE := {
-	"fifteen": {"name": "Fifteen", "points": 10, "rarity": "Common", "chance": 0.818, "phases": ["pegging", "counting"]},
-	"pair": {"name": "Pair", "points": 15, "rarity": "Common", "chance": 0.341, "phases": ["pegging", "counting"]},
-	"run_3": {"name": "Run of 3", "points": 20, "rarity": "Common", "chance": 0.159, "phases": ["pegging", "counting"]},
-	"nobs": {"name": "Nobs", "points": 20, "rarity": "Uncommon", "chance": 0.079, "phases": ["counting"]},
-	"two_pairs": {"name": "Two Pairs", "points": 25, "rarity": "Uncommon", "chance": 0.097, "phases": ["counting"]},
-	"four_flush": {"name": "Four-card flush", "points": 30, "rarity": "Uncommon", "chance": 0.058, "phases": ["counting"]},
-	"three_of_a_kind": {"name": "Three of a kind", "points": 45, "rarity": "Uncommon", "chance": 0.048, "phases": ["pegging", "counting"]},
-	"run_4": {"name": "Run of 4", "points": 55, "rarity": "Uncommon", "chance": 0.052, "phases": ["pegging", "counting"]},
-	"five_flush": {"name": "Five-card flush", "points": 70, "rarity": "Rare", "chance": 0.013, "phases": ["counting"]},
-	"run_5": {"name": "Run of 5", "points": 85, "rarity": "Epic", "chance": 0.009, "phases": ["pegging", "counting"]},
-	"full_house": {"name": "Full house", "points": 95, "rarity": "Epic", "chance": 0.008, "phases": ["counting"]},
-	"run_6": {"name": "Run of 6", "points": 130, "rarity": "Epic", "chance": 0.0, "phases": ["pegging", "counting"]},
-	"six_flush": {"name": "Six-card flush", "points": 140, "rarity": "Epic", "chance": 0.0, "phases": ["counting"]},
-	"four_of_a_kind": {"name": "Four of a kind", "points": 175, "rarity": "Legendary", "chance": 0.0015, "phases": ["pegging", "counting"]},
-	"run_7": {"name": "Run of 7", "points": 200, "rarity": "Legendary", "chance": 0.0, "phases": ["pegging", "counting"]},
-	"seven_flush": {"name": "Seven-card flush", "points": 300, "rarity": "Legendary", "chance": 0.0, "phases": ["counting"]},
+	"fifteen": {"name": "Fifteen", "points": 10, "rarity": "Common", "prob": [0.6768, 0.8095, 0.8923], "phases": ["pegging", "counting"]},
+	"pair": {"name": "Pair", "points": 15, "rarity": "Common", "prob": [0.4226, 0.4855, 0.4728], "phases": ["pegging", "counting"]},
+	"run_3": {"name": "Run of 3", "points": 20, "rarity": "Common", "prob": [0.1835, 0.2721, 0.3465], "phases": ["pegging", "counting"]},
+	"nobs": {"name": "Nobs", "points": 20, "rarity": "Uncommon", "prob": [0.0769, 0.0962, 0.1154], "phases": ["counting"]},
+	"two_pairs": {"name": "Two Pairs", "points": 25, "rarity": "Uncommon", "prob": [0.0475, 0.1244, 0.2401], "phases": ["counting"]},
+	"four_flush": {"name": "Four-card flush", "points": 30, "rarity": "Uncommon", "prob": [0.0429, 0.1041, 0.1954], "phases": ["counting"]},
+	"three_of_a_kind": {"name": "Three of a kind", "points": 45, "rarity": "Uncommon", "prob": [0.0211, 0.036, 0.0493], "phases": ["pegging", "counting"]},
+	"run_4": {"name": "Run of 4", "points": 55, "rarity": "Uncommon", "prob": [0.0343, 0.0744, 0.1255], "phases": ["pegging", "counting"]},
+	"five_flush": {"name": "Five-card flush", "points": 70, "rarity": "Rare", "prob": [0.00198, 0.00986, 0.02851], "phases": ["counting"]},
+	"run_5": {"name": "Run of 5", "points": 85, "rarity": "Epic", "prob": [0.00355, 0.01466, 0.03533], "phases": ["pegging", "counting"]},
+	"full_house": {"name": "Full house", "points": 95, "rarity": "Epic", "prob": [0.00144, 0.00815, 0.02596], "phases": ["counting"]},
+	"run_6": {"name": "Run of 6", "points": 130, "rarity": "Epic", "prob": [-1.0, 0.00161, 0.00735], "phases": ["pegging", "counting"]},
+	"six_flush": {"name": "Six-card flush", "points": 140, "rarity": "Epic", "prob": [-1.0, 0.000337, 0.002], "phases": ["counting"]},
+	"four_of_a_kind": {"name": "Four of a kind", "points": 175, "rarity": "Legendary", "prob": [0.00024, 0.00067, 0.00137], "phases": ["pegging", "counting"]},
+	"run_7": {"name": "Run of 7", "points": 200, "rarity": "Legendary", "prob": [-1.0, -1.0, 0.000857], "phases": ["pegging", "counting"]},
+	"seven_flush": {"name": "Seven-card flush", "points": 300, "rarity": "Legendary", "prob": [-1.0, -1.0, 0.000051], "phases": ["counting"]},
 }
 
 # Pegging-only events that are not part of the combination table.

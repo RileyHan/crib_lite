@@ -111,29 +111,28 @@ static func runs(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool = fa
 	return events
 
 
-# A flush needs every held card in one suit; the cut joins it when it matches. Its size picks the table entry (4-7).
+# Counting flush: four or more held cards in one suit score; the cut joins the flush when it matches, and a
+# mismatched cut does not spoil it. The crib is stricter: every crib card and the cut must share the suit.
 static func flush(hand: Array[PlayingCard], cut: PlayingCard, is_crib: bool = false) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if hand.size() < 4:
 		return events
-	var shared: Array[int] = hand[0].suits()
-	for card in hand:
-		var still: Array[int] = []
-		for s in shared:
-			if card.suits().has(s):
-				still.append(s)
-		shared = still
-		if shared.is_empty():
-			return events
-	var cut_matches := false
-	if cut != null:
-		for s in shared:
-			if cut.suits().has(s):
-				cut_matches = true
-	if cut_matches:
-		events.append(_table_event("flush", ScoreTable.flush_key(hand.size() + 1), _with_cut(hand, cut)))
-	elif not is_crib:
-		events.append(_table_event("flush", ScoreTable.flush_key(hand.size()), hand))
+	var best: Array[PlayingCard] = []
+	for suit in [PlayingCard.Suit.CLUBS, PlayingCard.Suit.DIAMONDS, PlayingCard.Suit.HEARTS, PlayingCard.Suit.SPADES]:
+		var matching: Array[PlayingCard] = []
+		for card in hand:
+			if card.suits().has(suit):
+				matching.append(card)
+		if matching.size() < 4 or (is_crib and matching.size() != hand.size()):
+			continue
+		if cut != null and cut.suits().has(suit):
+			matching.append(cut)
+		elif is_crib:
+			continue
+		if matching.size() > best.size():
+			best = matching
+	if not best.is_empty():
+		events.append(_table_event("flush", ScoreTable.flush_key(best.size()), best))
 	return events
 
 

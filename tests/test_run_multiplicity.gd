@@ -102,6 +102,14 @@ func _test_flushes() -> void:
 		four.append(PlayingCard.new(rank, PlayingCard.Suit.HEARTS, "p"))
 	_check(_events(Scoring.score_plain(four, PlayingCard.new(13, PlayingCard.Suit.CLUBS, "p")), "flush")[0]["key"], "four_flush", "four-card flush without the cut")
 	_check(_events(Scoring.score_plain(four, PlayingCard.new(13, PlayingCard.Suit.CLUBS, "p"), true), "flush").size(), 0, "crib needs the cut")
+	# Four suited held cards still flush when one held card or the cut is an outlier.
+	var outlier: Array[PlayingCard] = four.duplicate()
+	outlier.append(PlayingCard.new(9, PlayingCard.Suit.SPADES, "p"))
+	_check(_events(Scoring.score_plain(outlier, PlayingCard.new(13, PlayingCard.Suit.CLUBS, "p")), "flush")[0]["key"], "four_flush", "4 of 5 held cards flush")
+	_check(_events(Scoring.score_plain(outlier, PlayingCard.new(13, PlayingCard.Suit.HEARTS, "p")), "flush")[0]["key"], "five_flush", "matching cut joins the flush")
+	var three: Array[PlayingCard] = four.slice(0, 3)
+	three.append(PlayingCard.new(9, PlayingCard.Suit.SPADES, "p"))
+	_check(_events(Scoring.score_plain(three, PlayingCard.new(13, PlayingCard.Suit.HEARTS, "p")), "flush").size(), 0, "three held plus the cut is not a flush")
 
 
 func _test_collection_limit() -> void:
