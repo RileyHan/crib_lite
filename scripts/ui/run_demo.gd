@@ -186,10 +186,10 @@ func _refresh() -> void:
 		RunState.Phase.STARTER_RELIC:
 			_add_label("Choose your relic. You keep it for the whole run and cannot sell or replace it:")
 			for relic in run.starter_relic_offer:
-				_shop_button("%s [%s]\n%s" % [relic.display_name, _rarity_name(relic), relic.description], Color("8a5cc8"), _choose_starter_relic.bind(relic))
+				_icon_button(_shop_button("%s [%s]\n%s" % [relic.display_name, _rarity_name(relic), relic.description], Color("8a5cc8"), _choose_starter_relic.bind(relic)), relic)
 		RunState.Phase.STARTER_PEG:
 			for peg in run.starter_peg_offer:
-				_shop_button("%s [%s]\n%s" % [peg.display_name, _rarity_name(peg), peg.description], Color("2e9e4f"), _choose_starter_peg.bind(peg))
+				_icon_button(_shop_button("%s [%s]\n%s" % [peg.display_name, _rarity_name(peg), peg.description], Color("2e9e4f"), _choose_starter_peg.bind(peg)), peg)
 		RunState.Phase.SELECTING:
 			_add_label("Beat The Skunk to clear the round. Skipping a blind pays a small bonus instead of the full reward.")
 			_build_blinds()
@@ -334,7 +334,9 @@ func _build_shop() -> void:
 		for item in shop.offers:
 			if (item is TokenData) == section[1]:
 				var text := "Buy %s: %s [%s]\n%s  -  $%d" % [UpgradeShop.kind_of(item), item.display_name, _rarity_name(item), item.description, shop.price_of(item)]
-				_shop_button(text, Color("2e9e4f"), _buy.bind(item)).disabled = not shop.can_buy(item)
+				var buy_button := _shop_button(text, Color("2e9e4f"), _buy.bind(item))
+				ItemIcons.apply_to_button(buy_button, item.id)
+				buy_button.disabled = not shop.can_buy(item)
 				shown += 1
 		if shown == 0:
 			_add_label("Sold out.")
@@ -343,7 +345,9 @@ func _build_shop() -> void:
 	owned.append_array(run.loadout.pegs)
 	for item in owned:
 		var text := "Sell %s: %s  -  +$%d" % [UpgradeShop.kind_of(item), item.display_name, shop.sell_price_of(item)]
-		_shop_button(text, Color("e07b1a"), _sell.bind(item)).disabled = not shop.can_sell(item)
+		var sell_button := _shop_button(text, Color("e07b1a"), _sell.bind(item))
+		ItemIcons.apply_to_button(sell_button, item.id)
+		sell_button.disabled = not shop.can_sell(item)
 	_shop_button("Leave shop", Color("c0392b"), _leave_shop)
 
 
@@ -362,6 +366,11 @@ func _shop_button(text: String, color: Color, callback: Callable) -> Button:
 	off.bg_color = color.darkened(0.55)
 	off.set_corner_radius_all(6)
 	button.add_theme_stylebox_override("disabled", off)
+	return button
+
+
+func _icon_button(button: Button, item: Resource) -> Button:
+	ItemIcons.apply_to_button(button, item.id)
 	return button
 
 

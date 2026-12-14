@@ -70,6 +70,7 @@ func _build_relics() -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.disabled = not choices["manual"]
+		ItemIcons.apply_to_button(button, row["id"])
 		button.pressed.connect(_pick_relic.bind(row["id"]))
 		_root.add_child(button)
 
