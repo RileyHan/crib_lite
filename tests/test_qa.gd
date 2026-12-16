@@ -39,7 +39,7 @@ func _initialize() -> void:
 	_check(snap["encounter"]["active"], false, "no encounter yet")
 
 	var encounter := run.select_encounter(run.available_encounters()[0])
-	_check(QAState.snapshot(run)["encounter"]["hand_limit"], default_hands + config.first_stage_bonus_hands + 1, "default hands plus Stage 1 bonus hands and Please Try Again only")
+	_check(QAState.snapshot(run)["encounter"]["hand_limit"], default_hands + 1, "default hands plus Please Try Again only")
 	var log := QAEncounterLog.new(run, encounter)
 	var hand_round := encounter.start_hand()
 	_check(QAState.snapshot(run)["encounter"]["round"]["hand"].size(), hand_round.hands["player"].size(), "snapshot exposes the hand")

@@ -140,10 +140,10 @@ func _test_run() -> void:
 	_check(by_id["casual"].target_score < by_id["regular"].target_score, true, "Casual Player target is lower than Card Room Regular")
 	var later := config.build_stage(1, rng)
 	var first_boss: EncounterData = easy_stage["boss"]
-	_check(by_id["regular"].hand_limit, config.regular_templates[1].hand_limit + config.first_stage_bonus_hands, "stage 1 regular gets the bonus hands")
-	_check(first_boss.hand_limit, config.boss_templates[0].hand_limit, "stage 1 boss gets no bonus hands")
+	_check(by_id["regular"].hand_limit, config.regular_templates[1].hand_limit, "stage 1 regular keeps the standard hands")
+	_check(first_boss.hand_limit, config.boss_templates[0].hand_limit, "stage 1 boss keeps the standard hands")
 	_check(first_boss.target_score > by_id["regular"].target_score, true, "stage 1 boss stays harder than the regulars")
-	_check(later["regular"][0].hand_limit, config.regular_templates[0].hand_limit, "later stages get no bonus hands")
+	_check(later["regular"][0].hand_limit, config.regular_templates[0].hand_limit, "later stages keep the standard hands")
 	_check(later["regular"][0].target_score > by_id["regular"].target_score, true, "stage 2 targets exceed stage 1")
 	_check(by_id["casual"].opponent_profile.id, "easy", "Casual Player faces the easy profile")
 	_check(by_id["regular"].opponent_profile.id, "normal", "Card Room Regular faces a stronger profile")

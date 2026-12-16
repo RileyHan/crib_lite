@@ -34,8 +34,6 @@ extends Resource
 @export var first_stage_target_mult := 1.0
 # Chips x Mult mode: multiplier applied to the Stage 1 boss target only, instead of first_stage_target_mult.
 @export var first_stage_boss_target_mult := 1.0
-# Chips x Mult mode: extra hands on Stage 1 regular encounters only (never the boss), to ease players in.
-@export var first_stage_bonus_hands := 0
 @export var starting_pegs: Array[PegData] = []
 @export var starting_relics: Array[RelicData] = []
 # In Chips x Mult mode the player picks one of this many starting pegs (Common/Uncommon from the peg pool).
@@ -144,7 +142,6 @@ func _scaled(template: EncounterData, stage_index: int, tier_offset: int) -> Enc
 				data.target_score = roundi(float(data.target_score) * first_stage_boss_target_mult)
 			else:
 				data.target_score = roundi(float(data.target_score) * first_stage_target_mult)
-				data.hand_limit += first_stage_bonus_hands
 		data.player_head_start = 0
 	var profile := profile_for_stage(stage_index, tier_offset + template.ai_tier_offset)
 	if profile != null:

@@ -89,7 +89,6 @@ score_scale = 12
 target_growth_pct = 0.2
 first_stage_target_mult = 0.6
 first_stage_boss_target_mult = 0.68
-first_stage_bonus_hands = 1
 starting_relics = Array[ExtResource("77_c3ohg")]([ExtResource("58_qpwf4")])
 starter_peg_choices = 0
 peg_pool = Array[ExtResource("4_bbbty")]([ExtResource("5_b4n6y"), ExtResource("6_v5b7p"), ExtResource("7_lsv6v"), ExtResource("8_xrpxj"), ExtResource("9_t8anx"), ExtResource("10_sn303"), ExtResource("11_1e80n"), ExtResource("12_de1j8"), ExtResource("13_hul5d"), ExtResource("14_bbbty"), ExtResource("15_vub5v"), ExtResource("16_6ip47"), ExtResource("17_gbv0w"), ExtResource("18_m74e0"), ExtResource("19_g6ng7"), ExtResource("20_076hm"), ExtResource("21_mjay3"), ExtResource("22_juuy0"), ExtResource("23_30bsp"), ExtResource("24_wwssk"), ExtResource("25_6n4il"), ExtResource("26_lxv6w"), ExtResource("27_a85iv"), ExtResource("28_v3mbw"), ExtResource("29_xbqq6"), ExtResource("30_gdlgm"), ExtResource("31_vg5id"), ExtResource("32_tgdel"), ExtResource("33_4f72k"), ExtResource("34_5sjs0")])
