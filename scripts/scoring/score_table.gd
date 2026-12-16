@@ -35,15 +35,13 @@ const MAX_SCORING_CARDS := 7
 const MIN_RUN := 3
 const MAX_RUN := 7
 
-# Run multiplicity: a run's Points are multiplied by how many ways its cards can form it
-# (the product of how many cards share each rank in the run).
+# Run multiplicity, from the tracker's Multiplicity sheet: a run's Points are multiplied by how many cards
+# duplicate its ranks (Single 3-4-5, Double 3-3-4-5, Triple 3-3-3-4-5, Quadruple 3-3-3-3-4-5).
 const RUN_MULTIPLICITIES := [
 	["Single", 1],
 	["Double", 2],
 	["Triple", 3],
-	["Double-double", 4],
 	["Quadruple", 4],
-	["Triple-double", 6],
 ]
 
 # Every combination has a base Mult of 1 in the item tracker's scoring table.
