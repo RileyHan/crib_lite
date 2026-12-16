@@ -114,6 +114,8 @@ func _build_scoreboard() -> void:
 	player_title.text = "Player"
 	board.add_child(player_title)
 	sb_total = _scoreboard_label(18, Color("ffd54a"))
+	sb_total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sb_total.custom_minimum_size = Vector2(0, 48)
 	var pm := HBoxContainer.new()
 	pm.add_theme_constant_override("separation", 6)
 	sb_points = _scoreboard_pill(Color("1f7fe0"))
@@ -181,14 +183,36 @@ func _set_points_multi(points: float, multi: float) -> void:
 func _animate_breakdown(breakdown: Dictionary) -> void:
 	sb_total.text = ""
 	for entry in breakdown["events"]:
-		_set_points_multi(entry["base_points"], entry["mult_before"])
-		sb_total.text = entry["name"]
-		await _pause(0.35)
+		var points: float = entry["points_before"]
+		var multi: float = entry["mult_before"]
+		_set_points_multi(points, multi)
+		sb_total.text = "%s %s x %s" % [entry["name"], ScoreLoadout._format(points), ScoreLoadout._format(multi)]
+		await _pause(0.45)
+		for effect in entry["effects"]:
+			# Every activation pulses its peg, token or relic and shows what it changed.
+			if encounter != null and encounter.loadout != null:
+				encounter.loadout.item_triggered.emit(str(effect["source_id"]))
+			var caption := str(effect["source_name"])
+			if effect["applies_to"] == "current":
+				match effect["kind_name"]:
+					"points":
+						points += effect["value"]
+						caption += " +%s" % ScoreLoadout._format(effect["value"])
+					"add_mult":
+						multi += effect["value"]
+						caption += " +%s mult" % ScoreLoadout._format(effect["value"])
+					"times_mult":
+						multi *= effect["value"]
+						caption += " x%s mult" % ScoreLoadout._format(effect["value"])
+				_set_points_multi(points, multi)
+			else:
+				caption += " (later)"
+			sb_total.text = "%s: %s x %s" % [caption, ScoreLoadout._format(points), ScoreLoadout._format(multi)]
+			await _pause(0.55)
 		if not entry["effects"].is_empty():
 			_set_points_multi(entry["points_after"], entry["mult_after"])
-			await _pause(0.45)
 		sb_total.text = "%s: %d" % [entry["name"], entry["final_score"]]
-		await _pause(0.3)
+		await _pause(0.4)
 	sb_total.text = "Total %d" % breakdown["final_score"]
 	await _pause(0.7)
 
