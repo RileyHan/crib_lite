@@ -198,10 +198,11 @@ func _pause(seconds: float) -> void:
 
 
 # Flashes a message in the middle of the screen, then fades it out.
-func _show_banner(text: String, hold := 1.4) -> void:
+func _show_banner(text: String, hold := 1.4, color := Color("ffd54a")) -> void:
 	if pace <= 0.0:
 		return
 	banner.text = text
+	banner.add_theme_color_override("font_color", color)
 	if banner_tween != null:
 		banner_tween.kill()
 	banner.modulate.a = 1.0
@@ -509,11 +510,18 @@ func _finish_round() -> void:
 			action_button.text = "Continue" if embedded else "Retry (cost %d)" % encounter.retry_cost()
 			_log("[b][color=red]You lost the encounter.[/color][/b]")
 			_update_status("You lost the encounter.")
+			await _show_banner("DEFEAT\n%s" % _loss_reason(), 2.4, Color("e5484d"))
 		_:
 			action_button.text = "Next Hand"
 			_update_status("Hand complete. Dealer swaps next hand.")
 	action_button.disabled = false
 	busy = false
+
+
+func _loss_reason() -> String:
+	if encounter.totals[CribbageRound.OPPONENT_ID] >= encounter.target_score():
+		return "Opponent reached the target"
+	return "Out of hands"
 
 
 func _refresh_table(reveal := false) -> void:
@@ -577,13 +585,14 @@ func _update_scores() -> void:
 		score_labels[id].text = text
 
 
-const ROW_MAX_WIDTH := 560.0
+const ROW_MAX_WIDTH := 540.0
 const ROW_CARD_WIDTH := 96.0
 const ROW_DEFAULT_SEPARATION := 8
 
 
 func _fill_row(row: HBoxContainer, cards: Array[PlayingCard], face_down: bool, clickable: bool, compact := false) -> void:
 	for child in row.get_children():
+		row.remove_child(child)
 		child.queue_free()
 	if not compact and row.size_flags_horizontal & Control.SIZE_EXPAND != 0:
 		# A full hand overlaps slightly so the row never pushes the side panels off screen.

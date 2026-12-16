@@ -31,6 +31,10 @@ func _initialize() -> void:
 	scene._on_action_button_pressed()
 	await process_frame
 	assert(scene.round_state.phase == CribbageRound.Phase.DISCARD, "Next hand should start")
+	assert(scene._loss_reason() == "Out of hands", "Falling short reports running out of hands")
+	scene.encounter.totals[CribbageRound.OPPONENT_ID] = scene.encounter.target_score()
+	assert(scene._loss_reason() == "Opponent reached the target", "Opponent reaching the target is reported")
+	scene.encounter.totals[CribbageRound.OPPONENT_ID] = 0
 	await process_frame
 	assert(scene.player_row.get_child_count() >= 5, "Dealt hand should be shown")
 	assert(scene.get_node("Root").get_combined_minimum_size().x <= 1280.0, "A full hand must not widen the layout past the window")
