@@ -43,7 +43,6 @@ var round_banked := false
 var hand_pegging := {CribbageRound.PLAYER_ID: 0, CribbageRound.OPPONENT_ID: 0}
 var banner: Label
 var banner_tween: Tween
-var sb_round: Label
 var sb_points: Label
 var sb_multi: Label
 var sb_total: Label
@@ -96,7 +95,6 @@ func _build_scoreboard() -> void:
 	var box: VBoxContainer = $Root/LogPanel/LogBox
 	var board := VBoxContainer.new()
 	board.add_theme_constant_override("separation", 6)
-	sb_round = _scoreboard_label(26, Color.WHITE)
 	sb_total = _scoreboard_label(18, Color("ffd54a"))
 	var pm := HBoxContainer.new()
 	pm.add_theme_constant_override("separation", 6)
@@ -108,7 +106,7 @@ func _build_scoreboard() -> void:
 	pm.add_child(times)
 	pm.add_child(sb_multi)
 	sb_info = _scoreboard_label(14, Color("c8d0d8"))
-	for item in [sb_round, pm, sb_total, sb_info]:
+	for item in [pm, sb_total, sb_info]:
 		board.add_child(item)
 	if run != null:
 		var info := Button.new()
@@ -250,13 +248,6 @@ func _build_scoring_table() -> void:
 	box.add_child(scoring_table)
 	box.move_child(scoring_table, box.get_child_count() - 2)
 	log_label.visible = false
-	var toggle := Button.new()
-	toggle.text = "Show Log"
-	toggle.pressed.connect(func() -> void:
-		log_label.visible = not log_label.visible
-		scoring_table.visible = not log_label.visible
-		toggle.text = "Show Table" if log_label.visible else "Show Log")
-	action_button.get_parent().add_child(toggle)
 	_refresh_scoring_table()
 
 
@@ -300,12 +291,8 @@ func _on_action_button_pressed() -> void:
 					action_button.disabled = true
 					encounter_finished.emit()
 					return
-				if encounter.can_retry():
-					encounter.retry()
-					_log("\n[b][color=gold]##### Retry: attempt %d #####[/color][/b]" % encounter.attempts)
-				else:
-					encounter = Encounter.new(ENCOUNTER_DATA, player_deck, opponent_deck)
-					_log("\n[b][color=gold]##### New game #####[/color][/b]")
+				encounter = Encounter.new(ENCOUNTER_DATA, player_deck, opponent_deck)
+				_log("\n[b][color=gold]##### New game #####[/color][/b]")
 			_start_round()
 
 
@@ -507,7 +494,7 @@ func _finish_round() -> void:
 			_log("[b][color=lime]You won the encounter! Reward: %d[/color][/b]" % encounter.reward())
 			_update_status("You won! Reward: %d." % encounter.reward())
 		Encounter.Outcome.LOST:
-			action_button.text = "Continue" if embedded else "Retry (cost %d)" % encounter.retry_cost()
+			action_button.text = "Continue" if embedded else "New Game"
 			_log("[b][color=red]You lost the encounter.[/color][/b]")
 			_update_status("You lost the encounter.")
 			await _show_banner("DEFEAT\n%s" % _loss_reason(), 2.4, Color("e5484d"))
@@ -576,8 +563,7 @@ func _update_scores() -> void:
 		if _chips_mult_mode():
 			if id == CribbageRound.PLAYER_ID:
 				text += " / %d" % encounter.target_score()
-				sb_round.text = "Round score  %d / %d" % [encounter.totals[id] + live, encounter.target_score()]
-				sb_info.text = "Hands left %d   |   Pegging +%d" % [encounter.hands_remaining(), hand_pegging[id]]
+				sb_info.text = "Hands left %d" % encounter.hands_remaining()
 				if run != null:
 					sb_info.text += "\nWinnings $%d   |   Round %d/%d" % [run.currency, mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
 		if id == CribbageRound.PLAYER_ID and encounter.perks != null and encounter.perks.multiplier() > 1:

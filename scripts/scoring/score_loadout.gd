@@ -444,17 +444,22 @@ func use_discount() -> void:
 		_discount_used = true
 
 
+func protection_available(is_boss: bool = true) -> bool:
+	if insurance_active or (not replay_used and has_hook("replay")):
+		return true
+	return is_boss and not protection_used and has_hook("protection")
+
+
 # Insurance saves any lost encounter once; Safety Net only saves a lost boss, once per run.
 func consume_protection(is_boss: bool = true) -> bool:
+	if not protection_available(is_boss):
+		return false
 	if insurance_active:
 		insurance_active = false
-		return true
-	if not replay_used and has_hook("replay"):
+	elif not replay_used and has_hook("replay"):
 		replay_used = true
-		return true
-	if not is_boss or protection_used or not has_hook("protection"):
-		return false
-	protection_used = true
+	else:
+		protection_used = true
 	return true
 
 

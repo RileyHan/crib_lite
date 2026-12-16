@@ -114,21 +114,23 @@ func _initialize() -> void:
 	_force_result(quick, true)
 	_check(quick.phase, RunState.Phase.SHOP, "stage clear with the minimum two encounters")
 
-	# Loss with enough currency: pay to retry.
+	# Money never buys a retry: a loss without a retry item ends the run.
+	var rich := _new_run(3)
+	rich.currency = 50
+	rich.loadout.insurance_active = false
+	rich.select_encounter(rich.regular_encounters[0])
+	_force_result(rich, false)
+	_check(rich.phase, RunState.Phase.LOST, "loss ends the run even with money")
+	_check(rich.retry_encounter(), false, "no paid retry")
+
+	# A retry item replays the lost encounter once and is consumed.
 	var retry_run := _new_run(3)
-	retry_run.currency = 10
-	var target := retry_run.regular_encounters[0]
-	retry_run.select_encounter(target)
+	retry_run.loadout.insurance_active = true
+	retry_run.select_encounter(retry_run.regular_encounters[0])
 	_force_result(retry_run, false)
-	_check(retry_run.phase, RunState.Phase.IN_ENCOUNTER, "affordable loss waits for a retry")
-	_check(retry_run.can_afford_retry(), true, "retry is affordable")
-	_check(retry_run.retry_encounter(), true, "retry succeeds")
-	_check(retry_run.currency, 10 - target.retry_cost, "retry charges the retry cost")
-	_check(retry_run.current_encounter.outcome, Encounter.Outcome.IN_PROGRESS, "retry restarts the encounter")
-	_force_result(retry_run, true)
-	_check(retry_run.phase, RunState.Phase.SELECTING, "retried encounter can be won")
-	_check(retry_run.currency, 10 - target.retry_cost + target.reward, "reward is paid after a retry win")
-	_check(retry_run.retry_encounter(), false, "no retry without a lost encounter")
+	_check(retry_run.phase, RunState.Phase.IN_ENCOUNTER, "retry item replays the loss")
+	_check(retry_run.current_encounter.attempts, 2, "item retry starts a new attempt")
+	_check(retry_run.loadout.insurance_active, false, "retry item is consumed")
 
 	# Bosses cannot be retried for money.
 	var boss_run := _new_run(3)
@@ -137,7 +139,7 @@ func _initialize() -> void:
 	_force_result(boss_run, true)
 	boss_run.select_encounter(boss_run.boss_encounter)
 	_force_result(boss_run, false)
-	_check(boss_run.can_afford_retry(), false, "boss retry cannot be bought")
+	_check(boss_run.can_retry_with_item(), false, "boss retry cannot be bought")
 	_check(boss_run.phase, RunState.Phase.LOST, "lost boss without protection ends the run")
 	# Loss without currency ends the run.
 	var broke := _new_run(4)
