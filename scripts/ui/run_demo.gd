@@ -254,7 +254,7 @@ func _build_deals() -> void:
 	options_box.add_child(row)
 	var available := run.available_encounters()
 	var colors := [Color("2a74c8"), Color("c8962a"), Color("a84aa8")]
-	var titles := ["The Cut", "The Deal"]
+	var titles := ["The Deal", "The Cut"]
 	var stage_list: Array[EncounterData] = []
 	stage_list.append_array(run.regular_encounters)
 	stage_list.append(run.boss_encounter)
