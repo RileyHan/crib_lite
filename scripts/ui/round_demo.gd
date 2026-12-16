@@ -102,10 +102,10 @@ func _build_scoreboard() -> void:
 	(board.get_child(0) as Label).text = "Opponent"
 	var opp_pm := HBoxContainer.new()
 	opp_pm.add_theme_constant_override("separation", 6)
-	sb_opp_points = _scoreboard_pill(Color("1f7fe0"), 26, 40)
-	var opp_times := _scoreboard_label(22, Color("ff5a4a"))
+	sb_opp_points = _scoreboard_pill(Color("1f7fe0"))
+	var opp_times := _scoreboard_label(28, Color("ff5a4a"))
 	opp_times.text = "x"
-	sb_opp_multi = _scoreboard_pill(Color("e04a3f"), 26, 40)
+	sb_opp_multi = _scoreboard_pill(Color("e04a3f"))
 	opp_pm.add_child(sb_opp_points)
 	opp_pm.add_child(opp_times)
 	opp_pm.add_child(sb_opp_multi)
