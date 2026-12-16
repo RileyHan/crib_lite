@@ -62,7 +62,7 @@ func _refresh() -> void:
 	if loadout.pegs.is_empty():
 		_label("  (none)")
 	for peg in loadout.pegs:
-		_peg_row(peg, "Unequip", func() -> void: _act(loadout.unequip_peg(peg.id)))
+		_peg_row(peg, "Unequip" if _excess() > 0 else "", func() -> void: _act(loadout.unequip_peg(peg.id)))
 	_header("Owned pegs (not equipped)")
 	var any := false
 	for peg in loadout.stash:
@@ -87,8 +87,7 @@ func _capacity_row(row: Dictionary, track: CapacityTrack, loadout: ScoreLoadout)
 	line.add_child(text)
 	var button := Button.new()
 	if row["equipped"]:
-		button.text = "Unequip"
-		button.pressed.connect(func() -> void: _act(track.unequip(row["slot"])))
+		button.visible = false
 	else:
 		button.text = "Equip"
 		button.disabled = not loadout.owns_peg(row["peg_id"])
@@ -107,6 +106,7 @@ func _peg_row(peg: PegData, button_text: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = button_text
 	button.pressed.connect(callback)
+	button.visible = button_text != ""
 	line.add_child(button)
 	_body.add_child(line)
 	return button
