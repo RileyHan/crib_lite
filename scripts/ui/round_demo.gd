@@ -14,6 +14,7 @@ const OPPONENT_COLOR := "ff9f7f"
 @onready var pile_row: HBoxContainer = $Root/Margin/Layout/PileRow
 @onready var status_label: Label = $Root/Margin/Layout/StatusLabel
 @onready var log_label: RichTextLabel = $Root/LogPanel/LogBox/LogLabel
+var scoring_table: ScoringTablePanel
 @onready var action_button: Button = $Root/Margin/Layout/Buttons/ActionButton
 @onready var score_labels := {
 	CribbageRound.PLAYER_ID: $Root/Margin/Layout/PlayerArea/PlayerScore,
@@ -70,6 +71,8 @@ func _ready() -> void:
 	_build_banner()
 	_build_scoreboard()
 	_build_log_buttons()
+	_build_scoring_table()
+	GameLogWindow.open_window()
 	if encounter != null:
 		# Embedded in a run: the run owns the encounter and decides what happens when it ends.
 		embedded = true
@@ -139,6 +142,7 @@ func _scoreboard_pill(color: Color) -> Label:
 
 
 func _set_points_multi(points: float, multi: float) -> void:
+	_refresh_scoring_table()
 	sb_points.text = ScoreLoadout._format(points)
 	sb_multi.text = ScoreLoadout._format(multi)
 	if pace <= 0.0:
@@ -236,6 +240,28 @@ func _build_log_buttons() -> void:
 		var path := export_score_log()
 		_update_status("Score log saved to %s" % ProjectSettings.globalize_path(path) if path != "" else "Nothing to export yet."))
 	action_button.get_parent().add_child(export_button)
+
+
+# The log lives in the external console window; this panel shows the scoring table in its place.
+func _build_scoring_table() -> void:
+	scoring_table = ScoringTablePanel.new()
+	var box: VBoxContainer = $Root/LogPanel/LogBox
+	box.add_child(scoring_table)
+	box.move_child(scoring_table, box.get_child_count() - 2)
+	log_label.visible = false
+	var toggle := Button.new()
+	toggle.text = "Show Log"
+	toggle.pressed.connect(func() -> void:
+		log_label.visible = not log_label.visible
+		scoring_table.visible = not log_label.visible
+		toggle.text = "Show Table" if log_label.visible else "Show Log")
+	action_button.get_parent().add_child(toggle)
+	_refresh_scoring_table()
+
+
+func _refresh_scoring_table() -> void:
+	if scoring_table != null:
+		scoring_table.refresh(encounter.loadout if encounter != null else null)
 
 
 func _score_log_text() -> String:
@@ -646,6 +672,8 @@ func _log_breakdown(breakdown: Dictionary, indent: String) -> void:
 
 func _log(line: String) -> void:
 	log_label.append_text(line + "\n")
+	GameLogWindow.append(line)
+	_refresh_scoring_table()
 
 
 func _name(id: String) -> String:
