@@ -282,7 +282,17 @@ func _build_scoring_table() -> void:
 	_refresh_scoring_table()
 
 
+func _pulse_cards(cards: Array) -> void:
+	var rows: Array = [player_row, opponent_row, pile_row, cut_row]
+	rows.append_array(crib_rows.values())
+	for row in rows:
+		for child in row.get_children():
+			if child is CardUI and cards.has(child.card_data):
+				child.pulse()
+
+
 func _flash_combination(event: Dictionary) -> void:
+	_pulse_cards(event.get("cards", []))
 	if scoring_table == null:
 		return
 	if event.get("type", "") == "run" and not ScoreTable.TABLE.has(str(event.get("key", ""))):
@@ -726,7 +736,7 @@ func _log_show(results: Array[Dictionary]) -> void:
 		var title := "%s %s" % [who, "pegging" if label.begins_with("Pegging") else ("crib" if label.begins_with("Crib") else "hand")]
 		if label.begins_with("Pegging"):
 			# Pegging was already logged and animated live; recap its total so all three scores are shown.
-			if chips_mult:
+			if chips_mult and mine:
 				await _show_plain_points(title, int(result["total"]), true)
 			continue
 		_log("[b]%s: %d[/b]" % [label, result["total"]])
@@ -734,7 +744,7 @@ func _log_show(results: Array[Dictionary]) -> void:
 		for event in result["events"]:
 			if event["type"] == "chips_mult":
 				shown_breakdown = true
-		if chips_mult:
+		if chips_mult and mine:
 			if shown_breakdown:
 				sb_total.text = title
 				await _pause(0.5)

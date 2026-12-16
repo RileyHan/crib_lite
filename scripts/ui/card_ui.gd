@@ -43,6 +43,18 @@ func set_selected(value: bool) -> void:
 	modulate = Color(1.0, 0.95, 0.5) if selected else Color.WHITE
 
 
+# Brief grow-and-glow used to show which cards made a scoring combination.
+func pulse() -> void:
+	pivot_offset = size / 2.0
+	z_index = 10
+	scale = Vector2(1.2, 1.2)
+	modulate = Color(1.7, 1.5, 0.7)
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(self, "scale", Vector2.ONE, 0.55).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.55)
+	tween.chain().tween_callback(func() -> void: z_index = 0)
+
+
 func set_card(value: PlayingCard) -> void:
 	if card_data != null and card_data.modified.is_connected(_refresh):
 		card_data.modified.disconnect(_refresh)
