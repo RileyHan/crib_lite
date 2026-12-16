@@ -437,7 +437,9 @@ func _play_card(id: String, card: PlayingCard) -> void:
 	var result := pegging.play(id, card)
 	_log("%s plays %s (count %d)" % [_tag(id), Scoring.card_text(card), new_count])
 	var banners: Array[String] = []
+	var banner_events: Array[Dictionary] = []
 	var breakdowns: Array[Dictionary] = []
+	var breakdown_events: Array[Dictionary] = []
 	var plain_points := 0
 	var plain_title := ""
 	var has_breakdown := false
@@ -451,35 +453,52 @@ func _play_card(id: String, card: PlayingCard) -> void:
 		if event["type"] == "go_said":
 			_log("   %s" % event["description"])
 			banners.append("%s GO!" % ("You say" if event["owner_id"] == CribbageRound.PLAYER_ID else "Opponent says"))
+			banner_events.append({})
 		elif event["type"] == "chips_mult":
 			_log_breakdown(event["breakdown"], "   ")
 			breakdowns.append(event["breakdown"])
+			breakdown_events.append(event)
 		else:
 			_log("   %s (+%d)" % [event["description"], event["points"]])
 			match event["type"]:
 				"go":
 					banners.append("Go: %s +1" % _name(event["owner_id"]))
+					banner_events.append(event)
 				"thirty_one":
 					banners.append("31!  %s +2" % _name(event["owner_id"]))
+					banner_events.append(event)
 				"last_card":
 					banners.append("Last card: %s +1" % _name(event["owner_id"]))
+					banner_events.append(event)
 	var count_reset := pegging.pile.is_empty()
 	if count_reset:
 		_log("   [i]Count resets to 0[/i]")
+	for event in result["events"]:
+		_hold_points(str(event.get("owner_id", id)), int(event["points"]))
 	_refresh_table()
 	if count_reset:
 		# Keep the finished pile on screen so the player can see what just happened.
 		_show_pile(shown_pile, new_count)
-	for text in banners:
-		await _show_banner(text, 1.5)
-	for breakdown in breakdowns:
-		await _animate_breakdown(breakdown)
+	# Plain scores post as soon as the card lands; banner and Chips x Mult events post as they are shown.
+	for event in result["events"]:
+		if event["type"] in ["chips_mult", "go", "thirty_one", "last_card"] or int(event["points"]) <= 0:
+			continue
+		_reveal_points(str(event.get("owner_id", id)), int(event["points"]))
+		await _pause(0.3)
+	for i in banners.size():
+		await _show_banner(banners[i], 1.5)
+		if not banner_events[i].is_empty():
+			_reveal_points(str(banner_events[i].get("owner_id", id)), int(banner_events[i]["points"]))
+	for i in breakdowns.size():
+		await _animate_breakdown(breakdowns[i])
+		_reveal_points(str(breakdown_events[i].get("owner_id", id)), int(breakdown_events[i]["points"]))
 	if not has_breakdown and _chips_mult_mode() and id == CribbageRound.PLAYER_ID:
 		await _show_plain_points(plain_title, plain_points)
 	if banners.is_empty() and breakdowns.is_empty() and plain_points == 0:
 		await _pause(0.5)
 	elif count_reset:
 		await _pause(0.4)
+	_release_points()
 	_refresh_table()
 
 
@@ -507,6 +526,9 @@ func _finish_round() -> void:
 		await _pre_show()
 	var ended_early := round_state.winner_id != ""
 	var results := round_state.score_show()
+	for entry in results:
+		if not str(entry["label"]).begins_with("Pegging") and not str(entry["label"]).begins_with("His Heels"):
+			_hold_points(str(entry["owner_id"]), int(entry["result"]["total"]))
 	_refresh_table(true)
 	if ended_early:
 		_log("[b][color=gold]%s reached the target score of %d during pegging - the hand ends immediately.[/color][/b]" % [_name(round_state.winner_id), encounter.target_score()])
@@ -587,10 +609,30 @@ func _show_pile(cards: Array[PlayingCard], count: int) -> void:
 		pile_label.text = "That's Mine! The opponent offers this card"
 
 
+# Points the engine has already banked but the screen has not revealed yet, per owner.
+var score_lag := {}
+
+
+func _hold_points(id: String, points: int) -> void:
+	score_lag[id] = int(score_lag.get(id, 0)) + points
+
+
+func _reveal_points(id: String, points: int) -> void:
+	score_lag[id] = maxi(0, int(score_lag.get(id, 0)) - points)
+	_update_scores()
+
+
+func _release_points() -> void:
+	score_lag.clear()
+	_update_scores()
+
+
 func _update_scores() -> void:
 	for id in score_labels:
-		var live: int = 0 if round_banked else round_state.scores[id]
-		var text := "%s\nPegging: %d\nGame: %d" % [_name(id), hand_pegging[id], encounter.totals[id] + live]
+		var lag := int(score_lag.get(id, 0))
+		var live: int = 0 if round_banked else round_state.scores[id] - lag
+		var peg_shown: int = hand_pegging[id] - (lag if round_state.phase == CribbageRound.Phase.PEGGING else 0)
+		var text := "%s\nPegging: %d\nGame: %d" % [_name(id), peg_shown, encounter.totals[id] + live]
 		if id == CribbageRound.OPPONENT_ID:
 			_set_opponent_points(live)
 		if _chips_mult_mode():
@@ -689,8 +731,13 @@ func _log_show(results: Array[Dictionary]) -> void:
 			if event["type"] == "chips_mult":
 				_log_breakdown(event["breakdown"], "   ")
 				await _animate_breakdown(event["breakdown"])
+				_reveal_points(str(entry["owner_id"]), int(event["points"]))
 				continue
 			_log("   %s (+%d): %s" % [event["description"], event["points"], Scoring.cards_text(event["cards"])])
+			if int(event["points"]) > 0:
+				_reveal_points(str(entry["owner_id"]), int(event["points"]))
+				await _pause(0.3)
+	_release_points()
 
 
 # Chips x Mult mode is on whenever the encounter carries a score loadout.

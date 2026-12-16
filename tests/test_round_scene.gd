@@ -28,6 +28,7 @@ func _initialize() -> void:
 	assert(scene.round_state.phase == CribbageRound.Phase.DONE, "Round should reach the show after pegging")
 	assert(scene.crib_rows[scene.round_state.dealer_id].get_child_count() > 0, "Crib should be displayed")
 	assert(scene.encounter.hands_played == 1, "Encounter should bank the finished hand")
+	assert(scene.score_lag.is_empty(), "All banked points should be revealed by the end of the hand")
 	scene._on_action_button_pressed()
 	await process_frame
 	assert(scene.round_state.phase == CribbageRound.Phase.DISCARD, "Next hand should start")
