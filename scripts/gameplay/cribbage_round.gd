@@ -687,8 +687,7 @@ func _bank(id: String, points: int) -> void:
 			loadout.encounter_points += points
 		score_log.append({"id": id, "points": points})
 		points_earned.emit(id, points)
-		var can_win := loadout == null or id == loadout.owner_id
-		if can_win and target > 0 and winner_id == "" and int(carried[id]) + scores[id] >= target:
+		if target > 0 and winner_id == "" and int(carried[id]) + scores[id] >= target:
 			winner_id = id
 			if pegging != null and phase == Phase.PEGGING:
 				pegging.finished = true
