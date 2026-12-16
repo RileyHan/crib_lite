@@ -140,7 +140,7 @@ func _scaled(template: EncounterData, stage_index: int, tier_offset: int) -> Enc
 			if tier_offset > 0:
 				data.target_score = roundi(float(data.target_score) * first_stage_boss_target_mult)
 		data.player_head_start = 0
-	var profile := profile_for_stage(stage_index, tier_offset)
+	var profile := profile_for_stage(stage_index, tier_offset + template.ai_tier_offset)
 	if profile != null:
 		data.opponent_profile = profile
 	return data

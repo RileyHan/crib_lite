@@ -19,3 +19,5 @@ extends Resource
 @export var sudden_death_enabled := true
 # Points the player starts the encounter with; used as an early-game handicap.
 @export var player_head_start := 0
+# Extra AI profile tiers this opponent faces above the stage's baseline (0 = the stage's normal opponent).
+@export var ai_tier_offset := 0

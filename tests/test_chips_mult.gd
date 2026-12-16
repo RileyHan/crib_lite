@@ -128,6 +128,13 @@ func _test_run() -> void:
 	var late_target: int = config.build_stage(9, rng)["boss"].target_score
 	_check(late_target > 2 * (40 + config.target_growth * 9) * config.score_scale, true, "late targets compound beyond linear growth")
 	_check(stage["regular"][0].player_head_start, 0, "no head start in chips x mult mode")
+	var easy_stage := config.build_stage(0, rng)
+	var by_id := {}
+	for data in easy_stage["regular"]:
+		by_id[data.id.get_slice("_s", 0)] = data
+	_check(by_id["casual"].target_score < by_id["regular"].target_score, true, "Casual Player target is lower than Card Room Regular")
+	_check(by_id["casual"].opponent_profile.id, "easy", "Casual Player faces the easy profile")
+	_check(by_id["regular"].opponent_profile.id, "normal", "Card Room Regular faces a stronger profile")
 	var run := RunState.new(config, DeckScript.new("player"), DeckScript.new("opponent"), rng)
 	_check(run.loadout != null, true, "run owns a loadout")
 	_check(run.loadout.pegs.size(), 0, "run starts with no pegs")
