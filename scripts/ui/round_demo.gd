@@ -282,6 +282,18 @@ func _build_scoring_table() -> void:
 	_refresh_scoring_table()
 
 
+func _flash_combination(event: Dictionary) -> void:
+	if scoring_table == null:
+		return
+	if event.get("type", "") == "run" and not ScoreTable.TABLE.has(str(event.get("key", ""))):
+		scoring_table.highlight(ScoreTable.run_key(event["cards"].size()))
+		return
+	for candidate in [str(event.get("key", "")), str(event.get("type", ""))]:
+		if ScoreTable.TABLE.has(candidate):
+			scoring_table.highlight(candidate)
+			return
+
+
 func _refresh_scoring_table() -> void:
 	if scoring_table != null:
 		scoring_table.refresh(encounter.loadout if encounter != null else null)
@@ -483,8 +495,9 @@ func _play_card(id: String, card: PlayingCard) -> void:
 	for event in result["events"]:
 		if event["type"] in ["chips_mult", "go", "thirty_one", "last_card"] or int(event["points"]) <= 0:
 			continue
+		_flash_combination(event)
 		_reveal_points(str(event.get("owner_id", id)), int(event["points"]))
-		await _pause(0.3)
+		await _pause(0.6)
 	for i in banners.size():
 		await _show_banner(banners[i], 1.5)
 		if not banner_events[i].is_empty():
@@ -735,8 +748,9 @@ func _log_show(results: Array[Dictionary]) -> void:
 				continue
 			_log("   %s (+%d): %s" % [event["description"], event["points"], Scoring.cards_text(event["cards"])])
 			if int(event["points"]) > 0:
+				_flash_combination(event)
 				_reveal_points(str(entry["owner_id"]), int(event["points"]))
-				await _pause(0.3)
+				await _pause(0.6)
 	_release_points()
 
 

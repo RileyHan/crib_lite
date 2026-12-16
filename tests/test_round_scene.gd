@@ -39,5 +39,7 @@ func _initialize() -> void:
 	await process_frame
 	assert(scene.player_row.get_child_count() >= 5, "Dealt hand should be shown")
 	assert(scene.get_node("Root").get_combined_minimum_size().x <= 1280.0, "A full hand must not widen the layout past the window")
+	scene.scoring_table.highlight("fifteen")
+	assert(scene.scoring_table._rows["fifteen"][0].get_theme_font_size("font_size") == ScoringTablePanel.FLASH_FONT, "Scored combination row should grow")
 	print("Round demo smoke test passed")
 	quit()
