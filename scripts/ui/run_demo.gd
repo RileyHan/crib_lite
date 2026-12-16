@@ -41,9 +41,15 @@ func _build_layout() -> void:
 	header = Label.new()
 	header.add_theme_font_size_override("font_size", 24)
 	layout.add_child(header)
+	var options_scroll := ScrollContainer.new()
+	options_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	options_scroll.size_flags_stretch_ratio = 4.0
+	options_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	layout.add_child(options_scroll)
 	options_box = VBoxContainer.new()
+	options_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	options_box.add_theme_constant_override("separation", 8)
-	layout.add_child(options_box)
+	options_scroll.add_child(options_box)
 	log_label = RichTextLabel.new()
 	log_label.bbcode_enabled = true
 	log_label.selection_enabled = true
