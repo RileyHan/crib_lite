@@ -129,6 +129,11 @@ func _test_run() -> void:
 	_check(late_target > 2 * (40 + config.target_growth * 9) * config.score_scale, true, "late targets compound beyond linear growth")
 	_check(stage["regular"][0].player_head_start, 0, "no head start in chips x mult mode")
 	var easy_stage := config.build_stage(0, rng)
+	for seed in range(8):
+		var seeded := RandomNumberGenerator.new()
+		seeded.seed = seed
+		var pair: Array = config.build_stage(0, seeded)["regular"]
+		_check(pair[0].target_score <= pair[1].target_score, true, "deal cards run from lower to higher target (seed %d)" % seed)
 	var by_id := {}
 	for data in easy_stage["regular"]:
 		by_id[data.id.get_slice("_s", 0)] = data

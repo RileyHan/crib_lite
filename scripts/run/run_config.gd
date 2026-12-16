@@ -112,6 +112,8 @@ func build_stage(stage_index: int, rng: RandomNumberGenerator) -> Dictionary:
 		var pick := rng.randi_range(0, pool.size() - 1)
 		regulars.append(_scaled(pool[pick], stage_index, 0))
 		pool.remove_at(pick)
+	# Easier encounter first, so the deal cards always read from lower to higher target.
+	regulars.sort_custom(func(a: EncounterData, b: EncounterData) -> bool: return a.target_score < b.target_score)
 	var boss: EncounterData = null
 	if not boss_templates.is_empty():
 		boss = _scaled(boss_templates[stage_index % boss_templates.size()], stage_index, 1)
