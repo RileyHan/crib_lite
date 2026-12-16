@@ -115,5 +115,5 @@ func matches_category(event_type: String, chosen: String = "") -> bool:
 	if wanted == "any":
 		return true
 	if wanted == "pair":
-		return event_type == "pair" or event_type == "two_pairs" or event_type == "three_of_a_kind" or event_type == "four_of_a_kind" or event_type == "full_house"
+		return event_type == "pair" or event_type == "two_pairs" or event_type == "three_pairs" or event_type == "three_of_a_kind" or event_type == "four_of_a_kind" or event_type == "full_house"
 	return wanted == event_type

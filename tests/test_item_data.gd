@@ -35,7 +35,7 @@ func _initialize() -> void:
 		_check(unlocked, catalog_ids, "timeline unlocks every %s" % category)
 	_check(career.unlocked_decks.size(), 5, "timeline unlocks every deck")
 
-	_check([ScoreTable.points("three_of_a_kind"), ScoreTable.points("run_4"), ScoreTable.points("run_6")], [45, 55, 130], "scoring table matches the tracker")
+	_check([ScoreTable.points("three_of_a_kind"), ScoreTable.points("run_4"), ScoreTable.points("run_6")], [50, 60, 130], "scoring table matches the tracker")
 	_check(ScoreTable.mult("fifteen"), 1, "base mult is 1")
 
 	print("test_item_data: %s" % ("PASS" if failures == 0 else "FAIL (%d)" % failures))

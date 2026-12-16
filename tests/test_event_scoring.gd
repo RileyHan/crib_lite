@@ -50,10 +50,10 @@ func _initialize() -> void:
 
 
 func _test_table() -> void:
-	var expected := {"fifteen": 10, "pair": 15, "run_3": 20, "nobs": 20, "two_pairs": 25, "four_flush": 30, "three_of_a_kind": 45, "run_4": 55, "five_flush": 70, "run_5": 85, "full_house": 95, "run_6": 130, "six_flush": 140, "four_of_a_kind": 175, "run_7": 200, "seven_flush": 300}
+	var expected := {"fifteen": 10, "pair": 15, "run_3": 20, "nobs": 20, "two_pairs": 35, "three_pairs": 60, "four_flush": 40, "three_of_a_kind": 50, "run_4": 60, "five_flush": 70, "run_5": 85, "full_house": 100, "run_6": 130, "six_flush": 150, "four_of_a_kind": 175, "run_7": 200, "seven_flush": 300}
 	for key in expected:
 		_check(ScoreTable.points(key), expected[key], "base points %s" % key)
-	_check(ScoreTable.TABLE.size(), 16, "sixteen combinations")
+	_check(ScoreTable.TABLE.size(), 17, "seventeen combinations")
 	_check(ScoreTable.is_valid_in("nobs", "pegging"), false, "nobs is counting only")
 	_check(ScoreTable.is_valid_in("five_flush", "pegging"), false, "flushes are counting only")
 	_check(ScoreTable.is_valid_in("fifteen", "pegging"), true, "fifteens score while pegging")

@@ -83,7 +83,8 @@ func _test_pairs_independent() -> void:
 	_check(_events(_score([5, 5, 5, 5, 13]), "four_of_a_kind").size(), 1, "four of a kind")
 	_check(_events(_score([5, 5, 5, 9, 9, 13]), "full_house").size(), 1, "full house with six cards")
 	_check(_events(_score([2, 2, 2, 9, 9, 13, 13]), "full_house").size(), 1, "full house with seven cards")
-	_check(_events(_score([2, 2, 7, 7, 9, 9, 13]), "two_pairs").size(), 1, "three pairs score as two pairs")
+	_check(_events(_score([2, 2, 7, 7, 9, 9, 13]), "three_pairs").size(), 1, "three pairs have their own combination")
+	_check(_events(_score([2, 2, 7, 7, 9, 9, 13]), "two_pairs").size(), 0, "three pairs are not also two pairs")
 
 
 func _test_flushes() -> void:

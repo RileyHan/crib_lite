@@ -11,15 +11,16 @@ const TABLE := {
 	"pair": {"name": "Pair", "points": 15, "rarity": "Common", "prob": [0.4226, 0.4855, 0.4728], "phases": ["pegging", "counting"]},
 	"run_3": {"name": "Run of 3", "points": 20, "rarity": "Common", "prob": [0.1835, 0.2721, 0.3465], "phases": ["pegging", "counting"]},
 	"nobs": {"name": "Nobs", "points": 20, "rarity": "Uncommon", "prob": [0.0769, 0.0962, 0.1154], "phases": ["counting"]},
-	"two_pairs": {"name": "Two Pairs", "points": 25, "rarity": "Uncommon", "prob": [0.0475, 0.1244, 0.2401], "phases": ["counting"]},
-	"four_flush": {"name": "Four-card flush", "points": 30, "rarity": "Uncommon", "prob": [0.0429, 0.1041, 0.1954], "phases": ["counting"]},
-	"three_of_a_kind": {"name": "Three of a kind", "points": 45, "rarity": "Uncommon", "prob": [0.0211, 0.036, 0.0493], "phases": ["pegging", "counting"]},
-	"run_4": {"name": "Run of 4", "points": 55, "rarity": "Uncommon", "prob": [0.0343, 0.0744, 0.1255], "phases": ["pegging", "counting"]},
+	"two_pairs": {"name": "Two Pairs", "points": 35, "rarity": "Uncommon", "prob": [0.0475, 0.1244, 0.2401], "phases": ["counting"]},
+	"three_pairs": {"name": "Three Pairs", "points": 60, "rarity": "Rare", "prob": [-1.0, 0.0036, 0.013], "phases": ["counting"]},
+	"four_flush": {"name": "Four-card flush", "points": 40, "rarity": "Uncommon", "prob": [0.0429, 0.1041, 0.1954], "phases": ["counting"]},
+	"three_of_a_kind": {"name": "Three of a kind", "points": 50, "rarity": "Uncommon", "prob": [0.0211, 0.036, 0.0493], "phases": ["pegging", "counting"]},
+	"run_4": {"name": "Run of 4", "points": 60, "rarity": "Uncommon", "prob": [0.0343, 0.0744, 0.1255], "phases": ["pegging", "counting"]},
 	"five_flush": {"name": "Five-card flush", "points": 70, "rarity": "Rare", "prob": [0.00198, 0.00986, 0.02851], "phases": ["counting"]},
 	"run_5": {"name": "Run of 5", "points": 85, "rarity": "Epic", "prob": [0.00355, 0.01466, 0.03533], "phases": ["pegging", "counting"]},
-	"full_house": {"name": "Full house", "points": 95, "rarity": "Epic", "prob": [0.00144, 0.00815, 0.02596], "phases": ["counting"]},
+	"full_house": {"name": "Full house", "points": 100, "rarity": "Epic", "prob": [0.00144, 0.00815, 0.02596], "phases": ["counting"]},
 	"run_6": {"name": "Run of 6", "points": 130, "rarity": "Epic", "prob": [-1.0, 0.00161, 0.00735], "phases": ["pegging", "counting"]},
-	"six_flush": {"name": "Six-card flush", "points": 140, "rarity": "Epic", "prob": [-1.0, 0.000337, 0.002], "phases": ["counting"]},
+	"six_flush": {"name": "Six-card flush", "points": 150, "rarity": "Epic", "prob": [-1.0, 0.000337, 0.002], "phases": ["counting"]},
 	"four_of_a_kind": {"name": "Four of a kind", "points": 175, "rarity": "Legendary", "prob": [0.00024, 0.00067, 0.00137], "phases": ["pegging", "counting"]},
 	"run_7": {"name": "Run of 7", "points": 200, "rarity": "Legendary", "prob": [-1.0, -1.0, 0.000857], "phases": ["pegging", "counting"]},
 	"seven_flush": {"name": "Seven-card flush", "points": 300, "rarity": "Legendary", "prob": [-1.0, -1.0, 0.000051], "phases": ["counting"]},
@@ -78,7 +79,7 @@ static func units(key: String) -> int:
 	match key:
 		"two_pairs":
 			return 2
-		"three_of_a_kind":
+		"three_pairs", "three_of_a_kind":
 			return 3
 		"full_house":
 			return 4
@@ -90,7 +91,7 @@ static func units(key: String) -> int:
 # The combination family an event belongs to, used for "different combination types" effects.
 static func family(type: String) -> String:
 	match type:
-		"pair", "two_pairs", "three_of_a_kind", "four_of_a_kind", "full_house":
+		"pair", "two_pairs", "three_pairs", "three_of_a_kind", "four_of_a_kind", "full_house":
 			return "pair"
 	return type
 

@@ -85,7 +85,8 @@ static func pairs(hand: Array[PlayingCard], cut: PlayingCard, _is_crib: bool = f
 		var all_cards: Array = []
 		for group in pair_groups:
 			all_cards.append_array(group)
-		events.append(_table_event("two_pairs", "two_pairs", all_cards))
+		var key := "three_pairs" if pair_groups.size() >= 3 else "two_pairs"
+		events.append(_table_event(key, key, all_cards))
 	return events
 
 
