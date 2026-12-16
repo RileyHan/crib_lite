@@ -27,11 +27,16 @@ func _init() -> void:
 	add_child(grid)
 	for heading in ["Combination", "Pts", "Mult"]:
 		grid.add_child(_cell(heading, Color("c8d0d8")))
+	var rows: Array = [["go", "Go", ScoreTable.POINTS_GO], ["last_card", "Last Card", ScoreTable.POINTS_LAST_CARD]]
 	for key in ScoreTable.TABLE:
-		var name_cell := _cell(ScoreTable.display_name(key), Color.WHITE)
-		var points_cell := _cell(str(ScoreTable.points(key)), Color("6db3ff"))
+		rows.append([key, ScoreTable.display_name(key), ScoreTable.points(key)])
+	for row in rows:
+		var key: String = row[0]
+		var name_cell := _cell(row[1], Color.WHITE)
+		var points_cell := _cell(str(row[2]), Color("6db3ff"))
 		var mult := _cell("x1", Color("ff8a7a"))
-		_mult_labels[key] = mult
+		if ScoreTable.TABLE.has(key):
+			_mult_labels[key] = mult
 		_rows[key] = [name_cell, points_cell, mult]
 		for cell in _rows[key]:
 			grid.add_child(cell)
