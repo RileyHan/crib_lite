@@ -55,10 +55,10 @@ class Marker extends Control:
 
 func setup(score_loadout: ScoreLoadout) -> void:
 	loadout = score_loadout
-	custom_minimum_size = Vector2(34, 0)
+	custom_minimum_size = Vector2(56, 0)
 	add_theme_constant_override("separation", 10)
-	_pegs_box = _make_box()
-	_tokens_box = _make_box()
+	_pegs_box = _make_box("PEGS")
+	_tokens_box = _make_box("TOKENS")
 	loadout.changed.connect(refresh)
 	loadout.item_triggered.connect(flash)
 	tree_exiting.connect(func() -> void:
@@ -67,10 +67,15 @@ func setup(score_loadout: ScoreLoadout) -> void:
 	refresh()
 
 
-func _make_box() -> VBoxContainer:
+func _make_box(title: String) -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
 	box.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var label := Label.new()
+	label.text = title
+	label.add_theme_font_size_override("font_size", 11)
+	label.add_theme_color_override("font_color", Color("8a8f94"))
+	box.add_child(label)
 	add_child(box)
 	return box
 
