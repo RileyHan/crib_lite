@@ -31,5 +31,8 @@ func _initialize() -> void:
 	scene._on_action_button_pressed()
 	await process_frame
 	assert(scene.round_state.phase == CribbageRound.Phase.DISCARD, "Next hand should start")
+	await process_frame
+	assert(scene.player_row.get_child_count() >= 5, "Dealt hand should be shown")
+	assert(scene.get_node("Root").get_combined_minimum_size().x <= 1280.0, "A full hand must not widen the layout past the window")
 	print("Round demo smoke test passed")
 	quit()

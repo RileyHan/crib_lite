@@ -34,6 +34,9 @@ class Marker extends Control:
 		else:
 			custom_minimum_size = Vector2(32, 32) if square else Vector2(32, 64)
 		mouse_filter = Control.MOUSE_FILTER_PASS
+		# Keep the art at its native size; the bar's width comes from the labels, not the icons.
+		size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 
 	func _draw() -> void:
 		if not filled:

@@ -357,9 +357,9 @@ func _complete_cut(index: int) -> void:
 	cut_row.add_child(card_ui)
 	_log("[b]Cut:[/b] %s (cut by %s)" % [Scoring.card_text(cut_card), _name(cutter)])
 	if cut_card.rank == 11:
-		_log("   His Heels: %s +2" % _name(round_state.dealer_id))
+		_log("   His Heels: %s +%d" % [_name(round_state.dealer_id), ScoreTable.POINTS_HIS_HEELS])
 		_refresh_table()
-		await _show_banner("His Heels! %s +2" % _name(round_state.dealer_id), 1.6)
+		await _show_banner("His Heels! %s +%d" % [_name(round_state.dealer_id), ScoreTable.POINTS_HIS_HEELS], 1.6)
 	else:
 		await _pause(1.0)
 	_log("[b]- Pegging -[/b]")
@@ -577,9 +577,18 @@ func _update_scores() -> void:
 		score_labels[id].text = text
 
 
+const ROW_MAX_WIDTH := 560.0
+const ROW_CARD_WIDTH := 96.0
+const ROW_DEFAULT_SEPARATION := 8
+
+
 func _fill_row(row: HBoxContainer, cards: Array[PlayingCard], face_down: bool, clickable: bool, compact := false) -> void:
 	for child in row.get_children():
 		child.queue_free()
+	if not compact and row.size_flags_horizontal & Control.SIZE_EXPAND != 0:
+		# A full hand overlaps slightly so the row never pushes the side panels off screen.
+		var fitted := (ROW_MAX_WIDTH - cards.size() * ROW_CARD_WIDTH) / maxf(cards.size() - 1, 1)
+		row.add_theme_constant_override("separation", mini(ROW_DEFAULT_SEPARATION, int(floorf(fitted))))
 	for card in cards:
 		var card_ui := _make_card(card, face_down, compact)
 		row.add_child(card_ui)
