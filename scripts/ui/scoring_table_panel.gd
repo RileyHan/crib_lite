@@ -11,7 +11,8 @@ var _run_label: Label
 func _init() -> void:
 	add_theme_constant_override("separation", 2)
 	var title := Label.new()
-	title.text = "Scoring"
+	title.text = "Scoring Table"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 16)
 	add_child(title)
 	_run_label = Label.new()
@@ -31,6 +32,19 @@ func _init() -> void:
 		var mult := _cell("x1", Color("ff8a7a"))
 		_mult_labels[key] = mult
 		grid.add_child(mult)
+	var run_title := Label.new()
+	run_title.text = "Run Multipliers"
+	run_title.add_theme_font_size_override("font_size", 16)
+	run_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(run_title)
+	var run_grid := GridContainer.new()
+	run_grid.columns = 2
+	run_grid.add_theme_constant_override("h_separation", 10)
+	run_grid.add_theme_constant_override("v_separation", 1)
+	add_child(run_grid)
+	for entry in ScoreTable.RUN_MULTIPLICITIES:
+		run_grid.add_child(_cell(entry[0], Color.WHITE))
+		run_grid.add_child(_cell("x%d" % entry[1], Color("ff8a7a")))
 	refresh(null)
 
 

@@ -47,6 +47,9 @@ var sb_points: Label
 var sb_multi: Label
 var sb_total: Label
 var sb_info: Label
+var sb_winnings: Label
+var sb_opp_points: Label
+var sb_opp_multi: Label
 # Token use: the tray, a token waiting for a card click, and the pre-show window (That's Mine! and Mine Now).
 var token_tray: TokenTray
 var item_bar: ItemBar
@@ -95,6 +98,21 @@ func _build_scoreboard() -> void:
 	var box: VBoxContainer = $Root/LogPanel/LogBox
 	var board := VBoxContainer.new()
 	board.add_theme_constant_override("separation", 6)
+	board.add_child(_scoreboard_label(16, Color("c8d0d8")))
+	(board.get_child(0) as Label).text = "Opponent"
+	var opp_pm := HBoxContainer.new()
+	opp_pm.add_theme_constant_override("separation", 6)
+	sb_opp_points = _scoreboard_pill(Color("1f7fe0"), 26, 40)
+	var opp_times := _scoreboard_label(22, Color("ff5a4a"))
+	opp_times.text = "x"
+	sb_opp_multi = _scoreboard_pill(Color("e04a3f"), 26, 40)
+	opp_pm.add_child(sb_opp_points)
+	opp_pm.add_child(opp_times)
+	opp_pm.add_child(sb_opp_multi)
+	board.add_child(opp_pm)
+	var player_title := _scoreboard_label(16, Color("c8d0d8"))
+	player_title.text = "Player"
+	board.add_child(player_title)
 	sb_total = _scoreboard_label(18, Color("ffd54a"))
 	var pm := HBoxContainer.new()
 	pm.add_theme_constant_override("separation", 6)
@@ -105,8 +123,9 @@ func _build_scoreboard() -> void:
 	pm.add_child(sb_points)
 	pm.add_child(times)
 	pm.add_child(sb_multi)
-	sb_info = _scoreboard_label(14, Color("c8d0d8"))
-	for item in [pm, sb_total, sb_info]:
+	sb_info = _scoreboard_label(16, Color("c8d0d8"))
+	sb_winnings = _scoreboard_label(16, Color("ffd54a"))
+	for item in [pm, sb_total, sb_info, sb_winnings]:
 		board.add_child(item)
 	if run != null:
 		var info := Button.new()
@@ -115,8 +134,15 @@ func _build_scoreboard() -> void:
 		board.add_child(info)
 	box.add_child(board)
 	box.move_child(board, 0)
+	$Root/LogPanel/LogBox/LogTitle.visible = false
 	_set_points_multi(0, 1.0)
+	_set_opponent_points(0)
 	sb_total.text = ""
+
+
+func _set_opponent_points(points: int) -> void:
+	sb_opp_points.text = str(points)
+	sb_opp_multi.text = "1"
 
 
 func _scoreboard_label(size: int, color: Color) -> Label:
@@ -127,9 +153,9 @@ func _scoreboard_label(size: int, color: Color) -> Label:
 	return label
 
 
-func _scoreboard_pill(color: Color) -> Label:
-	var label := _scoreboard_label(34, Color.WHITE)
-	label.custom_minimum_size = Vector2(120, 56)
+func _scoreboard_pill(color: Color, font_size := 34, height := 56) -> Label:
+	var label := _scoreboard_label(font_size, Color.WHITE)
+	label.custom_minimum_size = Vector2(120, height)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var style := StyleBoxFlat.new()
@@ -244,9 +270,14 @@ func _build_log_buttons() -> void:
 # The log lives in the external console window; this panel shows the scoring table in its place.
 func _build_scoring_table() -> void:
 	scoring_table = ScoringTablePanel.new()
+	scoring_table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var box: VBoxContainer = $Root/LogPanel/LogBox
-	box.add_child(scoring_table)
-	box.move_child(scoring_table, box.get_child_count() - 2)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(scoring_table)
+	box.add_child(scroll)
+	box.move_child(scroll, box.get_child_count() - 2)
 	log_label.visible = false
 	_refresh_scoring_table()
 
@@ -560,12 +591,15 @@ func _update_scores() -> void:
 	for id in score_labels:
 		var live: int = 0 if round_banked else round_state.scores[id]
 		var text := "%s\nPegging: %d\nGame: %d" % [_name(id), hand_pegging[id], encounter.totals[id] + live]
+		if id == CribbageRound.OPPONENT_ID:
+			_set_opponent_points(live)
 		if _chips_mult_mode():
 			if id == CribbageRound.PLAYER_ID:
 				text += " / %d" % encounter.target_score()
 				sb_info.text = "Hands left %d" % encounter.hands_remaining()
 				if run != null:
-					sb_info.text += "\nWinnings $%d   |   Round %d/%d" % [run.currency, mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
+					sb_info.text += "   |   Round %d/%d" % [mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
+					sb_winnings.text = "Winnings $%d" % run.currency
 		if id == CribbageRound.PLAYER_ID and encounter.perks != null and encounter.perks.multiplier() > 1:
 			text += "\nMultiplier: x%d" % encounter.perks.multiplier()
 		score_labels[id].text = text
