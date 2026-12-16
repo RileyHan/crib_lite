@@ -6,6 +6,8 @@ enum Suit { CLUBS, DIAMONDS, HEARTS, SPADES }
 const RANK_LABELS := ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
 const SUIT_LABELS := ["CLUBS", "DIAMONDS", "HEARTS", "SPADES"]
 
+signal modified
+
 var rank: int
 var suit: Suit
 var owner_id: String
@@ -16,7 +18,10 @@ var enhancements: Dictionary = {}
 # Second suit counting toward flushes (Chromatic); -1 when none.
 var second_suit := -1
 # Heavyweight: added to the card's counting value for the rest of the run.
-var value_bonus := 0
+var value_bonus := 0:
+	set(value):
+		value_bonus = value
+		modified.emit()
 # Temporary rank/suit changes for the current hand (Wild Card, Suit Swap); undone by restore().
 var _saved_rank := 0
 var _saved_suit := -1
@@ -29,6 +34,12 @@ func _init(card_rank: int, card_suit: Suit, card_owner_id: String) -> void:
 	rank = card_rank
 	suit = card_suit
 	owner_id = card_owner_id
+
+
+# Adds a persistent enhancement and tells any card view to redraw its badges.
+func add_enhancement(kind: String, value: Variant = true) -> void:
+	enhancements[kind] = value
+	modified.emit()
 
 
 func rank_label() -> String:
