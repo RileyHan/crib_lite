@@ -6,6 +6,9 @@ extends VBoxContainer
 
 const RARITY_COLORS := [Color("c8c8c8"), Color("5fd16f"), Color("5c9ee0"), Color("b36ae0"), Color("f0b429")]
 const MAX_SLOT_OUTLINES := 12
+const PULSE_STAGGER_MS := 180
+
+var _next_pulse_ms := 0
 
 var loadout: ScoreLoadout
 var _pegs_box: VBoxContainer
@@ -39,17 +42,22 @@ class Marker extends Control:
 		if texture == null:
 			draw_rect(Rect2(Vector2.ZERO, size), color.lerp(Color.WHITE, flash))
 			return
-		var grow := 4.0 * flash
+		var grow := 8.0 * flash
 		var rect := Rect2(Vector2(-grow, -grow), size + Vector2(grow, grow) * 2.0)
-		draw_texture_rect(texture, rect, false, Color.WHITE.lerp(Color(2, 2, 2), flash))
+		if flash > 0.0:
+			draw_rect(rect.grow(3.0), Color(1.0, 0.85, 0.3, 0.8 * flash), false, 2.5)
+		draw_texture_rect(texture, rect, false, Color.WHITE.lerp(Color(1.6, 1.6, 1.6), flash))
 
-	func pulse(then_free := false) -> void:
-		flash = 1.0
-		queue_redraw()
+	func pulse(then_free := false, delay := 0.0) -> void:
 		var tween := create_tween()
+		if delay > 0.0:
+			tween.tween_interval(delay)
+		tween.tween_callback(func() -> void:
+			flash = 1.0
+			queue_redraw())
 		tween.tween_method(func(value: float) -> void:
 			flash = value
-			queue_redraw(), 1.0, 0.0, 0.5)
+			queue_redraw(), 1.0, 0.0, 0.7).set_ease(Tween.EASE_OUT)
 		if then_free:
 			tween.tween_callback(queue_free)
 
@@ -81,9 +89,14 @@ func _make_box(title: String) -> VBoxContainer:
 
 
 func flash(item_id: String) -> void:
+	# Pegs triggering together pulse one after another so each is identifiable.
+	var now := Time.get_ticks_msec()
+	_next_pulse_ms = maxi(_next_pulse_ms, now)
+	var delay := float(_next_pulse_ms - now) / 1000.0
 	for item in _markers:
 		if item.id == item_id and is_instance_valid(_markers[item]):
-			_markers[item].pulse()
+			_markers[item].pulse(false, delay)
+			_next_pulse_ms += PULSE_STAGGER_MS
 
 
 func refresh() -> void:
