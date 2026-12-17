@@ -295,9 +295,9 @@
                  {
                      "id":  "PEG-015",
                      "name":  "Strong Start",
-                     "effect":  "The first scoring combination in a phase receives (+2) mult",
+                     "effect":                       "The first scoring combination in an encounter gains (+2) mult",
                      "trigger":  "A scoring combination is scored",
-                     "conditions":  "The combination must be the first one scored during the phase.",
+                                          "conditions":  "The combination must be the first one scored during the encounter.",
                      "reward":  "(+2) Mult",
                      "permanent":  false,
                      "categories":  "Mult, Conditional",

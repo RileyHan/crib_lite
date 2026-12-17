@@ -11,7 +11,7 @@ Source of truth: `docs/Skunked Item Tracker.xlsx` (5 decks, 6 relics, 30 pegs, 1
 ## Pegs (equip one at a time, then in combos)
 - [ ] Bronze, Silver and Gold 15 / Pair / Run. Gold's mult is permanent across hands.
 - [ ] PEG-011 to PEG-014 (Perfect 15, Double Trouble, Jackpot, Long Road).
-- [ ] Phase-based pegs: Strong Start, Last Laugh, Rise and Fall (the decay is -1 per match).
+- [ ] Phase-based pegs: Last Laugh, Rise and Fall (the decay is -1 per match). Strong Start fires once per encounter.
 - [ ] PEG-016 to PEG-027, one at a time.
 - [ ] PEG-028 That's Mine!: the offer appears once per hand, after pegging and before the show. Skipping works.
 - [ ] PEG-029 All Or Nothing and PEG-030 Can You Share? (the least tested; the sim can't exercise them).

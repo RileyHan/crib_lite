@@ -6,14 +6,15 @@
 [sub_resource type="Resource" id="Resource_v7iyg"]
 script = ExtResource("1_100jb")
 value = 2.0
-timing = 1
+duration = 1
+once_per = 3
 event_keys = PackedStringArray()
 
 [resource]
 script = ExtResource("2_87fsi")
 id = "PEG-015"
 display_name = "Strong Start"
-description = "The first scoring combination in a phase receives (+2) mult"
+description = "The first scoring combination in an encounter gains (+2) mult"
 rarity = 1
 base_price = 6
 effects = Array[ExtResource("1_100jb")]([SubResource("Resource_v7iyg")])
