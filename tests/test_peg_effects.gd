@@ -90,6 +90,9 @@ func _initialize() -> void:
 	_check(_score("PEG-014", [run3]), ScoreTable.points("run_3"), "Long Road: nothing for a run of 3")
 	_check(_score("PEG-014", [run5]), ScoreTable.points("run_5") + 10, "Long Road: +5 per card beyond 3")
 	_check(_score("PEG-015", [fifteen, pair]), base_fifteen * 3 + base_pair * 3, "Strong Start gives a permanent +2 mult starting with the first event")
+	var go_event := {"type": "go", "points": ScoreTable.POINTS_GO, "cards": _cards([4]), "description": "go", "key": "go"}
+	var last_event := {"type": "last_card", "points": ScoreTable.POINTS_LAST_CARD, "cards": _cards([4]), "description": "last_card", "key": "last_card"}
+	_check(_score("PEG-015", [go_event, last_event, fifteen]), ScoreTable.POINTS_GO + ScoreTable.POINTS_LAST_CARD + base_fifteen * 3, "Strong Start skips Go and Last Card and waits for a scoring combination")
 	var strong := ScoreState.new()
 	_score("PEG-015", [fifteen], strong)
 	_check(_score("PEG-015", [fifteen], strong), base_fifteen * 3, "Strong Start keeps its +2 but does not add again in the same encounter")

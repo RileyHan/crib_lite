@@ -73,6 +73,8 @@ enum Per { NONE, UNIT, CARDS, DISTINCT_RANKS, FACE_CARDS, RANK_BONUS, HAND_TYPES
 @export var per: Per = Per.NONE
 # Fires only on the last event of the phase being scored.
 @export var last_event_only := false
+# Ignores the pegging bonus events (Go, 31, Last Card) so only scoring combinations count.
+@export var combinations_only := false
 # Chance that an activation doubles its own bonus (rolled once per activation).
 @export_range(0.0, 1.0) var double_chance := 0.0
 # Streak: added to the amount per consecutive previous hand that scored this effect's category.
@@ -111,6 +113,8 @@ func effective_duration() -> int:
 
 
 func matches_category(event_type: String, chosen: String = "") -> bool:
+	if combinations_only and event_type in ["go", "go_said", "thirty_one", "last_card"]:
+		return false
 	var wanted := chosen if use_choice and chosen != "" else category
 	if wanted == "any":
 		return true

@@ -8,6 +8,7 @@ script = ExtResource("1_100jb")
 value = 2.0
 duration = 5
 once_per = 3
+combinations_only = true
 event_keys = PackedStringArray()
 
 [resource]
