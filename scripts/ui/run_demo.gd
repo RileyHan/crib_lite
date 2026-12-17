@@ -442,6 +442,10 @@ func _on_table_finished(table: Control, encounter: Encounter) -> void:
 	var score_text := "you %d" % encounter.totals[CribbageRound.PLAYER_ID] if CONFIG.chips_mult else "you %d - %d opponent" % [encounter.totals[CribbageRound.PLAYER_ID], encounter.totals[CribbageRound.OPPONENT_ID]]
 	log_text += "%s: %s (target %d) over %d hands. [b]%s[/b]\n" % [encounter.data.display_name, score_text, encounter.target_score(), encounter.hands_played, "WON +%d" % encounter.reward() if won else "LOST"]
 	run.finish_encounter()
+	var retrying := run.phase == RunState.Phase.IN_ENCOUNTER and run.current_encounter == encounter and not encounter.is_finished()
+	if retrying:
+		log_text += "Retry used: replaying %s.\n" % encounter.data.display_name
+		_play_view(encounter)
 	_refresh()
 
 

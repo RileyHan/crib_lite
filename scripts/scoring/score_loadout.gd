@@ -89,7 +89,7 @@ func begin_encounter() -> void:
 
 
 func end_encounter() -> void:
-	for peg in owned_pegs():
+	for peg in pegs:
 		state.peg_matches[peg.id] = int(state.peg_matches.get(peg.id, 0)) + 1
 	state.end_encounter()
 
@@ -493,10 +493,10 @@ const RUNAWAY_PENALTY := -10
 # Scoring events paid once the whole hand is finished (0-100 and Runaway). `earned` is everything the owner scored this hand.
 func end_of_hand_events(earned: int, ran_run: bool) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	if owns_peg("PEG-001") and earned <= 0:
+	if has_peg("PEG-001") and earned <= 0:
 		events.append(_hand_event("0-100", ZERO_TO_HUNDRED_BONUS, "0-100: no points this hand"))
 		item_triggered.emit("PEG-001")
-	if owns_peg("PEG-025"):
+	if has_peg("PEG-025"):
 		events.append(_hand_event("Runaway", RUNAWAY_BONUS if ran_run else RUNAWAY_PENALTY, "Runaway: a run scored" if ran_run else "Runaway: no run scored"))
 		item_triggered.emit("PEG-025")
 	return events

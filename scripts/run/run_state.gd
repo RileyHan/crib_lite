@@ -231,7 +231,7 @@ func finish_encounter() -> Phase:
 		else:
 			phase = Phase.SELECTING
 	elif loadout != null and current_encounter.can_retry() and loadout.consume_protection(is_boss(current_data)):
-		current_encounter.retry()
+		_restart_encounter()
 	elif not can_retry_with_item():
 		_end_run(false)
 	return phase
@@ -248,7 +248,16 @@ func retry_encounter() -> bool:
 		return false
 	if not loadout.consume_protection(is_boss(current_data)):
 		return false
-	return current_encounter.retry()
+	return _restart_encounter()
+
+
+# Resets the lost encounter and the loadout's per-encounter state so the retry starts clean.
+func _restart_encounter() -> bool:
+	if not current_encounter.retry():
+		return false
+	if loadout != null:
+		loadout.begin_encounter()
+	return true
 
 
 # Spends currency (for example in the shop). Returns false without changing anything if the player cannot afford it.
@@ -334,7 +343,7 @@ const PAYDAY_BONUS := 15
 
 # Payday! (PEG-027): +$15 for winning a match in two hands or fewer. Counted before Royal Seal doubles winnings.
 func owns_payday() -> bool:
-	return loadout != null and loadout.owns_peg("PEG-027") and current_encounter.hands_played <= 2
+	return loadout != null and loadout.has_peg("PEG-027") and current_encounter.hands_played <= 2
 
 
 func deck_id() -> String:

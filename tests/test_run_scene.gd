@@ -53,9 +53,9 @@ func _initialize() -> void:
 				tables_played += 1
 				await _play_table(table)
 			RunState.Phase.IN_ENCOUNTER:
-				scene._retry()
-				await process_frame
+				# A used retry reopens the same encounter's table automatically.
 				var table: Control = scene.get_child(scene.get_child_count() - 1)
+				assert(table.get_script() == TableScript, "Retry should reopen the table")
 				table.pace = 0.0
 				tables_played += 1
 				await _play_table(table)

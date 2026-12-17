@@ -164,6 +164,17 @@ func _initialize() -> void:
 	run.select_encounter(run.available_encounters()[0])
 	run.loadout.add_peg(_peg("PEG-027"))
 	_check(run.owns_payday(), true, "Payday: a fresh match counts as two hands or fewer")
+	run.loadout.unequip_peg("PEG-027")
+	_check(run.owns_payday(), false, "Payday: a stored peg pays nothing")
+	run.loadout.equip_peg("PEG-027")
+	_check(run.owns_payday(), true, "Payday: re-equipping restores the bonus")
+
+	ender.unequip_peg("PEG-001")
+	ender.unequip_peg("PEG-025")
+	_check(ender.end_of_hand_events(0, false).size(), 0, "stored 0-100 and Runaway do nothing")
+	ender.equip_peg("PEG-001")
+	ender.equip_peg("PEG-025")
+	_check(ender.end_of_hand_events(0, false).size(), 2, "re-equipped 0-100 and Runaway work again")
 
 	print("test_peg_effects: ", "all passed" if failures == 0 else "%d FAILED" % failures)
 	quit(1 if failures > 0 else 0)

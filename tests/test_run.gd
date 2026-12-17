@@ -131,6 +131,23 @@ func _initialize() -> void:
 	_check(retry_run.phase, RunState.Phase.IN_ENCOUNTER, "retry item replays the loss")
 	_check(retry_run.current_encounter.attempts, 2, "item retry starts a new attempt")
 	_check(retry_run.loadout.insurance_active, false, "retry item is consumed")
+	_check(retry_run.currency, 0, "a retried loss pays no reward")
+	_check(retry_run.current_encounter.hands_played, 0, "retry resets the encounter")
+	retry_run.loadout.bonus_hands = 2
+	retry_run.loadout.pocket_coins = 3
+	_check(retry_run.finish_encounter(), RunState.Phase.IN_ENCOUNTER, "finishing an unfinished retry changes nothing")
+	_check(retry_run.current_encounter.attempts, 2, "retry is applied once")
+	_force_result(retry_run, false)
+	_check(retry_run.phase, RunState.Phase.LOST, "a second loss with no protection ends the run")
+
+	# Item state from the lost attempt does not leak into the retry.
+	var reset_run := _new_run(3)
+	reset_run.loadout.insurance_active = true
+	reset_run.select_encounter(reset_run.regular_encounters[0])
+	reset_run.loadout.bonus_hands = 2
+	reset_run.loadout.pocket_coins = 3
+	_force_result(reset_run, false)
+	_check([reset_run.loadout.bonus_hands, reset_run.loadout.pocket_coins], [0, 0], "retry re-initializes encounter item state")
 
 	# Bosses cannot be retried for money.
 	var boss_run := _new_run(3)
