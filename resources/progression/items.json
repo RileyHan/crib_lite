@@ -299,7 +299,7 @@
                      "trigger":  "A scoring combination is scored",
                                           "conditions":  "The combination must be the first one scored during the encounter.",
                      "reward":  "(+2) Mult",
-                     "permanent":  false,
+                                                               "permanent":  true,
                      "categories":  "Mult, Conditional",
                      "rarity_label":  "Uncommon",
                      "price_label":  "6",
