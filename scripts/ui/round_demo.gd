@@ -43,11 +43,13 @@ var round_banked := false
 var hand_pegging := {CribbageRound.PLAYER_ID: 0, CribbageRound.OPPONENT_ID: 0}
 var banner: Label
 var banner_tween: Tween
-var sb_round: Label
 var sb_points: Label
 var sb_multi: Label
 var sb_total: Label
 var sb_info: Label
+var sb_winnings: Label
+var sb_opp_points: Label
+var sb_opp_multi: Label
 # Token use: the tray, a token waiting for a card click, and the pre-show window (That's Mine! and Mine Now).
 var token_tray: TokenTray
 var item_bar: ItemBar
@@ -96,8 +98,24 @@ func _build_scoreboard() -> void:
 	var box: VBoxContainer = $Root/LogPanel/LogBox
 	var board := VBoxContainer.new()
 	board.add_theme_constant_override("separation", 6)
-	sb_round = _scoreboard_label(26, Color.WHITE)
+	board.add_child(_scoreboard_label(16, Color("c8d0d8")))
+	(board.get_child(0) as Label).text = "Opponent"
+	var opp_pm := HBoxContainer.new()
+	opp_pm.add_theme_constant_override("separation", 6)
+	sb_opp_points = _scoreboard_pill(Color("f2c230"))
+	var opp_times := _scoreboard_label(28, Color("ff9a3c"))
+	opp_times.text = "x"
+	sb_opp_multi = _scoreboard_pill(Color("e8741c"))
+	opp_pm.add_child(sb_opp_points)
+	opp_pm.add_child(opp_times)
+	opp_pm.add_child(sb_opp_multi)
+	board.add_child(opp_pm)
+	var player_title := _scoreboard_label(16, Color("c8d0d8"))
+	player_title.text = "Player"
+	board.add_child(player_title)
 	sb_total = _scoreboard_label(18, Color("ffd54a"))
+	sb_total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sb_total.custom_minimum_size = Vector2(0, 48)
 	var pm := HBoxContainer.new()
 	pm.add_theme_constant_override("separation", 6)
 	sb_points = _scoreboard_pill(Color("1f7fe0"))
@@ -107,8 +125,9 @@ func _build_scoreboard() -> void:
 	pm.add_child(sb_points)
 	pm.add_child(times)
 	pm.add_child(sb_multi)
-	sb_info = _scoreboard_label(14, Color("c8d0d8"))
-	for item in [sb_round, pm, sb_total, sb_info]:
+	sb_info = _scoreboard_label(16, Color("c8d0d8"))
+	sb_winnings = _scoreboard_label(16, Color("ffd54a"))
+	for item in [pm, sb_total, sb_info, sb_winnings]:
 		board.add_child(item)
 	if run != null:
 		var info := Button.new()
@@ -117,8 +136,15 @@ func _build_scoreboard() -> void:
 		board.add_child(info)
 	box.add_child(board)
 	box.move_child(board, 0)
+	$Root/LogPanel/LogBox/LogTitle.visible = false
 	_set_points_multi(0, 1.0)
+	_set_opponent_points(0)
 	sb_total.text = ""
+
+
+func _set_opponent_points(points: int) -> void:
+	sb_opp_points.text = str(points)
+	sb_opp_multi.text = "1"
 
 
 func _scoreboard_label(size: int, color: Color) -> Label:
@@ -129,9 +155,9 @@ func _scoreboard_label(size: int, color: Color) -> Label:
 	return label
 
 
-func _scoreboard_pill(color: Color) -> Label:
-	var label := _scoreboard_label(34, Color.WHITE)
-	label.custom_minimum_size = Vector2(120, 56)
+func _scoreboard_pill(color: Color, font_size := 34, height := 56) -> Label:
+	var label := _scoreboard_label(font_size, Color.WHITE)
+	label.custom_minimum_size = Vector2(120, height)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var style := StyleBoxFlat.new()
@@ -157,14 +183,36 @@ func _set_points_multi(points: float, multi: float) -> void:
 func _animate_breakdown(breakdown: Dictionary) -> void:
 	sb_total.text = ""
 	for entry in breakdown["events"]:
-		_set_points_multi(entry["base_points"], entry["mult_before"])
-		sb_total.text = entry["name"]
-		await _pause(0.35)
+		var points: float = entry["points_before"]
+		var multi: float = entry["mult_before"]
+		_set_points_multi(points, multi)
+		sb_total.text = "%s %s x %s" % [entry["name"], ScoreLoadout._format(points), ScoreLoadout._format(multi)]
+		await _pause(0.45)
+		for effect in entry["effects"]:
+			# Every activation pulses its peg, token or relic and shows what it changed.
+			if encounter != null and encounter.loadout != null:
+				encounter.loadout.item_triggered.emit(str(effect["source_id"]))
+			var caption := str(effect["source_name"])
+			if effect["applies_to"] == "current":
+				match effect["kind_name"]:
+					"points":
+						points += effect["value"]
+						caption += " +%s" % ScoreLoadout._format(effect["value"])
+					"add_mult":
+						multi += effect["value"]
+						caption += " +%s mult" % ScoreLoadout._format(effect["value"])
+					"times_mult":
+						multi *= effect["value"]
+						caption += " x%s mult" % ScoreLoadout._format(effect["value"])
+				_set_points_multi(points, multi)
+			else:
+				caption += " (later)"
+			sb_total.text = "%s: %s x %s" % [caption, ScoreLoadout._format(points), ScoreLoadout._format(multi)]
+			await _pause(0.55)
 		if not entry["effects"].is_empty():
 			_set_points_multi(entry["points_after"], entry["mult_after"])
-			await _pause(0.45)
 		sb_total.text = "%s: %d" % [entry["name"], entry["final_score"]]
-		await _pause(0.3)
+		await _pause(0.4)
 	sb_total.text = "Total %d" % breakdown["final_score"]
 	await _pause(0.7)
 
@@ -198,10 +246,11 @@ func _pause(seconds: float) -> void:
 
 
 # Flashes a message in the middle of the screen, then fades it out.
-func _show_banner(text: String, hold := 1.4) -> void:
+func _show_banner(text: String, hold := 1.4, color := Color("ffd54a")) -> void:
 	if pace <= 0.0:
 		return
 	banner.text = text
+	banner.add_theme_color_override("font_color", color)
 	if banner_tween != null:
 		banner_tween.kill()
 	banner.modulate.a = 1.0
@@ -245,18 +294,38 @@ func _build_log_buttons() -> void:
 # The log lives in the external console window; this panel shows the scoring table in its place.
 func _build_scoring_table() -> void:
 	scoring_table = ScoringTablePanel.new()
+	scoring_table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var box: VBoxContainer = $Root/LogPanel/LogBox
-	box.add_child(scoring_table)
-	box.move_child(scoring_table, box.get_child_count() - 2)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(scoring_table)
+	box.add_child(scroll)
+	box.move_child(scroll, box.get_child_count() - 2)
 	log_label.visible = false
-	var toggle := Button.new()
-	toggle.text = "Show Log"
-	toggle.pressed.connect(func() -> void:
-		log_label.visible = not log_label.visible
-		scoring_table.visible = not log_label.visible
-		toggle.text = "Show Table" if log_label.visible else "Show Log")
-	action_button.get_parent().add_child(toggle)
 	_refresh_scoring_table()
+
+
+func _pulse_cards(cards: Array) -> void:
+	var rows: Array = [player_row, opponent_row, pile_row, cut_row]
+	rows.append_array(crib_rows.values())
+	for row in rows:
+		for child in row.get_children():
+			if child is CardUI and cards.has(child.card_data):
+				child.pulse()
+
+
+func _flash_combination(event: Dictionary) -> void:
+	_pulse_cards(event.get("cards", []))
+	if scoring_table == null:
+		return
+	if event.get("type", "") == "run" and not ScoreTable.TABLE.has(str(event.get("key", ""))):
+		scoring_table.highlight(ScoreTable.run_key(event["cards"].size()))
+		return
+	for candidate in [str(event.get("key", "")), str(event.get("type", ""))]:
+		if ScoreTable.TABLE.has(candidate):
+			scoring_table.highlight(candidate)
+			return
 
 
 func _refresh_scoring_table() -> void:
@@ -299,12 +368,8 @@ func _on_action_button_pressed() -> void:
 					action_button.disabled = true
 					encounter_finished.emit()
 					return
-				if encounter.can_retry():
-					encounter.retry()
-					_log("\n[b][color=gold]##### Retry: attempt %d #####[/color][/b]" % encounter.attempts)
-				else:
-					encounter = Encounter.new(ENCOUNTER_DATA, player_deck, opponent_deck)
-					_log("\n[b][color=gold]##### New game #####[/color][/b]")
+				encounter = Encounter.new(ENCOUNTER_DATA, player_deck, opponent_deck)
+				_log("\n[b][color=gold]##### New game #####[/color][/b]")
 			_start_round()
 
 
@@ -357,9 +422,9 @@ func _complete_cut(index: int) -> void:
 	cut_row.add_child(card_ui)
 	_log("[b]Cut:[/b] %s (cut by %s)" % [Scoring.card_text(cut_card), _name(cutter)])
 	if cut_card.rank == 11:
-		_log("   His Heels: %s +2" % _name(round_state.dealer_id))
+		_log("   His Heels: %s +%d" % [_name(round_state.dealer_id), ScoreTable.POINTS_HIS_HEELS])
 		_refresh_table()
-		await _show_banner("His Heels! %s +2" % _name(round_state.dealer_id), 1.6)
+		await _show_banner("His Heels! %s +%d" % [_name(round_state.dealer_id), ScoreTable.POINTS_HIS_HEELS], 1.6)
 	else:
 		await _pause(1.0)
 	_log("[b]- Pegging -[/b]")
@@ -418,7 +483,9 @@ func _play_card(id: String, card: PlayingCard) -> void:
 	var result := pegging.play(id, card)
 	_log("%s plays %s (count %d)" % [_tag(id), Scoring.card_text(card), new_count])
 	var banners: Array[String] = []
+	var banner_events: Array[Dictionary] = []
 	var breakdowns: Array[Dictionary] = []
+	var breakdown_events: Array[Dictionary] = []
 	var plain_points := 0
 	var plain_title := ""
 	var has_breakdown := false
@@ -432,35 +499,53 @@ func _play_card(id: String, card: PlayingCard) -> void:
 		if event["type"] == "go_said":
 			_log("   %s" % event["description"])
 			banners.append("%s GO!" % ("You say" if event["owner_id"] == CribbageRound.PLAYER_ID else "Opponent says"))
+			banner_events.append({})
 		elif event["type"] == "chips_mult":
 			_log_breakdown(event["breakdown"], "   ")
 			breakdowns.append(event["breakdown"])
+			breakdown_events.append(event)
 		else:
 			_log("   %s (+%d)" % [event["description"], event["points"]])
 			match event["type"]:
 				"go":
 					banners.append("Go: %s +1" % _name(event["owner_id"]))
+					banner_events.append(event)
 				"thirty_one":
 					banners.append("31!  %s +2" % _name(event["owner_id"]))
+					banner_events.append(event)
 				"last_card":
 					banners.append("Last card: %s +1" % _name(event["owner_id"]))
+					banner_events.append(event)
 	var count_reset := pegging.pile.is_empty()
 	if count_reset:
 		_log("   [i]Count resets to 0[/i]")
+	for event in result["events"]:
+		_hold_points(str(event.get("owner_id", id)), int(event["points"]))
 	_refresh_table()
 	if count_reset:
 		# Keep the finished pile on screen so the player can see what just happened.
 		_show_pile(shown_pile, new_count)
-	for text in banners:
-		await _show_banner(text, 1.5)
-	for breakdown in breakdowns:
-		await _animate_breakdown(breakdown)
+	# Plain scores post as soon as the card lands; banner and Chips x Mult events post as they are shown.
+	for event in result["events"]:
+		if event["type"] in ["chips_mult", "go", "thirty_one", "last_card"] or int(event["points"]) <= 0:
+			continue
+		_flash_combination(event)
+		_reveal_points(str(event.get("owner_id", id)), int(event["points"]))
+		await _pause(0.6)
+	for i in banners.size():
+		await _show_banner(banners[i], 1.5)
+		if not banner_events[i].is_empty():
+			_reveal_points(str(banner_events[i].get("owner_id", id)), int(banner_events[i]["points"]))
+	for i in breakdowns.size():
+		await _animate_breakdown(breakdowns[i])
+		_reveal_points(str(breakdown_events[i].get("owner_id", id)), int(breakdown_events[i]["points"]))
 	if not has_breakdown and _chips_mult_mode() and id == CribbageRound.PLAYER_ID:
 		await _show_plain_points(plain_title, plain_points)
 	if banners.is_empty() and breakdowns.is_empty() and plain_points == 0:
 		await _pause(0.5)
 	elif count_reset:
 		await _pause(0.4)
+	_release_points()
 	_refresh_table()
 
 
@@ -488,6 +573,9 @@ func _finish_round() -> void:
 		await _pre_show()
 	var ended_early := round_state.winner_id != ""
 	var results := round_state.score_show()
+	for entry in results:
+		if not str(entry["label"]).begins_with("Pegging") and not str(entry["label"]).begins_with("His Heels"):
+			_hold_points(str(entry["owner_id"]), int(entry["result"]["total"]))
 	_refresh_table(true)
 	if ended_early:
 		_log("[b][color=gold]%s reached the target score of %d during pegging - the hand ends immediately.[/color][/b]" % [_name(round_state.winner_id), encounter.target_score()])
@@ -506,14 +594,21 @@ func _finish_round() -> void:
 			_log("[b][color=lime]You won the encounter! Reward: %d[/color][/b]" % encounter.reward())
 			_update_status("You won! Reward: %d." % encounter.reward())
 		Encounter.Outcome.LOST:
-			action_button.text = "Continue" if embedded else "Retry (cost %d)" % encounter.retry_cost()
+			action_button.text = "Continue" if embedded else "New Game"
 			_log("[b][color=red]You lost the encounter.[/color][/b]")
 			_update_status("You lost the encounter.")
+			await _show_banner("DEFEAT\n%s" % _loss_reason(), 2.4, Color("e5484d"))
 		_:
 			action_button.text = "Next Hand"
 			_update_status("Hand complete. Dealer swaps next hand.")
 	action_button.disabled = false
 	busy = false
+
+
+func _loss_reason() -> String:
+	if encounter.totals[CribbageRound.OPPONENT_ID] >= encounter.target_score():
+		return "Opponent reached the target"
+	return "Out of hands"
 
 
 func _refresh_table(reveal := false) -> void:
@@ -561,25 +656,57 @@ func _show_pile(cards: Array[PlayingCard], count: int) -> void:
 		pile_label.text = "That's Mine! The opponent offers this card"
 
 
+# Points the engine has already banked but the screen has not revealed yet, per owner.
+var score_lag := {}
+
+
+func _hold_points(id: String, points: int) -> void:
+	score_lag[id] = int(score_lag.get(id, 0)) + points
+
+
+func _reveal_points(id: String, points: int) -> void:
+	score_lag[id] = maxi(0, int(score_lag.get(id, 0)) - points)
+	_update_scores()
+
+
+func _release_points() -> void:
+	score_lag.clear()
+	_update_scores()
+
+
 func _update_scores() -> void:
 	for id in score_labels:
-		var live: int = 0 if round_banked else round_state.scores[id]
-		var text := "%s\nPegging: %d\nGame: %d" % [_name(id), hand_pegging[id], encounter.totals[id] + live]
+		var lag := int(score_lag.get(id, 0))
+		var live: int = 0 if round_banked else round_state.scores[id] - lag
+		var peg_shown: int = hand_pegging[id] - (lag if round_state.phase == CribbageRound.Phase.PEGGING else 0)
+		var text := "%s\nPegging: %d\nGame: %d" % [_name(id), peg_shown, encounter.totals[id] + live]
+		if id == CribbageRound.OPPONENT_ID:
+			_set_opponent_points(live)
 		if _chips_mult_mode():
 			if id == CribbageRound.PLAYER_ID:
 				text += " / %d" % encounter.target_score()
-				sb_round.text = "Round score  %d / %d" % [encounter.totals[id] + live, encounter.target_score()]
-				sb_info.text = "Hands left %d   |   Pegging +%d" % [encounter.hands_remaining(), hand_pegging[id]]
+				sb_info.text = "Hands left %d" % encounter.hands_remaining()
 				if run != null:
-					sb_info.text += "\nWinnings $%d   |   Round %d/%d" % [run.currency, mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
+					sb_info.text += "   |   Round %d/%d" % [mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
+					sb_winnings.text = "Winnings $%d" % run.currency
 		if id == CribbageRound.PLAYER_ID and encounter.perks != null and encounter.perks.multiplier() > 1:
 			text += "\nMultiplier: x%d" % encounter.perks.multiplier()
 		score_labels[id].text = text
 
 
+const ROW_MAX_WIDTH := 540.0
+const ROW_CARD_WIDTH := 96.0
+const ROW_DEFAULT_SEPARATION := 8
+
+
 func _fill_row(row: HBoxContainer, cards: Array[PlayingCard], face_down: bool, clickable: bool, compact := false) -> void:
 	for child in row.get_children():
+		row.remove_child(child)
 		child.queue_free()
+	if not compact and row.size_flags_horizontal & Control.SIZE_EXPAND != 0:
+		# A full hand overlaps slightly so the row never pushes the side panels off screen.
+		var fitted := (ROW_MAX_WIDTH - cards.size() * ROW_CARD_WIDTH) / maxf(cards.size() - 1, 1)
+		row.add_theme_constant_override("separation", mini(ROW_DEFAULT_SEPARATION, int(floorf(fitted))))
 	for card in cards:
 		var card_ui := _make_card(card, face_down, compact)
 		row.add_child(card_ui)
@@ -633,7 +760,7 @@ func _log_show(results: Array[Dictionary]) -> void:
 		var title := "%s %s" % [who, "pegging" if label.begins_with("Pegging") else ("crib" if label.begins_with("Crib") else "hand")]
 		if label.begins_with("Pegging"):
 			# Pegging was already logged and animated live; recap its total so all three scores are shown.
-			if chips_mult:
+			if chips_mult and mine:
 				await _show_plain_points(title, int(result["total"]), true)
 			continue
 		_log("[b]%s: %d[/b]" % [label, result["total"]])
@@ -641,7 +768,7 @@ func _log_show(results: Array[Dictionary]) -> void:
 		for event in result["events"]:
 			if event["type"] == "chips_mult":
 				shown_breakdown = true
-		if chips_mult:
+		if chips_mult and mine:
 			if shown_breakdown:
 				sb_total.text = title
 				await _pause(0.5)
@@ -651,8 +778,14 @@ func _log_show(results: Array[Dictionary]) -> void:
 			if event["type"] == "chips_mult":
 				_log_breakdown(event["breakdown"], "   ")
 				await _animate_breakdown(event["breakdown"])
+				_reveal_points(str(entry["owner_id"]), int(event["points"]))
 				continue
 			_log("   %s (+%d): %s" % [event["description"], event["points"], Scoring.cards_text(event["cards"])])
+			if int(event["points"]) > 0:
+				_flash_combination(event)
+				_reveal_points(str(entry["owner_id"]), int(event["points"]))
+				await _pause(0.6)
+	_release_points()
 
 
 # Chips x Mult mode is on whenever the encounter carries a score loadout.

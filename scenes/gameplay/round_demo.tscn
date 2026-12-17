@@ -55,8 +55,9 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="OpponentScore" type="Label" parent="Root/Margin/Layout/OpponentArea"]
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+clip_text = true
 
 [node name="OpponentRow" type="HBoxContainer" parent="Root/Margin/Layout/OpponentArea"]
 custom_minimum_size = Vector2(0, 132)
@@ -66,12 +67,13 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="OpponentCribBox" type="VBoxContainer" parent="Root/Margin/Layout/OpponentArea"]
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
 [node name="OpponentCribLabel" type="Label" parent="Root/Margin/Layout/OpponentArea/OpponentCribBox"]
 layout_mode = 2
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="OpponentCribRow" type="HBoxContainer" parent="Root/Margin/Layout/OpponentArea/OpponentCribBox"]
 layout_mode = 2
@@ -111,8 +113,9 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="PlayerScore" type="Label" parent="Root/Margin/Layout/PlayerArea"]
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+clip_text = true
 
 [node name="PlayerRow" type="HBoxContainer" parent="Root/Margin/Layout/PlayerArea"]
 custom_minimum_size = Vector2(0, 132)
@@ -122,12 +125,13 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="PlayerCribBox" type="VBoxContainer" parent="Root/Margin/Layout/PlayerArea"]
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
 [node name="PlayerCribLabel" type="Label" parent="Root/Margin/Layout/PlayerArea/PlayerCribBox"]
 layout_mode = 2
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="PlayerCribRow" type="HBoxContainer" parent="Root/Margin/Layout/PlayerArea/PlayerCribBox"]
 layout_mode = 2

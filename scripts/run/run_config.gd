@@ -32,7 +32,7 @@ extends Resource
 @export var target_growth_pct := 0.0
 # Chips x Mult mode: multiplier applied to Stage 1 (index 0) targets only; later stages are unaffected.
 @export var first_stage_target_mult := 1.0
-# Chips x Mult mode: extra multiplier on the Stage 1 boss target only (stacks with first_stage_target_mult).
+# Chips x Mult mode: multiplier applied to the Stage 1 boss target only, instead of first_stage_target_mult.
 @export var first_stage_boss_target_mult := 1.0
 @export var starting_pegs: Array[PegData] = []
 @export var starting_relics: Array[RelicData] = []
@@ -138,9 +138,10 @@ func _scaled(template: EncounterData, stage_index: int, tier_offset: int) -> Enc
 	if chips_mult:
 		data.target_score = roundi(float(data.target_score) * pow(1.0 + target_growth_pct, stage_index)) * maxi(score_scale, 1)
 		if stage_index == 0:
-			data.target_score = roundi(float(data.target_score) * first_stage_target_mult)
 			if tier_offset > 0:
 				data.target_score = roundi(float(data.target_score) * first_stage_boss_target_mult)
+			else:
+				data.target_score = roundi(float(data.target_score) * first_stage_target_mult)
 		data.player_head_start = 0
 	var profile := profile_for_stage(stage_index, tier_offset + template.ai_tier_offset)
 	if profile != null:

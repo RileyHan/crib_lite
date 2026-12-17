@@ -231,25 +231,23 @@ func finish_encounter() -> Phase:
 			phase = Phase.SELECTING
 	elif loadout != null and current_encounter.can_retry() and loadout.consume_protection(is_boss(current_data)):
 		current_encounter.retry()
-	elif not can_afford_retry():
+	elif not can_retry_with_item():
 		_end_run(false)
 	return phase
 
 
-# Boss encounters can never be retried for money; only Insurance or Safety Net save a lost boss.
-func can_afford_retry() -> bool:
-	return current_encounter != null and current_encounter.can_retry() and not is_boss(current_data) \
-		and currency >= current_encounter.retry_cost()
+# Retries come only from items: Insurance, Replay or Safety Net (boss only). Money never buys a retry.
+func can_retry_with_item() -> bool:
+	return current_encounter != null and current_encounter.can_retry() and loadout != null \
+		and loadout.protection_available(is_boss(current_data))
 
 
 func retry_encounter() -> bool:
-	if phase != Phase.IN_ENCOUNTER or not can_afford_retry():
+	if phase != Phase.IN_ENCOUNTER or not can_retry_with_item():
 		return false
-	var cost := current_encounter.retry_cost()
-	if not current_encounter.retry():
+	if not loadout.consume_protection(is_boss(current_data)):
 		return false
-	_add_currency(-cost)
-	return true
+	return current_encounter.retry()
 
 
 # Spends currency (for example in the shop). Returns false without changing anything if the player cannot afford it.

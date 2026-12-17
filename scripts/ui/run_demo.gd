@@ -205,7 +205,6 @@ func _refresh() -> void:
 			_build_deals()
 		RunState.Phase.IN_ENCOUNTER:
 			_add_label("You lost %s." % run.current_data.display_name)
-			_add_button("Retry (cost %d)" % run.current_encounter.retry_cost(), _retry)
 			_add_button("Abandon run", _abandon)
 		RunState.Phase.SHOP:
 			_build_shop()
@@ -254,7 +253,7 @@ func _build_deals() -> void:
 	options_box.add_child(row)
 	var available := run.available_encounters()
 	var colors := [Color("2a74c8"), Color("c8962a"), Color("a84aa8")]
-	var titles := ["The Cut", "The Deal"]
+	var titles := ["The Deal", "The Cut"]
 	var stage_list: Array[EncounterData] = []
 	stage_list.append_array(run.regular_encounters)
 	stage_list.append(run.boss_encounter)
@@ -452,13 +451,6 @@ func _on_table_finished(table: Control, encounter: Encounter) -> void:
 	log_text += "%s: %s (target %d) over %d hands. [b]%s[/b]\n" % [encounter.data.display_name, score_text, encounter.target_score(), encounter.hands_played, "WON +%d" % encounter.reward() if won else "LOST"]
 	run.finish_encounter()
 	_refresh()
-
-
-func _retry() -> void:
-	if run.retry_encounter():
-		_play_view(run.current_encounter)
-	else:
-		_refresh()
 
 
 func _abandon() -> void:

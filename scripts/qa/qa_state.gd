@@ -71,7 +71,7 @@ static func _encounter(run: RunState, encounter: Encounter) -> Dictionary:
 		"hands_played": encounter.hands_played,
 		"hands_remaining": encounter.hands_remaining(),
 		"retry_cost": encounter.retry_cost(),
-		"can_afford_retry": run.can_afford_retry(),
+		"can_retry_with_item": run.can_retry_with_item(),
 		"round": {"active": false},
 	}
 	if encounter.current_round != null:
