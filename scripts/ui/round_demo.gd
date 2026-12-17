@@ -710,7 +710,8 @@ func _update_scores() -> void:
 			text = "%s\nPegging: %d\nGame: %d" % [_name(id), peg_shown, game_total]
 			_set_opponent_points(live)
 		else:
-			sb_parts.text = "Pegging: %d\nHand: %s\nCrib: %s" % [peg_shown, _part_text("hand"), _part_text("crib")]
+			var crib_text := "Crib: %s" % _part_text("crib") if int(hand_parts["crib"]) >= 0 else "Opponent's Crib"
+			sb_parts.text = "Pegging: %d\nHand: %s\n%s" % [peg_shown, _part_text("hand"), crib_text]
 		if _chips_mult_mode():
 			if id == CribbageRound.PLAYER_ID:
 				text += " / %d" % encounter.target_score()
