@@ -531,6 +531,11 @@ func _play_card(id: String, card: PlayingCard) -> void:
 				"last_card":
 					banners.append("Last card: %s +%d" % [_name(event["owner_id"]), event["points"]])
 					banner_events.append(event)
+	if id == CribbageRound.PLAYER_ID and card.enhancements.has("pocket_change"):
+		_log("   Pocket Change (+$%d)" % ScoreLoadout.POCKET_CHANGE_COINS)
+		banners.append("Pocket Change: +$%d" % ScoreLoadout.POCKET_CHANGE_COINS)
+		banner_events.append({})
+		_update_scores()
 	var count_reset := pegging.pile.is_empty()
 	if count_reset:
 		_log("   [i]Count resets to 0[/i]")
