@@ -12,8 +12,6 @@ extends Resource
 @export var hand_limit := 4
 @export var reward := 5
 @export var difficulty := 1
-# Currency charged to retry after a loss.
-@export var retry_cost := 3
 # When the player meets the target and ties the opponent, play extra hands until someone leads.
 # When disabled, such a tie counts as a loss.
 @export var sudden_death_enabled := true

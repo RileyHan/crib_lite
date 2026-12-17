@@ -220,13 +220,6 @@ func can_retry() -> bool:
 	return outcome == Outcome.LOST
 
 
-# Cost the player owes to retry; 0 when a retry is not available.
-func retry_cost() -> int:
-	if not can_retry():
-		return 0
-	return maxi(0, data.retry_cost - (perks.retry_discount() if perks != null else 0))
-
-
 # Restarts a lost encounter from scratch with the original dealer order.
 func retry() -> bool:
 	if not can_retry():

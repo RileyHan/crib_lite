@@ -15,7 +15,6 @@ extends Resource
 @export var profiles: Array[AIProfile] = []
 @export var target_growth := 3
 @export var reward_growth := 1
-@export var retry_cost_growth := 1
 # The player's head start in the first stages shrinks by this much per stage (never below 0).
 @export var head_start_decay := 1
 # Every perk that can appear in this run (starter picks and, later, the shop).
@@ -132,7 +131,6 @@ func _scaled(template: EncounterData, stage_index: int, tier_offset: int) -> Enc
 	data.id = "%s_s%d" % [template.id, stage_index + 1]
 	data.target_score = template.target_score + target_growth * stage_index
 	data.reward = template.reward + reward_growth * stage_index
-	data.retry_cost = template.retry_cost + retry_cost_growth * stage_index
 	data.difficulty = template.difficulty + stage_index
 	data.player_head_start = maxi(0, template.player_head_start - head_start_decay * stage_index)
 	if chips_mult:

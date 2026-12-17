@@ -12,7 +12,6 @@ target_score = 38
 hand_limit = 4
 reward = 5
 difficulty = 2
-retry_cost = 2
 sudden_death_enabled = true
 player_head_start = 5
 ai_tier_offset = 1

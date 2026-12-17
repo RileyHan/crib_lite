@@ -59,7 +59,6 @@ func _initialize() -> void:
 	var late := config.build_stage(9, RandomNumberGenerator.new())
 	_check(late["boss"].target_score > early["boss"].target_score, true, "targets grow by stage")
 	_check(late["boss"].reward > early["boss"].reward, true, "rewards grow by stage")
-	_check(late["boss"].retry_cost > early["boss"].retry_cost, true, "retry costs grow by stage")
 	_check(config.profile_for_stage(0).id, "easy", "first stage faces the easiest profile")
 	_check(config.profile_for_stage(9).id, "hard", "last stage faces the hardest profile")
 	_check(late["boss"].opponent_profile.id, "hard", "late boss uses a hard profile")

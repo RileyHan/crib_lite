@@ -198,6 +198,8 @@ func _refresh() -> void:
 			_build_deals()
 		RunState.Phase.IN_ENCOUNTER:
 			_add_label("You lost %s." % run.current_data.display_name)
+			if run.current_encounter != null and not run.current_encounter.is_finished():
+				_add_button("Resume encounter", _resume_encounter)
 			_add_button("Abandon run", _abandon)
 		RunState.Phase.SHOP:
 			_build_shop()
@@ -447,6 +449,10 @@ func _on_table_finished(table: Control, encounter: Encounter) -> void:
 		log_text += "Retry used: replaying %s.\n" % encounter.data.display_name
 		_play_view(encounter)
 	_refresh()
+
+
+func _resume_encounter() -> void:
+	_play_view(run.current_encounter)
 
 
 func _abandon() -> void:

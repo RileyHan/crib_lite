@@ -176,7 +176,6 @@ func _test_encounter() -> void:
 	data.target_score = 20
 	data.hand_limit = 3
 	data.reward = 5
-	data.retry_cost = 4
 	var plain := Encounter.new(data, DeckScript.new("player"), DeckScript.new("opponent"))
 	_check(plain.target_score(), 20, "no perks leaves the target alone")
 	_check(plain.hand_limit(), 3, "no perks leaves the hand limit alone")
@@ -185,8 +184,6 @@ func _test_encounter() -> void:
 	_check(perked.hand_limit(), 4, "Extra Hand adds a hand")
 	perked.outcome = Encounter.Outcome.WON
 	_check(perked.reward(), 7, "Tip Jar raises the reward")
-	perked.outcome = Encounter.Outcome.LOST
-	_check(perked.retry_cost(), 2, "Haggler discounts the retry")
 
 	var expiring := Encounter.new(data, DeckScript.new("player"), DeckScript.new("opponent"), "opponent", null, _manager(["hot_streak"]))
 	expiring._finish(Encounter.Outcome.WON)

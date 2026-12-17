@@ -17,7 +17,6 @@ func _data(target: int, limit: int = 4, sudden_death := true) -> EncounterData:
 	data.hand_limit = limit
 	data.sudden_death_enabled = sudden_death
 	data.reward = 7
-	data.retry_cost = 2
 	return data
 
 
@@ -101,14 +100,12 @@ func _initialize() -> void:
 	var short := no_sudden
 	# Retry resets state, keeps the cost, and counts attempts.
 	_check(short.can_retry(), true, "a loss can be retried")
-	_check(short.retry_cost(), 2, "retry cost comes from the data")
 	_check(short.retry(), true, "retry succeeds")
 	_check(short.outcome, Encounter.Outcome.IN_PROGRESS, "retry restarts the encounter")
 	_check(short.totals["player"] + short.totals["opponent"], 0, "retry clears totals")
 	_check(short.hands_played, 0, "retry clears hand count")
 	_check(short.attempts, 2, "retry increments attempts")
 	_check(win.retry(), false, "a win cannot be retried")
-	_check(win.retry_cost(), 0, "no retry cost on a win")
 
 	# Dealer alternates, starting with the configured dealer.
 	var dealers := _encounter(_data(10))

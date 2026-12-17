@@ -12,5 +12,4 @@ target_score = 30
 hand_limit = 4
 reward = 3
 difficulty = 1
-retry_cost = 1
 sudden_death_enabled = true

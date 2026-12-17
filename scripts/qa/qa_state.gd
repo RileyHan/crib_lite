@@ -70,7 +70,6 @@ static func _encounter(run: RunState, encounter: Encounter) -> Dictionary:
 		"hand_limit": encounter.hand_limit(),
 		"hands_played": encounter.hands_played,
 		"hands_remaining": encounter.hands_remaining(),
-		"retry_cost": encounter.retry_cost(),
 		"can_retry_with_item": run.can_retry_with_item(),
 		"round": {"active": false},
 	}
