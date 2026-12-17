@@ -40,6 +40,9 @@ var selected_cards: Array[PlayingCard] = []
 var busy := false
 var cutting := false
 var round_banked := false
+# The hand being played, captured when it is dealt; encounter.hands_played advances as soon as the hand ends.
+var shown_hands_played := 0
+var shown_sudden_death := false
 var hand_pegging := {CribbageRound.PLAYER_ID: 0, CribbageRound.OPPONENT_ID: 0}
 var banner: Label
 var banner_tween: Tween
@@ -266,7 +269,11 @@ func _start_round() -> void:
 	round_banked = false
 	cutting = false
 	hand_pegging = {CribbageRound.PLAYER_ID: 0, CribbageRound.OPPONENT_ID: 0}
-	var hand_text := "Sudden death" if encounter.in_sudden_death else "Hand %d/%d" % [encounter.hands_played + 1, encounter.hand_limit()]
+	shown_hands_played = encounter.hands_played
+	shown_sudden_death = encounter.in_sudden_death
+	sb_total.text = ""
+	_set_points_multi(0, 1.0)
+	var hand_text := _hand_text()
 	_log("\n[b][color=gold]===== %s  |  Dealer: %s =====[/color][/b]" % [hand_text, _name(round_state.dealer_id)])
 	_clear_cut_row()
 	_refresh_table()
@@ -303,6 +310,8 @@ func _build_scoring_table() -> void:
 	box.add_child(scroll)
 	box.move_child(scroll, box.get_child_count() - 2)
 	log_label.visible = false
+	if encounter != null and encounter.loadout != null and not encounter.loadout.changed.is_connected(_refresh_scoring_table):
+		encounter.loadout.changed.connect(_refresh_scoring_table)
 	_refresh_scoring_table()
 
 
@@ -323,7 +332,7 @@ func _flash_combination(event: Dictionary) -> void:
 		scoring_table.highlight(ScoreTable.run_key(event["cards"].size()))
 		return
 	for candidate in [str(event.get("key", "")), str(event.get("type", ""))]:
-		if ScoreTable.TABLE.has(candidate):
+		if scoring_table.has_row(candidate):
 			scoring_table.highlight(candidate)
 			return
 
@@ -685,7 +694,7 @@ func _update_scores() -> void:
 		if _chips_mult_mode():
 			if id == CribbageRound.PLAYER_ID:
 				text += " / %d" % encounter.target_score()
-				sb_info.text = "Hands left %d" % encounter.hands_remaining()
+				sb_info.text = "Hands left %d" % _hands_left()
 				if run != null:
 					sb_info.text += "   |   Round %d/%d" % [mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
 					sb_winnings.text = "Winnings $%d" % run.currency
@@ -817,8 +826,19 @@ func _tag(id: String) -> String:
 	return "[color=%s]%s[/color]" % [PLAYER_COLOR if id == CribbageRound.PLAYER_ID else OPPONENT_COLOR, _name(id)]
 
 
+func _hand_text() -> String:
+	if shown_sudden_death:
+		return "Sudden death"
+	return "Hand %d/%d" % [mini(shown_hands_played + 1, encounter.hand_limit()), encounter.hand_limit()]
+
+
+# Hands left including the one on the table, so it only drops when the next hand is dealt.
+func _hands_left() -> int:
+	return maxi(0, encounter.hand_limit() - shown_hands_played)
+
+
 func _update_status(message: String) -> void:
-	var hand_text := "Sudden death" if encounter.in_sudden_death else "Hand %d/%d" % [mini(encounter.hands_played + 1, encounter.hand_limit()), encounter.hand_limit()]
+	var hand_text := _hand_text()
 	status_label.text = "%s: %s   |   Dealer: %s   |   Target %d\n%s" % [encounter.data.display_name, hand_text, _name(round_state.dealer_id), encounter.target_score(), message]
 
 

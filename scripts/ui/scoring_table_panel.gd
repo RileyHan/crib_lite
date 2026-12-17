@@ -27,7 +27,7 @@ func _init() -> void:
 	add_child(grid)
 	for heading in ["Combination", "Pts", "Mult"]:
 		grid.add_child(_cell(heading, Color("c8d0d8")))
-	var rows: Array = [["go", "Go", ScoreTable.POINTS_GO], ["last_card", "Last Card", ScoreTable.POINTS_LAST_CARD]]
+	var rows: Array = [["go", "Go", ScoreTable.POINTS_GO], ["last_card", "Last Card", ScoreTable.POINTS_LAST_CARD], ["thirty_one", "31", ScoreTable.POINTS_THIRTY_ONE]]
 	for key in ScoreTable.TABLE:
 		rows.append([key, ScoreTable.display_name(key), ScoreTable.points(key)])
 	for row in rows:
@@ -58,6 +58,10 @@ func _init() -> void:
 
 const BASE_FONT := 11
 const FLASH_FONT := 17
+
+
+func has_row(key: String) -> bool:
+	return _rows.has(key)
 
 
 # Makes a scored combination's row grow and glow briefly so the player sees what just scored.
