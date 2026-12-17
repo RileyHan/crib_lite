@@ -66,6 +66,7 @@ func _init(run_config: RunConfig, player: CardDeck, opponent: CardDeck, rng: Ran
 	if config.chips_mult:
 		loadout = ScoreLoadout.new(CribbageRound.PLAYER_ID, _rng)
 		loadout.coins_provider = func() -> int: return currency
+		loadout.currency_sink = func(amount: int) -> void: _add_currency(amount)
 		loadout.deck_card_provider = func() -> void: player_deck.add_card(_rng.randi_range(1, 13), _rng.randi_range(0, 3) as PlayingCard.Suit)
 		for peg in config.starting_pegs:
 			loadout.add_peg(peg)

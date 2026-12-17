@@ -527,13 +527,13 @@ func _play_card(id: String, card: PlayingCard) -> void:
 			_log("   %s (+%d)" % [event["description"], event["points"]])
 			match event["type"]:
 				"go":
-					banners.append("Go: %s +1" % _name(event["owner_id"]))
+					banners.append("Go: %s +%d" % [_name(event["owner_id"]), event["points"]])
 					banner_events.append(event)
 				"thirty_one":
-					banners.append("31!  %s +2" % _name(event["owner_id"]))
+					banners.append("31!  %s +%d" % [_name(event["owner_id"]), event["points"]])
 					banner_events.append(event)
 				"last_card":
-					banners.append("Last card: %s +1" % _name(event["owner_id"]))
+					banners.append("Last card: %s +%d" % [_name(event["owner_id"]), event["points"]])
 					banner_events.append(event)
 	var count_reset := pegging.pile.is_empty()
 	if count_reset:
@@ -552,6 +552,11 @@ func _play_card(id: String, card: PlayingCard) -> void:
 		_reveal_points(str(event.get("owner_id", id)), int(event["points"]))
 		await _pause(0.6)
 	for i in banners.size():
+		if not banner_events[i].is_empty():
+			_flash_combination(banner_events[i])
+			if _chips_mult_mode() and banner_events[i].get("owner_id", id) == CribbageRound.PLAYER_ID:
+				_set_points_multi(int(banner_events[i]["points"]), 1.0)
+				sb_total.text = "%s +%d" % [banner_events[i]["description"], banner_events[i]["points"]]
 		await _show_banner(banners[i], 1.5)
 		if not banner_events[i].is_empty():
 			_reveal_points(str(banner_events[i].get("owner_id", id)), int(banner_events[i]["points"]))

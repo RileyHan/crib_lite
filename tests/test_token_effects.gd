@@ -40,9 +40,21 @@ func _initialize() -> void:
 	_test_round_tokens()
 	_test_between_hands()
 	_test_tray()
+	_test_pocket_change()
 	if failures == 0:
 		print("test_token_effects: all passed")
 	quit(1 if failures > 0 else 0)
+
+
+func _test_pocket_change() -> void:
+	var loadout := ScoreLoadout.new()
+	var paid := [0]
+	loadout.currency_sink = func(amount: int) -> void: paid[0] += amount
+	var card := PlayingCard.new(5, PlayingCard.Suit.HEARTS, "player")
+	card.add_enhancement("pocket_change")
+	loadout.note_play(card)
+	_check(paid[0], 3, "Pocket Change pays $3 as soon as the card is played")
+	_check(loadout.pocket_coins, 0, "nothing is deferred to the payout when paid immediately")
 
 
 func _test_capacity() -> void:

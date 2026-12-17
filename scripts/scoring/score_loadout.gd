@@ -19,6 +19,8 @@ var slot_limit: Callable
 var relics: Array[RelicData] = []
 # Returns the owner's current coins; used by coin-scaling effects.
 var coins_provider: Callable
+# Pays currency into the run immediately (Pocket Change).
+var currency_sink: Callable
 var rng: RandomNumberGenerator
 # Cards of the hand being counted (including the starter); set by the round before counting so suit and "every card" conditions work.
 var hand_cards: Array = []
@@ -389,7 +391,11 @@ func has_hook(hook: String) -> bool:
 # Marks the owner's first played card of the hand (Dealer Relic).
 func note_play(card: PlayingCard) -> void:
 	if card.enhancements.has("pocket_change"):
-		pocket_coins += POCKET_CHANGE_COINS
+		# Paid the moment the card is played; without a run to pay into, it falls back to the encounter payout.
+		if currency_sink.is_valid():
+			currency_sink.call(POCKET_CHANGE_COINS)
+		else:
+			pocket_coins += POCKET_CHANGE_COINS
 	for relic in relics:
 		for effect in relic.effects:
 			if effect.require_mark != "" and not state.marks.has(effect.require_mark):
