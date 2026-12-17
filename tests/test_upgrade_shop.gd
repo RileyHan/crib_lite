@@ -49,11 +49,9 @@ func _initialize() -> void:
 	var second := fresh.available_encounters()[0]
 	_check(fresh.can_skip(second), false, "skips are limited per stage")
 	var run := _shop_run(3, 100)
-	_check(run.starter_offer.is_empty(), true, "no starter perks in Chips x Mult")
 	_check(run.phase, RunState.Phase.SHOP, "run is in the shop")
 	var shop := run.upgrade_shop
 	_check(shop != null, true, "upgrade shop opens after a boss")
-	_check(run.shop == null, true, "perk shop stays closed")
 	var token_offers := shop.offers.filter(func(o: Resource) -> bool: return o is TokenData)
 	_check(token_offers.size(), 2, "every shop stocks two tokens")
 	_check(shop.offers.size(), 5, "three pegs or relics plus two tokens")

@@ -9,16 +9,13 @@ signal encounter_started(encounter: Encounter)
 signal currency_changed(amount: int)
 signal stage_cleared(stage_number: int)
 signal run_finished(won: bool)
-signal perk_gained(perk: PerkData)
-signal shop_opened(shop: Shop)
 signal upgrade_shop_opened(shop: UpgradeShop)
 signal deck_unlocked(deck_id: String)
 
-enum Phase { SELECTING, IN_ENCOUNTER, SHOP, WON, LOST, STARTER_PERK, STARTER_PEG, STARTER_RELIC }
+enum Phase { SELECTING, IN_ENCOUNTER, SHOP, WON, LOST, STARTER_PEG, STARTER_RELIC }
 
 var config: RunConfig
 var phase: Phase = Phase.SELECTING
-var perks := PerkManager.new()
 var loadout: ScoreLoadout
 # Account profile that receives Career Points from every encounter of this run (null = not tracked).
 var career: CareerProgression:
@@ -30,9 +27,7 @@ var career: CareerProgression:
 # True once this run's Stage 1 boss is beaten; pegs cannot be bought before that. Resets with every new run.
 var boss_defeated := false
 var _capacity: CapacityTrack
-var shop: Shop
 var upgrade_shop: UpgradeShop
-var starter_offer: Array[PerkData] = []
 var starter_peg_offer: Array[PegData] = []
 var starter_relic_offer: Array[RelicData] = []
 var stage_index := 0
@@ -74,8 +69,6 @@ func _init(run_config: RunConfig, player: CardDeck, opponent: CardDeck, rng: Ran
 			if not loadout.has_relic(relic.id):
 				loadout.add_relic(relic)
 		currency += loadout.start_currency_bonus()
-	perks.perk_added.connect(func(perk: PerkData) -> void: perk_gained.emit(perk))
-	starter_offer = config.starter_offer(_rng)
 	starter_peg_offer = config.starter_peg_offer(_rng)
 	starter_relic_offer = config.starter_relic_offer(_rng)
 	if not starter_relic_offer.is_empty():
@@ -83,10 +76,8 @@ func _init(run_config: RunConfig, player: CardDeck, opponent: CardDeck, rng: Ran
 		phase = Phase.STARTER_RELIC
 	elif not starter_peg_offer.is_empty():
 		phase = Phase.STARTER_PEG
-	elif starter_offer.is_empty():
-		_begin_stage()
 	else:
-		phase = Phase.STARTER_PERK
+		_begin_stage()
 
 
 # Chips x Mult mode: takes the one relic kept for the whole run and begins the first stage.
@@ -107,16 +98,6 @@ func choose_starter_peg(peg: PegData) -> bool:
 		return false
 	loadout.add_peg(peg)
 	starter_peg_offer.clear()
-	_begin_stage()
-	return true
-
-
-# Takes the free starter perk and begins the first stage.
-func choose_starter_perk(perk: PerkData) -> bool:
-	if phase != Phase.STARTER_PERK or not starter_offer.has(perk):
-		return false
-	perks.add_perk(perk)
-	starter_offer.clear()
 	_begin_stage()
 	return true
 
@@ -180,7 +161,7 @@ func select_encounter(data: EncounterData) -> Encounter:
 	if phase != Phase.SELECTING or not available_encounters().has(data):
 		return null
 	current_data = data
-	current_encounter = Encounter.new(data, player_deck, opponent_deck, CribbageRound.PLAYER_ID, _rng, perks)
+	current_encounter = Encounter.new(data, player_deck, opponent_deck, CribbageRound.PLAYER_ID, 	_rng)
 	current_encounter.loadout = loadout
 	current_encounter.career = career
 	current_encounter.capacity = capacity_track()
@@ -276,7 +257,6 @@ func spend(amount: int) -> bool:
 func leave_shop() -> bool:
 	if phase != Phase.SHOP:
 		return false
-	shop = null
 	upgrade_shop = null
 	stage_index += 1
 	_begin_stage()
@@ -373,9 +353,6 @@ func _open_shop() -> void:
 		upgrade_shop = UpgradeShop.new(shop_config, pegs, relics, loadout, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng, tokens)
 		upgrade_shop.relics_sellable = false
 		upgrade_shop_opened.emit(upgrade_shop)
-		return
-	shop = Shop.new(shop_config, config.perk_pool, perks, stage_number(), func() -> int: return currency, spend, func(amount: int) -> void: _add_currency(amount), _rng)
-	shop_opened.emit(shop)
 
 
 func _end_run(won: bool) -> void:

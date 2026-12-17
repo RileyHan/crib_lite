@@ -75,7 +75,6 @@ static func restore(data: Dictionary, config: RunConfig, career: CareerProgressi
 		card.enhancements = entry.get("enh", {})
 		card.second_suit = int(entry.get("second", -1))
 		card.value_bonus = int(entry.get("bonus", 0))
-	run.starter_offer.clear()
 	run.starter_peg_offer.clear()
 	run.starter_relic_offer.clear()
 	run.stage_index = int(data.get("stage_index", 0))

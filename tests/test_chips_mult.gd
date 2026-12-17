@@ -152,7 +152,6 @@ func _test_run() -> void:
 	_check(run.loadout.pegs.size(), 0, "run starts with no pegs")
 	_check(run.phase, RunState.Phase.SELECTING, "no starter picks")
 	_check(run.loadout.relics.size(), 1, "run holds one chosen relic")
-	_check(run.starter_offer.is_empty(), true, "perks are retired in Chips x Mult")
 	var encounter := run.select_encounter(run.available_encounters()[0])
 	_check(encounter.loadout == run.loadout, true, "encounter uses the run loadout")
 	_check(encounter.dealer_for_hand(0), "player", "player starts with the crib")

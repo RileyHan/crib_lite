@@ -724,8 +724,6 @@ func _update_scores() -> void:
 				if run != null:
 					sb_info.text += "   |   Round %d/%d" % [mini(run.stage_number(), run.config.stage_count), run.config.stage_count]
 					sb_winnings.text = "Winnings $%d" % run.currency
-		if id == CribbageRound.PLAYER_ID and encounter.perks != null and encounter.perks.multiplier() > 1:
-			text += "\nMultiplier: x%d" % encounter.perks.multiplier()
 		score_labels[id].text = text
 
 

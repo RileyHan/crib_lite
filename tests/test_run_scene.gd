@@ -42,8 +42,6 @@ func _initialize() -> void:
 				scene._choose_starter_relic(scene.run.starter_relic_offer[0])
 			RunState.Phase.STARTER_PEG:
 				scene._choose_starter_peg(scene.run.starter_peg_offer[0])
-			RunState.Phase.STARTER_PERK:
-				scene._choose_starter(scene.run.starter_offer[0])
 			RunState.Phase.SELECTING:
 				scene._play_encounter(scene.run.available_encounters()[0])
 				await process_frame

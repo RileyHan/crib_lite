@@ -25,8 +25,6 @@ var pegging: Pegging
 var phase: Phase = Phase.DISCARD
 var scores: Dictionary = {PLAYER_ID: 0, OPPONENT_ID: 0}
 var show_results: Array[Dictionary] = []
-# Perks of the player seat; null when the round is played without perks.
-var perks: PerkManager
 # Every score change in the order it happened, used to decide who reached a target first.
 var score_log: Array[Dictionary] = []
 # Set by the encounter: the round ends the moment someone's carried-in total plus this hand's score reaches the target.
@@ -87,10 +85,6 @@ func deal(rng: RandomNumberGenerator = null) -> void:
 		var pile: Array[PlayingCard] = decks[PLAYER_ID].cards
 		if not pile.is_empty():
 			revealed_card = pile[(rng if rng != null else RandomNumberGenerator.new()).randi_range(0, pile.size() - 1)]
-	if perks != null:
-		for event in perks.dispatch(PerkData.Trigger.HAND_STARTED, {"owner_id": perks.owner_id, "scope": "deal"}):
-			_bank(perks.owner_id, event["points"])
-			show_results.append({"label": "Perk: %s" % event["description"], "owner_id": perks.owner_id, "result": {"total": event["points"], "events": [event]}})
 
 
 # Cards dealt to a seat: 6, plus the Open Table relic's extra cards for the player.
@@ -482,7 +476,6 @@ var _peg_log: Array[Dictionary] = []
 
 func _start_pegging() -> void:
 	pegging = Pegging.new({PLAYER_ID: hands[PLAYER_ID].cards, OPPONENT_ID: hands[OPPONENT_ID].cards}, nondealer_id())
-	pegging.perks = perks
 	pegging.loadout = loadout
 	pegging.deck_id = deck_id
 	_peg_banked = {PLAYER_ID: 0, OPPONENT_ID: 0}
@@ -650,16 +643,6 @@ func cleanup() -> void:
 
 
 func _add_result(label: String, id: String, result: Dictionary, scope := "", hand_cards: Array = []) -> void:
-	if perks != null and scope != "":
-		var context := {"owner_id": id, "scope": scope, "events": result["events"].duplicate()}
-		for event in perks.dispatch(PerkData.Trigger.SHOW_SCORED, context):
-			result["events"].append(event)
-			result["total"] += event["points"]
-		var multiplied := perks.multiplier_event(id, result["total"])
-		if not multiplied.is_empty():
-			result["events"].append(multiplied)
-			result["total"] += multiplied["points"]
-		perks.grow_multipliers(PerkData.Trigger.SHOW_SCORED, context)
 	if loadout != null and id == loadout.owner_id and scope != "":
 		show_events[id][scope].append_array(result["events"])
 		loadout.hand_cards = hand_cards

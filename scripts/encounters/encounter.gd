@@ -21,7 +21,6 @@ var hands_played := 0
 var attempts := 1
 var in_sudden_death := false
 var current_round: CribbageRound
-var perks: PerkManager
 # Chips x Mult mode: when set, only the player can win by reaching the target and the hand limit is final.
 var loadout: ScoreLoadout
 # Optional account profile; every positive player score in this encounter's rounds is awarded as Career Points.
@@ -49,13 +48,12 @@ var _first_dealer_id: String
 var _rng: RandomNumberGenerator
 
 
-func _init(encounter_data: EncounterData, player: CardDeck, opponent: CardDeck, first_dealer: String = CribbageRound.PLAYER_ID, rng: RandomNumberGenerator = null, perk_manager: PerkManager = null) -> void:
+func _init(encounter_data: EncounterData, player: CardDeck, opponent: CardDeck, first_dealer: String = CribbageRound.PLAYER_ID, rng: RandomNumberGenerator = null) -> void:
 	data = encounter_data
 	player_deck = player
 	opponent_deck = opponent
 	_first_dealer_id = first_dealer
 	_rng = rng
-	perks = perk_manager
 	totals = _starting_totals()
 
 
@@ -63,14 +61,13 @@ func _starting_totals() -> Dictionary:
 	return {CribbageRound.PLAYER_ID: data.player_head_start, CribbageRound.OPPONENT_ID: 0}
 
 
-# Target and hand limit after perk modifiers.
 func target_score() -> int:
-	return maxi(1, data.target_score + (perks.target_delta() if perks != null else 0))
+	return maxi(1, data.target_score)
 
 
 func hand_limit() -> int:
 	var relic_hands := (loadout.hook_amount("extra_hand") + loadout.bonus_hands) if loadout != null else 0
-	return maxi(1, data.hand_limit + (perks.hand_limit_delta() if perks != null else 0) + relic_hands)
+	return maxi(1, data.hand_limit + relic_hands)
 
 
 func is_finished() -> bool:
@@ -96,7 +93,6 @@ func start_hand() -> CribbageRound:
 		dealer = loadout.next_dealer
 		loadout.next_dealer = ""
 	current_round = CribbageRound.new(player_deck, opponent_deck, dealer)
-	current_round.perks = perks
 	current_round.loadout = loadout
 	current_round.deck_id = deck_id
 	current_round.favor_used = favor_spent
@@ -109,8 +105,6 @@ func start_hand() -> CribbageRound:
 	current_round.target = target_score()
 	current_round.final_hand = hands_played + 1 >= hand_limit()
 	current_round.carried = totals.duplicate()
-	if perks != null:
-		perks.begin_hand()
 	current_round.deal(_rng)
 	hand_started.emit(hands_played + 1, dealer)
 	return current_round
@@ -168,8 +162,6 @@ func finish_hand() -> Outcome:
 	current_round = null
 	if loadout != null:
 		loadout.end_hand()
-	if perks != null:
-		perks.end_hand()
 	hand_finished.emit(hands_played, hand_scores)
 	_judge(first_to_target)
 	return outcome
@@ -211,8 +203,6 @@ func _finish(result: Outcome) -> void:
 	removed_pool = [] as Array[PlayingCard]
 	if loadout != null:
 		loadout.end_encounter()
-	if perks != null:
-		perks.end_encounter()
 	finished.emit(result)
 
 
@@ -242,4 +232,4 @@ func retry() -> bool:
 func reward() -> int:
 	if outcome != Outcome.WON:
 		return 0
-	return data.reward + (perks.reward_bonus() if perks != null else 0)
+	return data.reward

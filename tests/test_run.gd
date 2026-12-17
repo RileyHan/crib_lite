@@ -20,8 +20,6 @@ func _new_run(seed_value: int = 1, run_config: RunConfig = null) -> RunState:
 		run.choose_starter_relic(run.starter_relic_offer[0])
 	if run.phase == RunState.Phase.STARTER_PEG:
 		run.choose_starter_peg(run.starter_peg_offer[0])
-	if run.phase == RunState.Phase.STARTER_PERK:
-		run.choose_starter_perk(run.starter_offer[0])
 	return run
 
 

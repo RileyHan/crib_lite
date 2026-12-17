@@ -17,10 +17,6 @@ extends Resource
 @export var reward_growth := 1
 # The player's head start in the first stages shrinks by this much per stage (never below 0).
 @export var head_start_decay := 1
-# Every perk that can appear in this run (starter picks and, later, the shop).
-@export var perk_pool: Array[PerkData] = []
-# Number of starter perks offered at the start of a run (the player keeps one).
-@export var starter_choices := 3
 # Shop balance; a default ShopConfig is used when unset.
 @export var shop_config: ShopConfig
 # Chips x Mult mode: the player's score goes through pegs and relics and only the player can win.
@@ -49,20 +45,6 @@ extends Resource
 # Skipping a regular encounter counts it as cleared (so the boss can unlock) but pays only this much.
 @export var max_skips_per_stage := 1
 @export var skip_reward := 2
-
-
-# Random selection of starter perks from the pool; empty when the pool has none or in Chips x Mult mode, which retires perks.
-func starter_offer(rng: RandomNumberGenerator) -> Array[PerkData]:
-	var offer: Array[PerkData] = []
-	if chips_mult:
-		return offer
-	var candidates: Array[PerkData] = []
-	for perk in perk_pool:
-		if perk.starter:
-			candidates.append(perk)
-	while offer.size() < starter_choices and not candidates.is_empty():
-		offer.append(candidates.pop_at(rng.randi_range(0, candidates.size() - 1)))
-	return offer
 
 
 func is_relic_available(relic: RelicData) -> bool:
