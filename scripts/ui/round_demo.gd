@@ -43,6 +43,12 @@ var round_banked := false
 # The hand being played, captured when it is dealt; encounter.hands_played advances as soon as the hand ends.
 var shown_hands_played := 0
 var shown_sudden_death := false
+# Crib / Hand recap for the player; -1 means "not scored this hand". Pegging comes from hand_pegging.
+var hand_parts := {"crib": -1, "hand": -1}
+# Game totals as of the start of the hand; the hand's combined score is only added once the player continues.
+var shown_totals := {}
+var show_started := false
+var sb_parts: Label
 var hand_pegging := {CribbageRound.PLAYER_ID: 0, CribbageRound.OPPONENT_ID: 0}
 var banner: Label
 var banner_tween: Tween
@@ -130,7 +136,8 @@ func _build_scoreboard() -> void:
 	pm.add_child(sb_multi)
 	sb_info = _scoreboard_label(16, Color("c8d0d8"))
 	sb_winnings = _scoreboard_label(16, Color("ffd54a"))
-	for item in [pm, sb_total, sb_info, sb_winnings]:
+	sb_parts = _scoreboard_label(14, Color("c8d0d8"))
+	for item in [pm, sb_total, sb_parts, sb_info, sb_winnings]:
 		board.add_child(item)
 	if run != null:
 		var info := Button.new()
@@ -216,7 +223,7 @@ func _animate_breakdown(breakdown: Dictionary) -> void:
 			_set_points_multi(entry["points_after"], entry["mult_after"])
 		sb_total.text = "%s: %d" % [entry["name"], entry["final_score"]]
 		await _pause(0.4)
-	sb_total.text = "Total %d" % breakdown["final_score"]
+	sb_total.text = ""
 	await _pause(0.7)
 
 
@@ -271,6 +278,9 @@ func _start_round() -> void:
 	hand_pegging = {CribbageRound.PLAYER_ID: 0, CribbageRound.OPPONENT_ID: 0}
 	shown_hands_played = encounter.hands_played
 	shown_sudden_death = encounter.in_sudden_death
+	shown_totals = encounter.totals.duplicate()
+	show_started = false
+	hand_parts = {"crib": 0 if round_state.dealer_id == CribbageRound.PLAYER_ID else -1, "hand": -1}
 	sb_total.text = ""
 	_set_points_multi(0, 1.0)
 	var hand_text := _hand_text()
@@ -581,6 +591,7 @@ func _finish_round() -> void:
 	if round_state.winner_id == "" and round_state.phase == CribbageRound.Phase.SHOW:
 		await _pre_show()
 	var ended_early := round_state.winner_id != ""
+	show_started = true
 	var results := round_state.score_show()
 	for entry in results:
 		if not str(entry["label"]).begins_with("Pegging") and not str(entry["label"]).begins_with("His Heels"):
@@ -683,14 +694,22 @@ func _release_points() -> void:
 	_update_scores()
 
 
+func _part_text(key: String) -> String:
+	return "-" if int(hand_parts[key]) < 0 else str(hand_parts[key])
+
+
 func _update_scores() -> void:
 	for id in score_labels:
 		var lag := int(score_lag.get(id, 0))
 		var live: int = 0 if round_banked else round_state.scores[id] - lag
 		var peg_shown: int = hand_pegging[id] - (lag if round_state.phase == CribbageRound.Phase.PEGGING else 0)
-		var text := "%s\nPegging: %d\nGame: %d" % [_name(id), peg_shown, encounter.totals[id] + live]
+		var game_total: int = int(shown_totals.get(id, encounter.totals[id])) + (hand_pegging[id] if show_started else live)
+		var text := "%s\nGame: %d" % [_name(id), game_total]
 		if id == CribbageRound.OPPONENT_ID:
+			text = "%s\nPegging: %d\nGame: %d" % [_name(id), peg_shown, game_total]
 			_set_opponent_points(live)
+		else:
+			sb_parts.text = "Crib: %s\nHand: %s\nPegging: %d" % [_part_text("crib"), _part_text("hand"), peg_shown]
 		if _chips_mult_mode():
 			if id == CribbageRound.PLAYER_ID:
 				text += " / %d" % encounter.target_score()
@@ -767,34 +786,40 @@ func _log_show(results: Array[Dictionary]) -> void:
 		var mine: bool = entry["owner_id"] == CribbageRound.PLAYER_ID
 		var who := "Your" if mine else "Opponent's"
 		var title := "%s %s" % [who, "pegging" if label.begins_with("Pegging") else ("crib" if label.begins_with("Crib") else "hand")]
+		var part_key := "crib" if label.begins_with("Crib") else "hand"
 		if label.begins_with("Pegging"):
-			# Pegging was already logged and animated live; recap its total so all three scores are shown.
-			if chips_mult and mine:
-				await _show_plain_points(title, int(result["total"]), true)
+			# Pegging was already animated live and sits in the Pegging line of the recap.
 			continue
 		_log("[b]%s: %d[/b]" % [label, result["total"]])
-		var shown_breakdown := false
-		for event in result["events"]:
-			if event["type"] == "chips_mult":
-				shown_breakdown = true
 		if chips_mult and mine:
-			if shown_breakdown:
-				sb_total.text = title
+			_set_hand_part(part_key, 0)
+			if int(result["total"]) == 0:
+				sb_total.text = "%s: 0" % title
 				await _pause(0.5)
-			else:
-				await _show_plain_points(title, int(result["total"]), true)
 		for event in result["events"]:
 			if event["type"] == "chips_mult":
 				_log_breakdown(event["breakdown"], "   ")
 				await _animate_breakdown(event["breakdown"])
+				if chips_mult and mine:
+					_set_hand_part(part_key, int(hand_parts[part_key]) + int(event["points"]))
 				_reveal_points(str(entry["owner_id"]), int(event["points"]))
 				continue
 			_log("   %s (+%d): %s" % [event["description"], event["points"], Scoring.cards_text(event["cards"])])
 			if int(event["points"]) > 0:
 				_flash_combination(event)
+				if chips_mult and mine:
+					_set_points_multi(int(event["points"]), 1.0)
+					sb_total.text = "%s +%d" % [event["description"], event["points"]]
+					_set_hand_part(part_key, int(hand_parts[part_key]) + int(event["points"]))
 				_reveal_points(str(entry["owner_id"]), int(event["points"]))
 				await _pause(0.6)
 	_release_points()
+
+
+# Records one combination's points in the Crib / Hand / Pegging recap and refreshes it.
+func _set_hand_part(key: String, value: int) -> void:
+	hand_parts[key] = value
+	_update_scores()
 
 
 # Chips x Mult mode is on whenever the encounter carries a score loadout.

@@ -33,6 +33,8 @@ func _initialize() -> void:
 	await process_frame
 	assert(scene.round_state.phase == CribbageRound.Phase.DISCARD, "Next hand should start")
 	assert(scene.sb_total.text == "", "Previous hand's total must clear when the next hand starts")
+	assert(scene.sb_parts.text.contains("Pegging: 0"), "Crib / Hand / Pegging recap resets for the new hand")
+	assert(scene.shown_totals == scene.encounter.totals, "Game total only advances once the player continues")
 	assert(scene._hand_text().begins_with("Hand %d/" % (scene.encounter.hands_played + 1)), "Counter shows the hand being played")
 	assert(scene.scoring_table.has_row("thirty_one"), "Scoring table lists 31")
 	assert(scene._loss_reason() == "Out of hands", "Falling short reports running out of hands")
