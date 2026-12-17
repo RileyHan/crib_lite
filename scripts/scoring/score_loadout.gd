@@ -256,6 +256,11 @@ func add_token(token: TokenData) -> bool:
 	return true
 
 
+# Mult for one combination: the base plus Powered Up upgrades.
+func combination_mult(key: String) -> int:
+	return ScoreTable.mult(key) + int(powered.get(key, 0))
+
+
 # Powered Up: +1 Mult for one combination, for the rest of the run.
 func power_up(key: String) -> void:
 	powered[key] = int(powered.get(key, 0)) + 1

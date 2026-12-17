@@ -29,15 +29,6 @@ theme_override_font_sizes/font_size = 48
 text = "SKUNKED"
 horizontal_alignment = 1
 
-[node name="Status" type="Label" parent="CenterContainer/Menu"]
-layout_mode = 2
-text = "Milestone 2: card and deck systems."
-horizontal_alignment = 1
-
-[node name="NewRunButton" type="Button" parent="CenterContainer/Menu"]
-layout_mode = 2
-text = "New Run"
-
 [node name="CareerButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
 text = "Career Progression"
@@ -52,17 +43,16 @@ text = "Card and Deck Demo"
 
 [node name="RoundDemoButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
-text = "Play Cribbage Round (Milestone 3)"
+text = "Play Cribbage Round"
 
 [node name="RunDemoButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
-text = "Run Map (choose deck and relic)"
+text = "Run Map"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/Menu"]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="CenterContainer/Menu/NewRunButton" to="." method="_on_new_run_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/CareerButton" to="." method="_on_career_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/CompendiumButton" to="." method="_on_compendium_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Menu/CardDemoButton" to="." method="_on_card_demo_button_pressed"]

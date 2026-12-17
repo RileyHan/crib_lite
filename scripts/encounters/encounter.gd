@@ -182,11 +182,9 @@ func _judge(first_to_target: String = "") -> void:
 	var player_total: int = totals[CribbageRound.PLAYER_ID]
 	var opponent_total: int = totals[CribbageRound.OPPONENT_ID]
 	var player_hit := player_total >= target_score()
-	var opponent_hit := opponent_total >= target_score() and loadout == null
-	if loadout != null:
-		if player_hit:
-			_finish(Outcome.WON)
-		elif hands_played >= hand_limit():
+	var opponent_hit := opponent_total >= target_score()
+	if loadout != null and not player_hit and not opponent_hit:
+		if hands_played >= hand_limit():
 			_finish(Outcome.LOST)
 		return
 	if player_hit or opponent_hit:

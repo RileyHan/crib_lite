@@ -41,9 +41,15 @@ func _build_layout() -> void:
 	header = Label.new()
 	header.add_theme_font_size_override("font_size", 24)
 	layout.add_child(header)
+	var options_scroll := ScrollContainer.new()
+	options_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	options_scroll.size_flags_stretch_ratio = 4.0
+	options_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	layout.add_child(options_scroll)
 	options_box = VBoxContainer.new()
+	options_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	options_box.add_theme_constant_override("separation", 8)
-	layout.add_child(options_box)
+	options_scroll.add_child(options_box)
 	log_label = RichTextLabel.new()
 	log_label.bbcode_enabled = true
 	log_label.selection_enabled = true
@@ -129,6 +135,10 @@ func _new_run() -> void:
 		run = RunState.new(CONFIG, DeckScript.new(CribbageRound.PLAYER_ID), DeckScript.new(CribbageRound.OPPONENT_ID))
 		run.career = Career.progression
 	run.deck_unlocked.connect(_on_deck_unlocked)
+	if run.loadout != null:
+		var item_bar := ItemBar.new()
+		item_bar.setup(run.loadout)
+		map_root.add_child(item_bar)
 	if not Career.progression.milestone_reached.is_connected(_on_milestone):
 		Career.progression.milestone_reached.connect(_on_milestone)
 	log_text = "[b]New run started.[/b] Play each encounter at the table; clear a boss to visit the shop.\n"
@@ -191,8 +201,8 @@ func _refresh() -> void:
 			for peg in run.starter_peg_offer:
 				_icon_button(_shop_button("%s [%s]\n%s" % [peg.display_name, _rarity_name(peg), peg.description], Color("2e9e4f"), _choose_starter_peg.bind(peg)), peg)
 		RunState.Phase.SELECTING:
-			_add_label("Beat The Skunk to clear the round. Skipping a blind pays a small bonus instead of the full reward.")
-			_build_blinds()
+			_add_label("Beat The Skunk to clear the round. Skipping a deal pays a small bonus instead of the full reward.")
+			_build_deals()
 		RunState.Phase.IN_ENCOUNTER:
 			_add_label("You lost %s." % run.current_data.display_name)
 			_add_button("Retry (cost %d)" % run.current_encounter.retry_cost(), _retry)
@@ -209,7 +219,7 @@ func _refresh() -> void:
 	_autosave()
 
 
-# Saves at the points RunSave supports (blind select and shop); a finished run clears the save.
+# Saves at the points RunSave supports (deal select and shop); a finished run clears the save.
 func _autosave() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
@@ -221,7 +231,7 @@ func _autosave() -> void:
 func _prompt_text() -> String:
 	match run.phase:
 		RunState.Phase.SELECTING:
-			return "Choose your next Blind"
+			return "Choose your next Deal"
 		RunState.Phase.SHOP:
 			return "Shop"
 		RunState.Phase.STARTER_RELIC:
@@ -229,7 +239,7 @@ func _prompt_text() -> String:
 		RunState.Phase.STARTER_PEG:
 			return "Pick a starting peg"
 		RunState.Phase.IN_ENCOUNTER:
-			return "Blind failed"
+			return "Deal failed"
 		RunState.Phase.WON:
 			return "Run won!"
 		RunState.Phase.LOST:
@@ -237,14 +247,14 @@ func _prompt_text() -> String:
 	return "Skunked"
 
 
-# One Balatro-style card per encounter in the stage: small and big blinds, then the boss.
-func _build_blinds() -> void:
+# One card per encounter in the stage: the small and big deals, then the boss.
+func _build_deals() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	options_box.add_child(row)
 	var available := run.available_encounters()
 	var colors := [Color("2a74c8"), Color("c8962a"), Color("a84aa8")]
-	var titles := ["The Deal", "The Cut"]
+	var titles := ["The Cut", "The Deal"]
 	var stage_list: Array[EncounterData] = []
 	stage_list.append_array(run.regular_encounters)
 	stage_list.append(run.boss_encounter)
@@ -252,10 +262,10 @@ func _build_blinds() -> void:
 		var data := stage_list[index]
 		var color: Color = colors[2] if run.is_boss(data) else colors[mini(index, 1)]
 		var title: String = "The Skunk" if run.is_boss(data) else titles[mini(index, 1)]
-		row.add_child(_blind_card(data, title, color, available.has(data)))
+		row.add_child(_deal_card(data, title, color, available.has(data)))
 
 
-func _blind_card(data: EncounterData, title: String, color: Color, selectable: bool) -> Control:
+func _deal_card(data: EncounterData, title: String, color: Color, selectable: bool) -> Control:
 	var cleared := run.completed_ids.has(data.id)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(230, 0)
@@ -301,7 +311,7 @@ func _blind_card(data: EncounterData, title: String, color: Color, selectable: b
 	box.add_child(reward)
 	if not run.is_boss(data):
 		var skip := Button.new()
-		skip.text = "Skip Blind (+$%d)" % CONFIG.skip_reward
+		skip.text = "Skip Deal (+$%d)" % CONFIG.skip_reward
 		skip.disabled = not run.can_skip(data)
 		skip.pressed.connect(_skip.bind(data))
 		box.add_child(skip)

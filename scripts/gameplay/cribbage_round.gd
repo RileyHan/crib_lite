@@ -5,6 +5,7 @@ extends RefCounted
 
 const DEAL_SIZE := 6
 const KEEP_SIZE := 4
+const MAX_HAND_SIZE := 6
 const PLAYER_ID := "player"
 const OPPONENT_ID := "opponent"
 
@@ -94,9 +95,7 @@ func deal(rng: RandomNumberGenerator = null) -> void:
 
 # Cards dealt to a seat: 6, plus the Open Table relic's extra cards for the player.
 func deal_size(id: String) -> int:
-	if id == PLAYER_ID and loadout != null:
-		return DEAL_SIZE + loadout.hook_amount("extra_card") + retained_extra
-	return DEAL_SIZE
+	return DEAL_SIZE + extra_cards(id)
 
 
 # Only two cards ever go to the crib; cards gained from relics or tokens stay in the player's hand.
@@ -104,10 +103,14 @@ func discard_count(id: String) -> int:
 	return hands[id].size() - KEEP_SIZE - (extra_cards(id))
 
 
+# The kept hand never exceeds MAX_HAND_SIZE cards, so extras from relics and pegs are capped.
 func extra_cards(id: String) -> int:
-	if id != PLAYER_ID or loadout == null:
-		return retained_extra if id == PLAYER_ID else 0
-	return loadout.hook_amount("extra_card") + retained_extra
+	if id != PLAYER_ID:
+		return 0
+	var extra := retained_extra
+	if loadout != null:
+		extra += loadout.hook_amount("extra_card")
+	return clampi(extra, 0, MAX_HAND_SIZE - KEEP_SIZE)
 
 
 # Peek-a-boo: shows the opponent's hand before pegging begins. Returns true when it triggered.
@@ -684,8 +687,7 @@ func _bank(id: String, points: int) -> void:
 			loadout.encounter_points += points
 		score_log.append({"id": id, "points": points})
 		points_earned.emit(id, points)
-		var can_win := loadout == null or id == loadout.owner_id
-		if can_win and target > 0 and winner_id == "" and int(carried[id]) + scores[id] >= target:
+		if target > 0 and winner_id == "" and int(carried[id]) + scores[id] >= target:
 			winner_id = id
 			if pegging != null and phase == Phase.PEGGING:
 				pegging.finished = true

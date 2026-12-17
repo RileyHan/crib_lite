@@ -1,0 +1,51 @@
+class_name ScoringTablePanel
+extends VBoxContainer
+
+# Live list of scoring combinations with their base Points and current Mult (base plus Powered Up upgrades),
+# followed by the run's running Mult. Display only; the numbers come from ScoreTable and the loadout.
+
+var _mult_labels := {}
+var _run_label: Label
+
+
+func _init() -> void:
+	add_theme_constant_override("separation", 2)
+	var title := Label.new()
+	title.text = "Scoring"
+	title.add_theme_font_size_override("font_size", 16)
+	add_child(title)
+	_run_label = Label.new()
+	_run_label.add_theme_font_size_override("font_size", 12)
+	_run_label.add_theme_color_override("font_color", Color("ffd54a"))
+	add_child(_run_label)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 1)
+	add_child(grid)
+	for heading in ["Combination", "Pts", "Mult"]:
+		grid.add_child(_cell(heading, Color("c8d0d8")))
+	for key in ScoreTable.TABLE:
+		grid.add_child(_cell(ScoreTable.display_name(key), Color.WHITE))
+		grid.add_child(_cell(str(ScoreTable.points(key)), Color("6db3ff")))
+		var mult := _cell("x1", Color("ff8a7a"))
+		_mult_labels[key] = mult
+		grid.add_child(mult)
+	refresh(null)
+
+
+func refresh(loadout: ScoreLoadout) -> void:
+	for key in _mult_labels:
+		var mult := ScoreTable.mult(key) if loadout == null else loadout.combination_mult(key)
+		var label: Label = _mult_labels[key]
+		label.text = "x%d" % mult
+		label.add_theme_color_override("font_color", Color("ffd54a") if mult > ScoreTable.mult(key) else Color("ff8a7a"))
+	_run_label.text = "" if loadout == null else "Run Mult: x%s" % ScoreLoadout._format(loadout.state.ledger_mult())
+
+
+func _cell(text: String, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_color_override("font_color", color)
+	return label

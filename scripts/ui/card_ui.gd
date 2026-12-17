@@ -2,6 +2,7 @@ class_name CardUI
 extends PanelContainer
 
 const CARD_SIZE := Vector2(88, 124)
+const MAX_BADGES := 3
 const BACK_SHEET: Texture2D = preload("res://assets/cards/Card_Back-88x124.png")
 const SUIT_SHEETS: Array[Texture2D] = [
 	preload("res://assets/cards/Clubs-88x124.png"),
@@ -16,6 +17,7 @@ var card_data: PlayingCard
 var face_down := false
 var selected := false
 var compact := false
+var _badge_box: VBoxContainer
 
 signal card_clicked(card_ui: CardUI)
 
@@ -42,7 +44,11 @@ func set_selected(value: bool) -> void:
 
 
 func set_card(value: PlayingCard) -> void:
+	if card_data != null and card_data.modified.is_connected(_refresh):
+		card_data.modified.disconnect(_refresh)
 	card_data = value
+	if card_data != null:
+		card_data.modified.connect(_refresh)
 	_refresh()
 
 
@@ -87,3 +93,47 @@ func _refresh() -> void:
 	add_theme_stylebox_override("panel", empty)
 	$MarginContainer.visible = false
 	_ensure_art().texture = _card_texture()
+
+	_refresh_badges()
+
+
+func _refresh_badges() -> void:
+	if _badge_box == null:
+		_badge_box = VBoxContainer.new()
+		_badge_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_badge_box.add_theme_constant_override("separation", 1)
+		_badge_box.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+		_badge_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_badge_box.position = Vector2(2, -2)
+		add_child(_badge_box)
+	for child in _badge_box.get_children():
+		_badge_box.remove_child(child)
+		child.queue_free()
+	var badges: Array[Dictionary] = []
+	if not face_down:
+		badges = CardBadges.for_card(card_data)
+	tooltip_text = CardBadges.tooltip(badges)
+	var shown := mini(badges.size(), MAX_BADGES)
+	for i in range(shown):
+		_badge_box.add_child(_badge_label(badges[i]["text"], badges[i]["color"]))
+	if badges.size() > shown:
+		_badge_box.add_child(_badge_label("+%d more" % (badges.size() - shown), Color.WHITE))
+
+
+func _badge_label(text: String, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 9 if compact else 11)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 4)
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0, 0, 0, 0.65)
+	back.set_corner_radius_all(3)
+	back.content_margin_left = 3
+	back.content_margin_right = 3
+	back.content_margin_top = 0
+	back.content_margin_bottom = 0
+	label.add_theme_stylebox_override("normal", back)
+	return label

@@ -86,17 +86,27 @@ func _test_round_and_encounter() -> void:
 	round.loadout = _loadout([])
 	round.target = 10
 	round._bank("opponent", 50)
-	_check(round.winner_id, "", "opponent reaching the target does not win in chips x mult mode")
-	round._bank("player", 10)
-	_check(round.winner_id, "player", "player reaching the target wins")
+	_check(round.winner_id, "opponent", "opponent reaching the target wins")
+	var round2 := CribbageRound.new(DeckScript.new("player"), DeckScript.new("opponent"), "player")
+	round2.loadout = _loadout([])
+	round2.target = 10
+	round2._bank("player", 10)
+	_check(round2.winner_id, "player", "player reaching the target wins")
 
 	var won := Encounter.new(data, DeckScript.new("player"), DeckScript.new("opponent"))
 	won.loadout = _loadout([])
 	won.totals["player"] = 12
-	won.totals["opponent"] = 500
 	won.hands_played = 1
 	won._judge()
-	_check(won.outcome, Encounter.Outcome.WON, "player over the target wins despite a bigger opponent total")
+	_check(won.outcome, Encounter.Outcome.WON, "player over the target wins")
+
+	var beaten := Encounter.new(data, DeckScript.new("player"), DeckScript.new("opponent"))
+	beaten.loadout = _loadout([])
+	beaten.totals["player"] = 5
+	beaten.totals["opponent"] = 12
+	beaten.hands_played = 0
+	beaten._judge()
+	_check(beaten.outcome, Encounter.Outcome.LOST, "opponent over the target loses at once, before the hand limit")
 
 	var lost := Encounter.new(data, DeckScript.new("player"), DeckScript.new("opponent"))
 	lost.loadout = _loadout([])
@@ -118,6 +128,18 @@ func _test_run() -> void:
 	var late_target: int = config.build_stage(9, rng)["boss"].target_score
 	_check(late_target > 2 * (40 + config.target_growth * 9) * config.score_scale, true, "late targets compound beyond linear growth")
 	_check(stage["regular"][0].player_head_start, 0, "no head start in chips x mult mode")
+	var easy_stage := config.build_stage(0, rng)
+	for seed in range(8):
+		var seeded := RandomNumberGenerator.new()
+		seeded.seed = seed
+		var pair: Array = config.build_stage(0, seeded)["regular"]
+		_check(pair[0].target_score <= pair[1].target_score, true, "deal cards run from lower to higher target (seed %d)" % seed)
+	var by_id := {}
+	for data in easy_stage["regular"]:
+		by_id[data.id.get_slice("_s", 0)] = data
+	_check(by_id["casual"].target_score < by_id["regular"].target_score, true, "Casual Player target is lower than Card Room Regular")
+	_check(by_id["casual"].opponent_profile.id, "easy", "Casual Player faces the easy profile")
+	_check(by_id["regular"].opponent_profile.id, "normal", "Card Room Regular faces a stronger profile")
 	var run := RunState.new(config, DeckScript.new("player"), DeckScript.new("opponent"), rng)
 	_check(run.loadout != null, true, "run owns a loadout")
 	_check(run.loadout.pegs.size(), 0, "run starts with no pegs")

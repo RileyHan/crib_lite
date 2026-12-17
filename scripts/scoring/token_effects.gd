@@ -44,7 +44,7 @@ static func _apply(kind: String, loadout: ScoreLoadout, context: Dictionary) -> 
 			var card: PlayingCard = context.get("card", null)
 			if card == null or card.enhancements.has("pocket_change"):
 				return _fail("Pick a card without Pocket Change")
-			card.enhancements["pocket_change"] = true
+			card.add_enhancement("pocket_change")
 			return _ok("Pocket Change attached")
 		"powered_up":
 			var keys: Array = ScoreTable.TABLE.keys()
