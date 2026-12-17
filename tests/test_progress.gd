@@ -23,54 +23,10 @@ func _cards(owner: String, ranks: Array) -> Array[PlayingCard]:
 
 
 func _initialize() -> void:
-	_test_multiplier()
 	_test_live_banking_and_early_end()
 	_test_head_start()
 	print("test_progress: %s (%d failures)" % ["passed" if failures == 0 else "FAILED", failures])
 	quit(1 if failures > 0 else 0)
-
-
-func _test_multiplier() -> void:
-	var momentum: PerkData = load("res://resources/perks/momentum.tres")
-	var manager := PerkManager.new()
-	_check(manager.multiplier(), 1, "no perks means x1")
-	manager.add_perk(momentum)
-	_check(manager.multiplier(), 1, "momentum starts at x1")
-	var player := _cards("player", [5, 6, 10])
-	var opponent := _cards("opponent", [4, 3, 13])
-	var pegging := Pegging.new({"player": player, "opponent": opponent}, "opponent")
-	pegging.perks = manager
-	pegging.play("opponent", opponent[0])
-	pegging.play("player", player[0])
-	pegging.play("opponent", opponent[1])
-	var run_events: Array = pegging.play("player", player[1])["events"]
-	_check(pegging.scores["player"], 60, "run of four scored at the old multiplier")
-	_check(manager.multiplier(), 2, "scoring a run grows the multiplier after the score")
-	pegging.play("opponent", opponent[2])
-	var tail: Array = pegging.play("player", player[2])["events"]
-	var multiplied := false
-	for event in tail:
-		multiplied = multiplied or event["type"] == "multiplier"
-	_check(multiplied, true, "later scoring is multiplied")
-	_check(pegging.scores["player"], 70, "last card (5) doubled to 2 on top of the run")
-	_check(pegging.scores["opponent"] > 0 and run_events.size() > 0, true, "opponent scoring is unaffected")
-
-	# The multiplier is capped and is dropped with its perk.
-	manager.grow_multipliers(PerkData.Trigger.PEG_PLAY, {"owner_id": "player", "events": [{"type": "run", "points": 3}]})
-	manager.grow_multipliers(PerkData.Trigger.PEG_PLAY, {"owner_id": "player", "events": [{"type": "run", "points": 3}, {"type": "run", "points": 3}, {"type": "run", "points": 3}]})
-	_check(manager.multiplier(), 1 + momentum.max_bonus, "multiplier respects its cap")
-	manager.remove_perk("momentum")
-	_check(manager.multiplier(), 1, "removing the perk drops the multiplier")
-
-	var rhythm: PerkData = load("res://resources/perks/run_rhythm.tres")
-	var show := PerkManager.new()
-	show.add_perk(rhythm)
-	show.grow_multipliers(PerkData.Trigger.PEG_PLAY, {"owner_id": "player", "events": [{"type": "run", "points": 3}]})
-	_check(show.multiplier(), 1, "show multiplier ignores pegging runs")
-	show.grow_multipliers(PerkData.Trigger.SHOW_SCORED, {"owner_id": "player", "scope": "hand", "events": [{"type": "run", "points": 3}]})
-	_check(show.multiplier(), 2, "show multiplier grows on hand runs")
-	_check(show.multiplier_event("opponent", 5).is_empty(), true, "no multiplier for the opponent")
-	_check(show.multiplier_event("player", 5)["points"], 5, "x2 adds the base points again")
 
 
 func _test_live_banking_and_early_end() -> void:

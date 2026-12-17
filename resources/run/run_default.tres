@@ -18,39 +18,23 @@
 [ext_resource type="Resource" path="res://resources/opponents/ai_hard.tres" id="10_hard"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-006.tres" id="10_sn303"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-007.tres" id="11_1e80n"]
-[ext_resource type="Script" path="res://scripts/perks/perk_data.gd" id="11_perkdata"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-008.tres" id="12_de1j8"]
-[ext_resource type="Resource" path="res://resources/perks/fifteen_fever.tres" id="12_fifteen_fever"]
-[ext_resource type="Resource" path="res://resources/perks/fives_alive.tres" id="13_fives_alive"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-009.tres" id="13_hul5d"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-010.tres" id="14_bbbty"]
-[ext_resource type="Resource" path="res://resources/perks/pair_pressure.tres" id="14_pair_pressure"]
-[ext_resource type="Resource" path="res://resources/perks/head_start.tres" id="15_head_start"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-011.tres" id="15_vub5v"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-012.tres" id="16_6ip47"]
-[ext_resource type="Resource" path="res://resources/perks/dealers_edge.tres" id="16_dealers_edge"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-013.tres" id="17_gbv0w"]
-[ext_resource type="Resource" path="res://resources/perks/tip_jar.tres" id="17_tip_jar"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-014.tres" id="18_m74e0"]
-[ext_resource type="Resource" path="res://resources/perks/runners_high.tres" id="18_runners_high"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-015.tres" id="19_g6ng7"]
-[ext_resource type="Resource" path="res://resources/perks/nobs_knack.tres" id="19_nobs_knack"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-016.tres" id="20_076hm"]
-[ext_resource type="Resource" path="res://resources/perks/low_bar.tres" id="20_low_bar"]
-[ext_resource type="Resource" path="res://resources/perks/extra_hand.tres" id="21_extra_hand"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-017.tres" id="21_mjay3"]
-[ext_resource type="Resource" path="res://resources/perks/haggler.tres" id="22_haggler"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-018.tres" id="22_juuy0"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-019.tres" id="23_30bsp"]
-[ext_resource type="Resource" path="res://resources/perks/lucky_hand.tres" id="23_lucky_hand"]
-[ext_resource type="Resource" path="res://resources/perks/hot_streak.tres" id="24_hot_streak"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-020.tres" id="24_wwssk"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-021.tres" id="25_6n4il"]
 [ext_resource type="Resource" path="res://resources/shop/shop_default.tres" id="25_shop"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-022.tres" id="26_lxv6w"]
-[ext_resource type="Resource" path="res://resources/perks/momentum.tres" id="26_momentum"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-023.tres" id="27_a85iv"]
-[ext_resource type="Resource" path="res://resources/perks/run_rhythm.tres" id="27_run_rhythm"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-024.tres" id="28_v3mbw"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-025.tres" id="29_xbqq6"]
 [ext_resource type="Resource" path="res://resources/pegs/PEG-026.tres" id="30_gdlgm"]
@@ -82,7 +66,6 @@ script = ExtResource("1_cfg")
 regular_templates = Array[ExtResource("2_data")]([ExtResource("3_casual"), ExtResource("4_regular")])
 boss_templates = Array[ExtResource("2_data")]([ExtResource("5_dealer"), ExtResource("6_shark")])
 profiles = Array[ExtResource("7_prof")]([ExtResource("8_easy"), ExtResource("9_normal"), ExtResource("10_hard")])
-perk_pool = Array[ExtResource("11_perkdata")]([ExtResource("12_fifteen_fever"), ExtResource("13_fives_alive"), ExtResource("14_pair_pressure"), ExtResource("15_head_start"), ExtResource("16_dealers_edge"), ExtResource("17_tip_jar"), ExtResource("18_runners_high"), ExtResource("19_nobs_knack"), ExtResource("20_low_bar"), ExtResource("21_extra_hand"), ExtResource("22_haggler"), ExtResource("23_lucky_hand"), ExtResource("24_hot_streak"), ExtResource("26_momentum"), ExtResource("27_run_rhythm")])
 shop_config = ExtResource("25_shop")
 chips_mult = true
 score_scale = 12
