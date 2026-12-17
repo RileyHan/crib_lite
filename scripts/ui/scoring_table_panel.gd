@@ -20,17 +20,26 @@ func _init() -> void:
 	_run_label.add_theme_font_size_override("font_size", 11)
 	_run_label.add_theme_color_override("font_color", Color("ffd54a"))
 	add_child(_run_label)
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", -3)
-	add_child(grid)
-	for heading in ["Combination", "Pts", "Mult"]:
-		grid.add_child(_cell(heading, Color("c8d0d8")))
+	var halves := HBoxContainer.new()
+	halves.add_theme_constant_override("separation", 14)
+	add_child(halves)
+	var grids: Array[GridContainer] = []
+	for i in 2:
+		var half := GridContainer.new()
+		half.columns = 3
+		half.add_theme_constant_override("h_separation", 6)
+		half.add_theme_constant_override("v_separation", -3)
+		halves.add_child(half)
+		grids.append(half)
+		for heading in ["Combination", "Pts", "Mult"]:
+			half.add_child(_cell(heading, Color("c8d0d8")))
 	var rows: Array = [["go", "Go", ScoreTable.POINTS_GO], ["last_card", "Last Card", ScoreTable.POINTS_LAST_CARD], ["thirty_one", "31", ScoreTable.POINTS_THIRTY_ONE]]
 	for key in ScoreTable.TABLE:
 		rows.append([key, ScoreTable.display_name(key), ScoreTable.points(key)])
-	for row in rows:
+	var split := ceili(rows.size() / 2.0)
+	for index in rows.size():
+		var row: Array = rows[index]
+		var grid: GridContainer = grids[0 if index < split else 1]
 		var key: String = row[0]
 		var name_cell := _cell(row[1], Color.WHITE)
 		var points_cell := _cell(str(row[2]), Color("6db3ff"))

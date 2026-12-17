@@ -280,7 +280,7 @@ func _start_round() -> void:
 	shown_sudden_death = encounter.in_sudden_death
 	shown_totals = encounter.totals.duplicate()
 	show_started = false
-	hand_parts = {"crib": 0 if round_state.dealer_id == CribbageRound.PLAYER_ID else -1, "hand": -1}
+	hand_parts = {"crib": 0 if round_state.dealer_id == CribbageRound.PLAYER_ID else -1, "hand": 0}
 	sb_total.text = ""
 	_set_points_multi(0, 1.0)
 	var hand_text := _hand_text()
@@ -313,12 +313,8 @@ func _build_scoring_table() -> void:
 	scoring_table = ScoringTablePanel.new()
 	scoring_table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var box: VBoxContainer = $Root/LogPanel/LogBox
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(scoring_table)
-	box.add_child(scroll)
-	box.move_child(scroll, box.get_child_count() - 2)
+	box.add_child(scoring_table)
+	box.move_child(scoring_table, box.get_child_count() - 2)
 	log_label.visible = false
 	if encounter != null and encounter.loadout != null and not encounter.loadout.changed.is_connected(_refresh_scoring_table):
 		encounter.loadout.changed.connect(_refresh_scoring_table)
